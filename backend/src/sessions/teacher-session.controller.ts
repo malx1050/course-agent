@@ -1,12 +1,18 @@
 import { Body, Controller, Get, Post, Param, UseGuards, Res } from "@nestjs/common";
 import { Response } from "express";
+import { IsString, IsNotEmpty, IsArray, ArrayMinSize } from "class-validator";
 import { JwtAuthGuard, RolesGuard } from "../auth/guards/roles.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
 import { PrismaService } from "../prisma/prisma.service";
 import { SessionService } from "./session.service";
 
 class CreateSessionBody {
+  @IsArray()
+  @ArrayMinSize(1)
   studentIds!: string[];
+
+  @IsString()
+  @IsNotEmpty()
   questionSetId!: string;
 }
 

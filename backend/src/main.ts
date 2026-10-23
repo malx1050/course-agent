@@ -8,9 +8,9 @@ async function bootstrap() {
   app.setGlobalPrefix("api");
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: false,
+      whitelist: true,
       transform: true,
-      forbidNonWhitelisted: false,
+      forbidNonWhitelisted: true,
     }),
   );
   const port = process.env.PORT ?? 3000;

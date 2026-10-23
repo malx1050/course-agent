@@ -6,6 +6,7 @@ import {
   Post,
   UseGuards,
 } from "@nestjs/common";
+import { IsString, IsNotEmpty } from "class-validator";
 import { JwtAuthGuard, RolesGuard } from "../auth/guards/roles.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
 import { CurrentUser, type CurrentUser as CU } from "../auth/decorators/current-user.decorator";
@@ -15,6 +16,8 @@ import { EvaluateService } from "./evaluate.service";
 import { FinalizeService } from "./finalize.service";
 
 class SubmitAnswerBody {
+  @IsString()
+  @IsNotEmpty()
   content!: string;
 }
 
