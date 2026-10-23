@@ -1,0 +1,94 @@
+// =====================================================================
+// Prisma Schema —— 课程智能体数据模型
+// =====================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---- 用户（教师 / 学生） ----
+
+model User {
+  id        String   @id @default(cuid())
+  role      String   // "teacher" | "student"
+  name      String
+  username  String   @unique
+  createdAt DateTime @default(now())
+
+  sessions  Session[]
+  answers   Answer[]
+}
+
+// ---- 题集 ----
+
+model QuestionSet {
+  id        String     @id @default(cuid())
+  title     String
+  createdAt DateTime   @default(now())
+
+  questions Question[]
+  sessions  Session[]
+}
+
+// ---- 题目 ----
+
+model Question {
+  id              String      @id @default(cuid())
+  questionSetId   String
+  questionSet     QuestionSet @relation(fields: [questionSetId], references: [id], onDelete: Cascade)
+  order           Int
+  body            String
+  referenceAnswer String
+  scoringPoints   String
+  type            String      // "short_answer" | "command_analysis" | "multiple_choice"
+  maxScore        Float       @default(10)
+
+  answers         Answer[]
+
+  @@unique([questionSetId, order])
+}
+
+// ---- 答题会话 ----
+
+model Session {
+  id            String      @id @default(cuid())
+  studentId     String
+  student       User        @relation(fields: [studentId], references: [id])
+  questionSetId String
+  questionSet   QuestionSet @relation(fields: [questionSetId], references: [id])
+  status        String      @default("in_progress") // "in_progress" | "finalized"
+  currentIndex  Int         @default(0)
+  answers       Answer[]
+  finalScore    Float?
+  finalComment  String?
+  finalizedAt   DateTime?
+  createdAt     DateTime    @default(now())
+
+  @@index([studentId])
+  @@index([questionSetId])
+}
+
+// ---- 回答（每轮作答 = 一条记录） ----
+
+model Answer {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId  String
+  question    Question @relation(fields: [questionId], references: [id])
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id])
+  content     String
+  verdict     String   // "correct" | "partial" | "needs_improvement"
+  feedback    String
+  isBest      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([sessionId, questionId])
+  @@index([isBest])
+}

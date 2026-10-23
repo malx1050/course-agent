@@ -1,0 +1,36 @@
+services:
+  # 后端（NestJS + SQLite）
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:/app/data/dev.db
+      - JWT_SECRET=change-me-in-production
+      - JWT_EXPIRES_IN=24h
+      - LLM_BASE_URL=http://host.docker.internal:8000/v1
+      - LLM_MODEL=deepseek-coder-7b
+    volumes:
+      - backend-data:/app/data
+    depends_on:
+      - frontend
+
+  # 前端（Vite 静态服务）
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_BASE=/api
+
+# 模型服务需单独启动（Ollama / vLLM），不纳入 compose
+# docker run -d --name ollama -p 8000:11434 -v ollama-data:/root/.ollama ollama/ollama
+# docker exec -it ollama ollama pull deepseek-coder:6.7b
+
+volumes:
+  backend-data:
+  ollama-data:
