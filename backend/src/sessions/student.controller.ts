@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -6,7 +7,7 @@ import {
   Post,
   UseGuards,
 } from "@nestjs/common";
-import { IsString, IsNotEmpty } from "class-validator";
+import { IsString, IsNotEmpty, MaxLength, Matches } from "class-validator";
 import { JwtAuthGuard, RolesGuard } from "../auth/guards/roles.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
 import { CurrentUser, type CurrentUser as CU } from "../auth/decorators/current-user.decorator";
@@ -18,6 +19,8 @@ import { FinalizeService } from "./finalize.service";
 class SubmitAnswerBody {
   @IsString()
   @IsNotEmpty()
+  @MaxLength(10000)
+  @Matches(/\S/, { message: "回答不能只包含空白字符" })
   content!: string;
 }
 
@@ -32,10 +35,28 @@ export class StudentController {
     private readonly finalizeService: FinalizeService,
   ) {}
 
+  @Get("sessions")
+  async listSessions(@CurrentUser() user: CU) {
+    const sessions = await this.prisma.session.findMany({
+      where: { studentId: user.userId },
+      include: { questionSet: { select: { title: true, _count: { select: { questions: true } } } } },
+      orderBy: { createdAt: "desc" },
+    });
+    return sessions.map((session) => ({
+      id: session.id,
+      questionSetTitle: session.questionSet.title,
+      status: session.status,
+      currentIndex: session.currentIndex,
+      questionCount: session.questionSet._count.questions,
+      createdAt: session.createdAt.toISOString(),
+      ...(session.status === "finalized" ? { finalScore: session.finalScore } : {}),
+    }));
+  }
+
   /** 获取会话状态（未 finalized 时不含任何分数字段） */
   @Get("sessions/:id")
   async getSession(@CurrentUser() user: CU, @Param("id") id: string) {
-    const session = await this.sessionService.assertOwnership(id, user.userId);
+    await this.sessionService.assertOwnership(id, user.userId);
     // 学生端视图：不含参考答案/评分要点
     const view = await this.sessionService.buildStudentSessionView(id);
     return view;
@@ -56,7 +77,7 @@ export class StudentController {
     const questions = await this.getQuestionsForSession(session.questionSetId);
     const currentQ = questions[session.currentIndex];
     if (!currentQ) {
-      return { error: "当前没有可答的题目" };
+      throw new BadRequestException("当前没有可答的题目，请刷新页面后重试");
     }
 
     // 3. 提交并评价

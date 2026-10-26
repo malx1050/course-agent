@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.db
+**/*.db-journal
+**/*.tsbuildinfo
+**/.venv
+**/__pycache__
+.git
+model-serving

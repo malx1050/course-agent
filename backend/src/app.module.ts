@@ -1,3 +1,4 @@
+import "./config/env";
 import { Module } from "@nestjs/common";
 import { APP_FILTER } from "@nestjs/core";
 import { PrismaModule } from "./prisma/prisma.module";

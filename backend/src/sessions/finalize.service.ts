@@ -1,4 +1,4 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { ConflictException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { LLMClient, type ScoreBatchResult } from "../llm/llm.client";
 
@@ -20,9 +20,13 @@ export class FinalizeService {
       include: {
         questionSet: { include: { questions: { orderBy: { order: "asc" } } } },
         answers: { where: { isBest: true } },
+        _count: { select: { answers: true } },
       },
     });
-    if (!session) throw new Error("会话不存在");
+    if (!session) throw new NotFoundException("会话不存在");
+    if (session.status === "finalized") {
+      throw new ConflictException("会话已完成");
+    }
 
     // 组装批量评分输入
     const bestByQuestion = new Map(session.answers.map((a) => [a.questionId, a]));
@@ -48,41 +52,30 @@ export class FinalizeService {
       result = await this.llm.scoreBatch(llmInput);
     } catch (err) {
       this.logger.warn(`LLM finalize failed for session ${sessionId}: ${(err as Error).message}`);
-      // 降级：全部给 0 分，overallComment 提示系统问题
-      result = {
-        scores: session.questionSet.questions.map((q) => ({
-          questionId: q.id,
-          score: 0,
-          comment: "系统评分暂不可用",
-        })),
-        totalScore: 0,
-        overallComment: "评分系统暂时不可用，请稍后联系教师查看。",
-      };
+      throw new ServiceUnavailableException("评分暂不可用，回答已保存，请稍后重试。");
     }
 
-    // 把每道题的得分 + 评语追加到对应 answer 的 feedback 中（finalized 后学生能看到）
-    for (const s of result.scores) {
-      const bestAnswer = bestByQuestion.get(s.questionId);
-      if (bestAnswer) {
-        const existingFeedback = bestAnswer.feedback;
-        const question = session.questionSet.questions.find((q) => q.id === s.questionId);
-        const newFeedback = `${existingFeedback}\n\n---\n**最终得分**: ${s.score.toFixed(1)} / ${question?.maxScore ?? 10}\n**评分备注**: ${s.comment}`;
-        await this.prisma.answer.update({
-          where: { id: bestAnswer.id },
-          data: { feedback: newFeedback },
-        });
+    // 同一会话可能收到两个 finalize 请求。把结果写入和状态转换放在
+    // 一个事务中，并用 status 条件保证只有第一个请求能成功提交。
+    await this.prisma.$transaction(async (tx) => {
+      const answerCount = await tx.answer.count({ where: { sessionId } });
+      if (answerCount !== session._count.answers) {
+        throw new ConflictException("评分期间回答发生变化，请重新提交全部。");
       }
-    }
 
-    // 更新 session
-    await this.prisma.session.update({
-      where: { id: sessionId },
-      data: {
-        status: "finalized",
-        finalScore: result.totalScore,
-        finalComment: result.overallComment,
-        finalizedAt: new Date(),
-      },
+      const updated = await tx.session.updateMany({
+        where: { id: sessionId, status: "in_progress" },
+        data: {
+          status: "finalized",
+          finalScore: result.totalScore,
+          finalScores: JSON.stringify(result.scores),
+          finalComment: result.overallComment,
+          finalizedAt: new Date(),
+        },
+      });
+      if (updated.count !== 1) {
+        throw new ConflictException("会话已完成");
+      }
     });
 
     return { ...result, finalScore: result.totalScore };

@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import { api } from "../api/client";
-import type { UserRole } from "@shared/types";
+import type { UserRole } from "../../../shared/types";
 
 interface UserInfo {
   id: string;
@@ -10,7 +10,7 @@ interface UserInfo {
 
 interface AuthContextValue {
   user: UserInfo | null;
-  login: (username: string) => Promise<void>;
+  login: (username: string, password: string) => Promise<void>;
   logout: () => void;
   loading: boolean;
 }
@@ -26,15 +26,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (raw) {
       try {
         setUser(JSON.parse(raw));
-      } catch {}
+      } catch {
+        localStorage.removeItem("user");
+      }
     }
     setLoading(false);
   }, []);
 
-  const login = async (username: string) => {
+  const login = async (username: string, password: string) => {
     const { data } = await api.post<{ token: string; user: UserInfo }>(
       "/auth/login",
-      { username },
+      { username, password },
     );
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data.user));

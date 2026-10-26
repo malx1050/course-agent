@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { errorMessage } from "../api/errors";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -14,10 +16,10 @@ export default function LoginPage() {
     setErr("");
     setLoading(true);
     try {
-      await login(username.trim());
+      await login(username.trim(), password);
       navigate("/");
-    } catch (e: any) {
-      setErr(e?.response?.data?.message ?? "登录失败，请检查用户名");
+    } catch (e: unknown) {
+      setErr(errorMessage(e, "登录失败，请检查用户名或密码"));
     } finally {
       setLoading(false);
     }
@@ -60,6 +62,21 @@ export default function LoginPage() {
               boxSizing: "border-box",
             }}
           />
+          <input
+            type="password"
+            placeholder="输入密码"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            style={{
+              width: "100%",
+              padding: "12px 16px",
+              border: "1px solid #ddd",
+              borderRadius: "8px",
+              fontSize: "14px",
+              marginBottom: "16px",
+              boxSizing: "border-box",
+            }}
+          />
           {err && (
             <div style={{ color: "#e74c3c", fontSize: "13px", marginBottom: "12px" }}>
               {err}
@@ -67,7 +84,7 @@ export default function LoginPage() {
           )}
           <button
             type="submit"
-            disabled={loading || !username.trim()}
+            disabled={loading || !username.trim() || !password}
             style={{
               width: "100%",
               padding: "12px",
@@ -91,8 +108,9 @@ export default function LoginPage() {
           color: "#666",
         }}>
           <div style={{ fontWeight: "bold", marginBottom: "8px" }}>开发环境测试账号：</div>
-          <div>教师：teacher01</div>
-          <div>学生：studentA / studentB</div>
+          <div>教师：teacher01 / Teacher@123</div>
+          <div>学生：studentA / Student@123</div>
+          <div>学生：studentB / Student@123</div>
         </div>
       </div>
     </div>

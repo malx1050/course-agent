@@ -11,18 +11,19 @@ import { OpenAICompatibleAdapter } from "./openai-compatible.adapter";
 
 export const EvaluateResultSchema = z.object({
   verdict: z.enum(["correct", "partial", "needs_improvement"]),
-  feedback: z.string().min(1),
+  feedback: z.string().trim().min(1),
+  followUpQuestion: z.string().trim().default(""),
 });
 
 export const ScoreItemSchema = z.object({
   questionId: z.string(),
-  score: z.number(),
+  score: z.number().finite(),
   comment: z.string(),
 });
 
 export const ScoreBatchResultSchema = z.object({
   scores: z.array(ScoreItemSchema),
-  totalScore: z.number(),
+  totalScore: z.number().finite(),
   overallComment: z.string(),
 });
 
@@ -37,6 +38,8 @@ export type ScoreBatchResult = z.infer<typeof ScoreBatchResultSchema>;
 export interface EvaluateParams {
   question: string;
   scoringPoints: string;
+  referenceAnswer?: string;
+  history?: Array<{ role: "student" | "tutor"; content: string }>;
   studentAnswer: string;
 }
 
@@ -56,6 +59,8 @@ function buildEvaluateUserPrompt(p: EvaluateParams): string {
   return JSON.stringify({
     question: p.question,
     scoring_points: p.scoringPoints,
+    reference_answer: p.referenceAnswer,
+    history: p.history ?? [],
     student_answer: p.studentAnswer,
   }, null, 2);
 }
@@ -111,53 +116,63 @@ export class LLMClient {
     this.logger.log(`LLM adapter: ${this.adapter.name} @ ${baseUrl}`);
   }
 
-  /** 逐题评价：结构化输出 { verdict, feedback } */
+  /** 逐题评价：结构化输出 { verdict, feedback, followUpQuestion } */
   async evaluate(params: EvaluateParams): Promise<EvaluateResult> {
     const systemPrompt = loadPrompt("evaluate.per-question");
     const userPrompt = buildEvaluateUserPrompt(params);
-    const raw = await this.callWithRetry(systemPrompt, userPrompt);
-    return safeParse(raw, EvaluateResultSchema);
+    const parsed = await this.callWithRetry(systemPrompt, userPrompt, (raw) => safeParse(raw, EvaluateResultSchema));
+    return this.sanitizeEvaluateResult({ ...parsed, followUpQuestion: parsed.followUpQuestion ?? "" });
   }
 
   /** 最终评分（批量）：单次调用覆盖所有题目 */
   async scoreBatch(params: ScoreBatchParams): Promise<ScoreBatchResult> {
     const systemPrompt = loadPrompt("score.final");
     const userPrompt = buildScoreBatchUserPrompt(params);
-    const raw = await this.callWithRetry(systemPrompt, userPrompt);
-    const parsed = safeParse(raw, ScoreBatchResultSchema);
-    // 二次校验：分数范围 + 总分一致性
-    return this.postValidateScores(parsed, params);
+    return this.callWithRetry(systemPrompt, userPrompt, (raw) =>
+      this.postValidateScores(safeParse(raw, ScoreBatchResultSchema), params));
   }
 
   // ---- 内部 ----
 
-  private async callWithRetry(system: string, user: string): Promise<string> {
+  private async callWithRetry<T>(system: string, user: string, validate: (raw: string) => T): Promise<T> {
     let lastError: unknown;
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        return await this.adapter.chatCompletion({
+        const raw = await this.adapter.chatCompletion({
           systemPrompt: system,
           userPrompt: user,
           responseFormat: "json_object",
         });
+        return validate(raw);
       } catch (err) {
         lastError = err;
         this.logger.warn(`LLM call attempt ${attempt} failed: ${(err as Error).message}`);
       }
     }
-    // 降级：逐题评价 → 固定 needs_improvement；评分 → 全 0 分
     throw new InternalServerErrorException(
       `LLM 连续调用失败，无法完成评价: ${(lastError as Error).message}`,
     );
   }
 
   private postValidateScores(result: ScoreBatchResult, params: ScoreBatchParams): ScoreBatchResult {
-    // 1. 每题分数截断到 [0, maxScore]
-    const clamped = result.scores.map((s) => {
-      const q = params.questions.find((q) => q.questionId === s.questionId);
-      const maxScore = q?.maxScore ?? 10;
-      const clampedScore = Math.max(0, Math.min(maxScore, s.score));
-      return { ...s, score: clampedScore };
+    // Require one result for every question before committing a real grade.
+    const expectedIds = new Set(params.questions.map((q) => q.questionId));
+    const returned = new Map<string, ScoreItem>();
+    for (const item of result.scores) {
+      if (!expectedIds.has(item.questionId) || returned.has(item.questionId)) {
+        throw new Error("模型评分题目不匹配");
+      }
+      returned.set(item.questionId, item);
+    }
+    if (returned.size !== expectedIds.size) throw new Error("模型评分缺少题目");
+    const clamped = params.questions.map((q) => {
+      const item = returned.get(q.questionId)!;
+      const score = Math.round(Math.max(0, Math.min(q.maxScore, item.score)) * 100) / 100;
+      return {
+        questionId: q.questionId,
+        score,
+        comment: item.comment.trim(),
+      };
     });
     // 2. 总分重新计算（不直接用 LLM 给的 totalScore）
     const recalcTotal = clamped.reduce((sum, s) => sum + s.score, 0);
@@ -168,7 +183,7 @@ export class LLMClient {
     if (recalcTotal > maxTotal) {
       const scale = maxTotal / recalcTotal;
       clamped.forEach((s) => {
-        s.score = Math.round(s.score * scale * 100) / 100;
+        s.score = Math.floor(s.score * scale * 100) / 100;
       });
       finalTotal = clamped.reduce((sum, s) => sum + s.score, 0);
       overallComment = `${overallComment}\n\n⚠️ 注：原始评分总分 ${recalcTotal.toFixed(1)} 超出设定总分 ${maxTotal}，已按比例缩放。`;
@@ -177,6 +192,23 @@ export class LLMClient {
       scores: clamped,
       totalScore: Math.round(finalTotal * 100) / 100,
       overallComment,
+    };
+  }
+
+  /** 防止模型偶尔把数字分数带回逐题反馈，破坏前端的时序约束。 */
+  private sanitizeEvaluateResult(result: EvaluateResult): EvaluateResult {
+    const leakage = /(?:\d+(?:\.\d+)?\s*(?:分|点|points?)|得分|满分|扣分|score\s*[:=])/i;
+    if (leakage.test(result.feedback)) {
+      return {
+        verdict: result.verdict,
+        feedback: "已收到你的回答。请继续说明关键步骤、依据或可能遗漏的条件。",
+        followUpQuestion: result.followUpQuestion,
+      };
+    }
+    return {
+      verdict: result.verdict,
+      feedback: result.feedback.trim(),
+      followUpQuestion: result.followUpQuestion.trim(),
     };
   }
 }

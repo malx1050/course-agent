@@ -18,6 +18,7 @@ model User {
   role      String   // "teacher" | "student"
   name      String
   username  String   @unique
+  passwordHash String @default("")
   createdAt DateTime @default(now())
 
   sessions  Session[]
@@ -65,6 +66,9 @@ model Session {
   currentIndex  Int         @default(0)
   answers       Answer[]
   finalScore    Float?
+  // JSON encoded ScoreItem[]; kept on the session so the student result can
+  // be reconstructed after a restart without parsing feedback text.
+  finalScores   String?
   finalComment  String?
   finalizedAt   DateTime?
   createdAt     DateTime    @default(now())
@@ -86,6 +90,7 @@ model Answer {
   content     String
   verdict     String   // "correct" | "partial" | "needs_improvement"
   feedback    String
+  followUpQuestion String @default("")
   isBest      Boolean  @default(false)
   createdAt   DateTime @default(now())
 

@@ -1,22 +1,22 @@
-FROM node:20-alpine AS deps
-WORKDIR /app
-COPY package*.json ./
+FROM node:22-alpine AS build
+RUN apk add --no-cache openssl
+WORKDIR /app/backend
+COPY backend/package*.json ./
+COPY backend/prisma ./prisma
 RUN npm ci
-
-FROM node:20-alpine AS build
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY backend .
+COPY shared /app/shared
+RUN npx prisma generate
 RUN npm run build
 
-FROM node:20-alpine AS runtime
-WORKDIR /app
+FROM node:22-alpine AS runtime
+RUN apk add --no-cache openssl
+WORKDIR /app/backend
 ENV NODE_ENV=production
-COPY package*.json ./
+COPY backend/package*.json ./
+COPY backend/prisma ./prisma
 RUN npm ci --omit=dev
-COPY --from=build /app/dist ./dist
-COPY prisma ./prisma
-COPY src/prompts ./dist/backend/src/prompts
+COPY --from=build /app/backend/dist ./dist
 RUN npx prisma generate
 EXPOSE 3000
-CMD ["node", "dist/backend/src/main.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]

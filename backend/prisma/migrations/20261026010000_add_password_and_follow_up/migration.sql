@@ -1,0 +1,2 @@
+ALTER TABLE "User" ADD COLUMN "passwordHash" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Answer" ADD COLUMN "followUpQuestion" TEXT NOT NULL DEFAULT '';

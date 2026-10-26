@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
-import type { StudentSessionResponse, Verdict, FinalizedSessionResponse } from "@shared/types";
+import type { StudentSessionResponse, Verdict, FinalizedSessionResponse } from "../../../shared/types";
+import { errorMessage } from "../api/errors";
 
 type SessionView = StudentSessionResponse | FinalizedSessionResponse;
 
@@ -22,21 +23,21 @@ export default function StudentSessionPage() {
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState("");
 
-  async function fetchSession() {
+  const fetchSession = useCallback(async () => {
     if (!id) return;
     try {
       const { data } = await api.get<SessionView>(`/student/sessions/${id}`);
       setSession(data);
-    } catch (e: any) {
-      setErr(e?.response?.data?.message ?? "加载会话失败");
+    } catch (e: unknown) {
+      setErr(errorMessage(e, "加载会话失败"));
     } finally {
       setLoading(false);
     }
-  }
+  }, [id]);
 
   useEffect(() => {
-    fetchSession();
-  }, [id]);
+    void fetchSession();
+  }, [fetchSession]);
 
   if (loading) return <div style={{ padding: 40 }}>加载中...</div>;
   if (err) return <div style={{ padding: 40, color: "#e74c3c" }}>{err}</div>;
@@ -65,11 +66,17 @@ export default function StudentSessionPage() {
           <h3>各题得分</h3>
           {f.questions.map((q) => {
             const best = q.answers.find((a) => a.isBest);
+            const score = f.scores?.find((item) => item.questionId === q.id);
             return (
               <div key={q.id} style={{ padding: 16, background: "#fafafa", borderRadius: 8, marginBottom: 12 }}>
-                <div style={{ fontWeight: "bold" }}>第 {q.order} 题 · {q.body}</div>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontWeight: "bold" }}>
+                  <span>第 {q.order} 题 · {q.body}</span>
+                  <span style={{ color: "#667eea", whiteSpace: "nowrap" }}>
+                    {score ? `${score.score} 分` : "暂无分项分数"}
+                  </span>
+                </div>
                 <div style={{ marginTop: 8, fontSize: 13, color: "#555" }}>
-                  最终评语：{best?.feedback ?? "（无回答）"}
+                  最终评语：{score?.comment ?? best?.feedback ?? "（无回答）"}
                 </div>
               </div>
             );
@@ -81,6 +88,9 @@ export default function StudentSessionPage() {
 
   // in_progress 状态 → 答题页
   const currentQ = session.questions[session.currentIndex];
+  if (!currentQ) {
+    return <div style={{ padding: 40, color: "#e74c3c" }}>当前题目不存在，请刷新页面后重试。</div>;
+  }
   const isLast = session.currentIndex >= session.questions.length - 1;
 
   async function submitAnswer() {
@@ -91,8 +101,8 @@ export default function StudentSessionPage() {
       await api.post(`/student/sessions/${id}/answers`, { content: input.trim() });
       setInput("");
       await fetchSession();
-    } catch (e: any) {
-      setErr(e?.response?.data?.message ?? "提交失败");
+    } catch (e: unknown) {
+      setErr(errorMessage(e, "提交失败"));
     } finally {
       setSubmitting(false);
     }
@@ -102,8 +112,8 @@ export default function StudentSessionPage() {
     try {
       await api.post(`/student/sessions/${id}/advance`);
       await fetchSession();
-    } catch (e: any) {
-      setErr(e?.response?.data?.message ?? "");
+    } catch (e: unknown) {
+      setErr(errorMessage(e, "推进失败"));
     }
   }
 
@@ -112,8 +122,8 @@ export default function StudentSessionPage() {
     try {
       await api.post(`/student/sessions/${id}/finalize`);
       await fetchSession();
-    } catch (e: any) {
-      setErr(e?.response?.data?.message ?? "提交失败");
+    } catch (e: unknown) {
+      setErr(errorMessage(e, "提交失败"));
     }
   }
 
@@ -163,6 +173,11 @@ export default function StudentSessionPage() {
                 <div style={{ marginTop: 8, fontSize: 13, color: "#555", fontStyle: "italic" }}>
                   💬 {a.feedback}
                 </div>
+                {a.followUpQuestion && (
+                  <div style={{ marginTop: 8, fontSize: 13, color: "#7a4d00", background: "#fff7df", padding: 8, borderRadius: 6 }}>
+                    🔎 追问：{a.followUpQuestion}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -172,7 +187,7 @@ export default function StudentSessionPage() {
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="在这里输入你的回答..."
+            placeholder={currentQ.answers.some((a) => a.followUpQuestion) ? "请针对上方追问补充回答..." : "在这里输入你的回答..."}
           rows={4}
           style={{
             width: "100%",
@@ -187,7 +202,7 @@ export default function StudentSessionPage() {
         {err && <div style={{ color: "#e74c3c", fontSize: 13, marginTop: 8 }}>{err}</div>}
         <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
           <button onClick={submitAnswer} disabled={submitting || !input.trim()} style={btnPrimary}>
-            {submitting ? "评价中..." : "提交回答"}
+            {submitting ? "评价中..." : currentQ.answers.some((a) => a.followUpQuestion) ? "提交补充回答" : "提交回答"}
           </button>
           {currentQ.answers.length > 0 && !isLast && (
             <button onClick={advance} style={btnSecondary}>继续下一题 →</button>

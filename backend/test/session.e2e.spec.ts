@@ -6,6 +6,7 @@ import request from "supertest";
 import { AppModule } from "../src/app.module";
 import { LLMClient } from "../src/llm/llm.client";
 import { PrismaService } from "../src/prisma/prisma.service";
+import { hashPassword } from "../src/auth/password";
 
 const BACKEND_ROOT = path.resolve(__dirname, "..");
 const TEST_DB_PATH = path.join(BACKEND_ROOT, "prisma", "test-e2e.db");
@@ -51,6 +52,7 @@ describe("Session state machine (e2e)", () => {
         evaluate: jest.fn(async () => ({
           verdict: "correct",
           feedback: "回答正确，逻辑清晰。",
+          followUpQuestion: "",
         })),
         scoreBatch: jest.fn(async (params) => ({
           scores: params.questions.map((q: any) => ({
@@ -86,13 +88,13 @@ describe("Session state machine (e2e)", () => {
     await prisma.user.deleteMany();
 
     const teacher = await prisma.user.create({
-      data: { role: "teacher", name: "测试教师", username: "teacher_test" },
+      data: { role: "teacher", name: "测试教师", username: "teacher_test", passwordHash: hashPassword("Test@123") },
     });
     const studentA = await prisma.user.create({
-      data: { role: "student", name: "学生A", username: "studentA_test" },
+      data: { role: "student", name: "学生A", username: "studentA_test", passwordHash: hashPassword("Test@123") },
     });
     const studentB = await prisma.user.create({
-      data: { role: "student", name: "学生B", username: "studentB_test" },
+      data: { role: "student", name: "学生B", username: "studentB_test", passwordHash: hashPassword("Test@123") },
     });
     teacherId = teacher.id;
     studentAId = studentA.id;
@@ -115,13 +117,13 @@ describe("Session state machine (e2e)", () => {
     questionIds = [q1.id, q2.id, q3.id];
 
     // 4. 登录获取 token
-    const loginA = await request(httpServer).post("/api/auth/login").send({ username: "studentA_test" });
+    const loginA = await request(httpServer).post("/api/auth/login").send({ username: "studentA_test", password: "Test@123" });
     if (loginA.status !== 201) throw new Error(`studentA login failed: ${loginA.status} ${JSON.stringify(loginA.body)}`);
     tokenA = loginA.body.token;
-    const loginB = await request(httpServer).post("/api/auth/login").send({ username: "studentB_test" });
+    const loginB = await request(httpServer).post("/api/auth/login").send({ username: "studentB_test", password: "Test@123" });
     if (loginB.status !== 201) throw new Error(`studentB login failed: ${loginB.status} ${JSON.stringify(loginB.body)}`);
     tokenB = loginB.body.token;
-    const loginT = await request(httpServer).post("/api/auth/login").send({ username: "teacher_test" });
+    const loginT = await request(httpServer).post("/api/auth/login").send({ username: "teacher_test", password: "Test@123" });
     if (loginT.status !== 201) throw new Error(`teacher login failed: ${loginT.status} ${JSON.stringify(loginT.body)}`);
     teacherToken = loginT.body.token;
   }, 60000);
@@ -203,6 +205,17 @@ describe("Session state machine (e2e)", () => {
       .get(`/api/student/sessions/${sessionId}`)
       .set(auth(tokenB));
     expect(res.status).toBe(403);
+  });
+
+  it("未提交当前题目时不能直接推进", async () => {
+    const sessions = await prisma.session.findMany({ where: { studentId: studentAId } });
+    const sessionId = sessions[0].id;
+
+    const res = await request(httpServer)
+      .post(`/api/student/sessions/${sessionId}/advance`)
+      .set(auth(tokenA));
+    expect(res.status).toBe(400);
+    expect(res.body.message).toMatch(/先提交当前题目/);
   });
 
   it("学生A提交第1题回答（含定性反馈，无分数）", async () => {
@@ -302,6 +315,7 @@ describe("Session state machine (e2e)", () => {
     expect(res.status).toBe(200);
     expect(res.body.status).toBe("finalized");
     expect(res.body.finalScore).toBe(30);
+    expect(res.body.scores).toHaveLength(3);
   });
 
   it("教师查看学生A会话成绩", async () => {

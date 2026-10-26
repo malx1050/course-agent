@@ -2,6 +2,7 @@ import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { PrismaService } from "../prisma/prisma.service";
 import type { UserRole } from "@shared/types";
+import { verifyPassword } from "./password";
 
 export interface JwtPayload {
   sub: string; // userId
@@ -16,10 +17,11 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
-  /** 简化登录：用 username 登录（后续加密码） */
-  async login(username: string): Promise<{ token: string; user: { id: string; role: UserRole; name: string } }> {
+  async login(username: string, password: string): Promise<{ token: string; user: { id: string; role: UserRole; name: string } }> {
     const user = await this.prisma.user.findUnique({ where: { username } });
-    if (!user) throw new UnauthorizedException("用户不存在");
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      throw new UnauthorizedException("用户名或密码错误");
+    }
 
     const payload: JwtPayload = {
       sub: user.id,

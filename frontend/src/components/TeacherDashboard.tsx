@@ -1,14 +1,37 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
+import { errorMessage } from "../api/errors";
 import { useAuth } from "../auth/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 interface QuestionSetSummary {
   id: string;
   title: string;
-  questions: { id: string }[];
+  _count?: { questions: number };
   createdAt: string;
 }
+
+interface QuestionItem {
+  id: string;
+  questionSetId: string;
+  order: number;
+  body: string;
+  referenceAnswer: string;
+  scoringPoints: string;
+  type: "short_answer" | "command_analysis" | "multiple_choice";
+  maxScore: number;
+}
+
+type QuestionDraft = Omit<QuestionItem, "id" | "questionSetId">;
+
+const emptyQuestion: QuestionDraft = {
+  order: 1,
+  body: "",
+  referenceAnswer: "",
+  scoringPoints: "",
+  type: "short_answer",
+  maxScore: 10,
+};
 
 interface SessionResult {
   sessionId: string;
@@ -23,6 +46,8 @@ interface SessionResult {
     verdict: string | null;
     feedback: string | null;
     maxScore: number;
+    score: number | null;
+    comment: string | null;
   }>;
 }
 
@@ -36,6 +61,11 @@ export default function TeacherDashboard() {
   const [studentIds, setStudentIds] = useState("");
   const [sessionIdInput, setSessionIdInput] = useState("");
   const [sessionResult, setSessionResult] = useState<SessionResult | null>(null);
+  const [questions, setQuestions] = useState<QuestionItem[]>([]);
+  const [questionDraft, setQuestionDraft] = useState<QuestionDraft>(emptyQuestion);
+  const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [createdSessionLinks, setCreatedSessionLinks] = useState<string[]>([]);
 
   async function load() {
     const { data } = await api.get("/teacher/question-sets");
@@ -46,16 +76,71 @@ export default function TeacherDashboard() {
 
   async function createQuestionSet() {
     if (!newTitle.trim()) return;
-    await api.post("/teacher/question-sets", { title: newTitle.trim() });
-    setNewTitle("");
-    await load();
+    try {
+      await api.post("/teacher/question-sets", { title: newTitle.trim() });
+      setNewTitle("");
+      await load();
+    } catch (e: unknown) {
+      setError(errorMessage(e, "创建题集失败"));
+    }
+  }
+
+  async function selectQuestionSet(id: string) {
+    setSelSet(id);
+    setEditingQuestionId(null);
+    setQuestionDraft(emptyQuestion);
+    try {
+      const { data } = await api.get(`/teacher/question-sets/${id}`);
+      setQuestions(data.questions ?? []);
+    } catch (e: unknown) {
+      setError(errorMessage(e, "加载题目失败"));
+    }
+  }
+
+  async function saveQuestion() {
+    if (!selSet || !questionDraft.body.trim() || !questionDraft.referenceAnswer.trim() || !questionDraft.scoringPoints.trim()) return;
+    try {
+      const payload = {
+        ...questionDraft,
+        body: questionDraft.body.trim(),
+        referenceAnswer: questionDraft.referenceAnswer.trim(),
+        scoringPoints: questionDraft.scoringPoints.trim(),
+      };
+      if (editingQuestionId) {
+        await api.put(`/teacher/questions/${editingQuestionId}`, payload);
+      } else {
+        await api.post("/teacher/questions", { ...payload, questionSetId: selSet });
+      }
+      await selectQuestionSet(selSet);
+      setQuestionDraft(emptyQuestion);
+      setEditingQuestionId(null);
+      await load();
+    } catch (e: unknown) {
+      setError(errorMessage(e, "保存题目失败"));
+    }
+  }
+
+  async function removeQuestion(id: string) {
+    if (!confirm("确认删除这道题？已有学生回答的题目无法删除。")) return;
+    try {
+      await api.delete(`/teacher/questions/${id}`);
+      if (selSet) await selectQuestionSet(selSet);
+      await load();
+    } catch (e: unknown) {
+      setError(errorMessage(e, "删除题目失败"));
+    }
   }
 
   async function createSessions() {
     if (!selSet || !studentIds.trim()) return;
     const ids = studentIds.split(",").map((s) => s.trim()).filter(Boolean);
-    await api.post("/teacher/sessions", { studentIds: ids, questionSetId: selSet });
-    alert(`已为 ${ids.length} 名学生创建会话`);
+    try {
+      const { data } = await api.post<{ sessions: Array<{ id: string }> }>("/teacher/sessions", { studentIds: ids, questionSetId: selSet });
+      setCreatedSessionLinks(data.sessions.map((session) => window.location.origin + "/student/sessions/" + session.id));
+      setStudentIds("");
+    } catch (e: unknown) {
+      setError(errorMessage(e, "创建会话失败"));
+    }
   }
 
   async function exportCsv() {
@@ -80,6 +165,7 @@ export default function TeacherDashboard() {
 
   return (
     <div style={{ padding: 40, maxWidth: 960, margin: "0 auto" }}>
+      {error && <div style={{ ...alertBox, marginBottom: 16 }} onClick={() => setError("")}>{error}</div>}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
         <h1 style={{ margin: 0 }}>教师管理台</h1>
         <button onClick={() => { logout(); navigate("/login"); }} style={btnGhost}>退出登录</button>
@@ -100,7 +186,7 @@ export default function TeacherDashboard() {
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {questionSets.map((qs) => (
             <div key={qs.id}
-              onClick={() => setSelSet(qs.id)}
+              onClick={() => selectQuestionSet(qs.id)}
               style={{
                 padding: 12,
                 background: selSet === qs.id ? "#f0f7ff" : "#fafafa",
@@ -110,12 +196,48 @@ export default function TeacherDashboard() {
               }}>
               <div style={{ fontWeight: "bold" }}>{qs.title}</div>
               <div style={{ fontSize: 12, color: "#888" }}>
-                {qs.questions?.length ?? 0} 道题 · 创建于 {new Date(qs.createdAt).toLocaleDateString()}
+                {qs._count?.questions ?? 0} 道题 · 创建于 {new Date(qs.createdAt).toLocaleDateString()}
               </div>
             </div>
           ))}
         </div>
       </section>
+
+      {selSet && (
+        <section style={card}>
+          <h2 style={{ marginTop: 0 }}>📝 题目管理</h2>
+          <div style={{ display: "grid", gap: 8, marginBottom: 16 }}>
+            <div style={{ display: "flex", gap: 8 }}>
+              <input type="number" min={1} value={questionDraft.order} onChange={(e) => setQuestionDraft({ ...questionDraft, order: Number(e.target.value) })} style={{ ...input, flex: "0 0 70px" }} aria-label="题目序号" />
+              <select value={questionDraft.type} onChange={(e) => setQuestionDraft({ ...questionDraft, type: e.target.value as QuestionDraft["type"] })} style={input}>
+                <option value="short_answer">简答题</option>
+                <option value="command_analysis">命令分析</option>
+                <option value="multiple_choice">选择题</option>
+              </select>
+              <input type="number" min={0.01} step={0.5} value={questionDraft.maxScore} onChange={(e) => setQuestionDraft({ ...questionDraft, maxScore: Number(e.target.value) })} style={{ ...input, flex: "0 0 100px" }} aria-label="题目满分" />
+            </div>
+            <textarea value={questionDraft.body} onChange={(e) => setQuestionDraft({ ...questionDraft, body: e.target.value })} placeholder="题目正文" rows={2} style={textarea} />
+            <textarea value={questionDraft.referenceAnswer} onChange={(e) => setQuestionDraft({ ...questionDraft, referenceAnswer: e.target.value })} placeholder="参考答案（仅教师和最终评分使用）" rows={2} style={textarea} />
+            <textarea value={questionDraft.scoringPoints} onChange={(e) => setQuestionDraft({ ...questionDraft, scoringPoints: e.target.value })} placeholder="评分要点" rows={2} style={textarea} />
+            <div style={{ display: "flex", gap: 8 }}>
+              <button onClick={saveQuestion} style={btnPrimary}>{editingQuestionId ? "保存修改" : "添加题目"}</button>
+              {editingQuestionId && <button onClick={() => { setEditingQuestionId(null); setQuestionDraft(emptyQuestion); }} style={btnSecondary}>取消编辑</button>}
+            </div>
+          </div>
+          {questions.map((q) => (
+            <div key={q.id} style={{ padding: 12, background: "#fafafa", borderRadius: 8, marginBottom: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                <strong>第 {q.order} 题 · {q.body}</strong>
+                <span style={{ color: "#667eea", whiteSpace: "nowrap" }}>{q.maxScore} 分</span>
+              </div>
+              <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                <button onClick={() => { setEditingQuestionId(q.id); setQuestionDraft({ order: q.order, body: q.body, referenceAnswer: q.referenceAnswer, scoringPoints: q.scoringPoints, type: q.type, maxScore: q.maxScore }); }} style={btnSecondary}>编辑</button>
+                <button onClick={() => removeQuestion(q.id)} style={btnDanger}>删除</button>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       {/* 创建会话 */}
       {selSet && (
@@ -134,6 +256,17 @@ export default function TeacherDashboard() {
             <button onClick={createSessions} style={btnPrimary}>创建</button>
             <button onClick={exportCsv} style={btnSecondary}>导出 CSV</button>
           </div>
+          {createdSessionLinks.length > 0 && (
+            <div style={{ marginTop: 16, padding: 12, background: "#f0f7ff", borderRadius: 8 }}>
+              <div style={{ fontWeight: "bold", marginBottom: 8 }}>会话链接（复制给对应学生）</div>
+              {createdSessionLinks.map((link) => (
+                <div key={link} style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6 }}>
+                  <code style={{ flex: 1, overflowWrap: "anywhere", fontSize: 12 }}>{link}</code>
+                  <button onClick={() => navigator.clipboard?.writeText(link)} style={btnSecondary}>复制</button>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -181,8 +314,9 @@ export default function TeacherDashboard() {
                   第 {q.order} 题 · {q.body}
                 </div>
                 <div style={{ fontSize: 12, color: "#666", marginTop: 6 }}>
-                  {q.verdict ? `判定: ${q.verdict}` : "未作答"} · 满分: {q.maxScore}
+                  {q.verdict ? `判定: ${q.verdict}` : "未作答"} · 得分: {q.score ?? "-"} / {q.maxScore}
                 </div>
+                {q.comment && <div style={{ fontSize: 13, color: "#555", marginTop: 6 }}>{q.comment}</div>}
                 {q.feedback && (
                   <div style={{ fontSize: 13, color: "#555", marginTop: 6, whiteSpace: "pre-wrap" }}>
                     {q.feedback}
@@ -211,6 +345,24 @@ const input: React.CSSProperties = {
   borderRadius: 8,
   fontSize: 14,
 };
+const textarea: React.CSSProperties = {
+  width: "100%",
+  padding: "10px 14px",
+  border: "1px solid #ddd",
+  borderRadius: 8,
+  fontSize: 14,
+  fontFamily: "inherit",
+  resize: "vertical",
+  boxSizing: "border-box",
+};
+const alertBox: React.CSSProperties = {
+  padding: "10px 14px",
+  background: "#fff1f0",
+  color: "#cf1322",
+  border: "1px solid #ffa39e",
+  borderRadius: 8,
+  cursor: "pointer",
+};
 const btnPrimary: React.CSSProperties = {
   padding: "10px 20px",
   background: "#667eea",
@@ -237,4 +389,9 @@ const btnGhost: React.CSSProperties = {
   borderRadius: 6,
   cursor: "pointer",
   fontSize: 12,
+};
+const btnDanger: React.CSSProperties = {
+  ...btnSecondary,
+  color: "#cf1322",
+  borderColor: "#ffa39e",
 };

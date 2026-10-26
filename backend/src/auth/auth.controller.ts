@@ -1,11 +1,16 @@
 import { Body, Controller, Post } from "@nestjs/common";
-import { IsString, IsNotEmpty } from "class-validator";
+import { IsString, IsNotEmpty, MaxLength } from "class-validator";
 import { AuthService } from "./auth.service";
 
 class LoginBody {
   @IsString()
   @IsNotEmpty()
   username!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(128)
+  password!: string;
 }
 
 @Controller("auth")
@@ -14,6 +19,6 @@ export class AuthController {
 
   @Post("login")
   async login(@Body() body: LoginBody) {
-    return this.authService.login(body.username);
+    return this.authService.login(body.username, body.password);
   }
 }

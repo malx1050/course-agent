@@ -55,6 +55,7 @@ export interface Answer {
   content: string;
   verdict: Verdict;
   feedback: string;
+  followUpQuestion: string;
   isBest: boolean;
   createdAt: string;
 }
@@ -65,6 +66,7 @@ export interface Answer {
 export interface EvaluateResult {
   verdict: Verdict;
   feedback: string;
+  followUpQuestion: string;
 }
 
 /** 最终评分（单题） */
@@ -85,7 +87,8 @@ export interface ScoreBatchResult {
 
 /** 学生登录请求 */
 export interface LoginDto {
-  username: string; // 简化：先用用户名，后续加密码
+  username: string;
+  password: string;
 }
 
 /** 登录响应（JWT） */
@@ -127,6 +130,7 @@ export interface StudentSessionResponse {
   status: SessionStatus;
   currentIndex: number;
   questionSetId: string;
+  questionSetTitle: string;
   questions: StudentQuestionView[]; // 仅题目骨架 + 历史回答 + 最佳回答标记
 }
 
@@ -145,6 +149,7 @@ export interface StudentAnswerView {
   content: string;
   verdict: Verdict;
   feedback: string;
+  followUpQuestion: string;
   isBest: boolean;
   createdAt: string;
 }
@@ -152,8 +157,8 @@ export interface StudentAnswerView {
 /** 学生：finalize 后的完整成绩视图 */
 export interface FinalizedSessionResponse extends StudentSessionResponse {
   status: "finalized";
-  finalScore: number;
-  finalComment: string;
+  finalScore: number | null;
+  finalComment: string | null;
   scores: ScoreItem[]; // 每道题的得分
 }
 
@@ -163,8 +168,38 @@ export interface TeacherSessionResult {
   student: { id: string; name: string };
   status: SessionStatus;
   finalScore: number | null;
-  scores: ScoreItem[];
-  completedAt: string | null;
+  finalComment: string | null;
+  scores: TeacherQuestionResult[];
+  finalizedAt: string | null;
+}
+
+export interface TeacherQuestionResult {
+  questionId: string;
+  order: number;
+  body: string;
+  verdict: Verdict | null;
+  feedback: string | null;
+  maxScore: number;
+  score: number | null;
+  comment: string | null;
+}
+
+export interface QuestionSetSummary extends QuestionSet {
+  _count: { questions: number };
+}
+
+export interface StudentSessionSummary {
+  id: string;
+  questionSetTitle: string;
+  status: SessionStatus;
+  currentIndex: number;
+  questionCount: number;
+  createdAt: string;
+  finalScore?: number | null;
+}
+
+export interface TeacherSessionSummary extends StudentSessionSummary {
+  student: { id: string; name: string; username: string };
 }
 
 // ---- 通用 ----

@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { hashPassword } from "../src/auth/password";
 
 const prisma = new PrismaClient();
 
@@ -6,18 +7,18 @@ async function main() {
   // ---- 创建 1 个教师 + 2 个学生 ----
   const teacher = await prisma.user.upsert({
     where: { username: "teacher01" },
-    update: {},
-    create: { role: "teacher", name: "李老师", username: "teacher01" },
+    update: { passwordHash: hashPassword("Teacher@123") },
+    create: { role: "teacher", name: "李老师", username: "teacher01", passwordHash: hashPassword("Teacher@123") },
   });
   const studentA = await prisma.user.upsert({
     where: { username: "studentA" },
-    update: {},
-    create: { role: "student", name: "张三", username: "studentA" },
+    update: { passwordHash: hashPassword("Student@123") },
+    create: { role: "student", name: "张三", username: "studentA", passwordHash: hashPassword("Student@123") },
   });
   const studentB = await prisma.user.upsert({
     where: { username: "studentB" },
-    update: {},
-    create: { role: "student", name: "李四", username: "studentB" },
+    update: { passwordHash: hashPassword("Student@123") },
+    create: { role: "student", name: "李四", username: "studentB", passwordHash: hashPassword("Student@123") },
   });
 
   // ---- 创建 1 个题集 ----

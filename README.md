@@ -12,9 +12,9 @@
 |----|------|
 | 后端 | NestJS 10 + TypeScript |
 | 数据库 | SQLite + Prisma 5.22 |
-| 鉴权 | JWT（`@nestjs/jwt` + passport-jwt）+ 角色守卫 |
-| LLM | OpenAI 兼容 API（本地 DeepSeek-Coder-7B / Qwen2.5-7B） |
-| 前端 | React 18 + Vite 6 + TypeScript + react-router-dom + axios |
+| 鉴权 | 用户名 + 密码（scrypt 哈希）+ JWT + 角色守卫 |
+| LLM | Ollama 部署的 DeepSeek（OpenAI 兼容接口） |
+| 前端 | React 19 + Vite 6 + TypeScript + react-router-dom + axios |
 | 模型服务 | uv 管理 Python 环境，vLLM / Ollama 部署 |
 | 容器化 | Docker 多阶段构建 + nginx SPA 回退 |
 
@@ -64,8 +64,9 @@ npm run dev                    # 默认 http://localhost:3000/api
 ```
 
 seed 数据：
-- 教师：`teacher01`（李老师）
-- 学生：`studentA`（张三）、`studentB`（李四）
+- 教师：`teacher01` / `Teacher@123`（李老师）
+- 学生：`studentA` / `Student@123`（张三）
+- 学生：`studentB` / `Student@123`（李四）
 - 题集 `seed-set-network-intro`，含 3 道计算机网络题目
 
 ### 3. 前端
@@ -80,11 +81,19 @@ Vite 已配置 `/api` 代理到 `http://localhost:3000`。
 
 ### 4. 模型服务
 
-**方式 A — Ollama（最简单）**
+**Ollama + DeepSeek（本地运行，不使用 Docker）**
 
 ```bash
-ollama pull deepseek-coder:6.7b
-ollama serve --port 8000
+ollama pull deepseek-r1:7b
+ollama serve
+```
+
+Ollama 默认监听 `http://localhost:11434`。后端 `.env` 已配置为：
+
+```
+LLM_BASE_URL=http://localhost:11434/v1
+LLM_MODEL=deepseek-r1:7b
+LLM_API_KEY=ollama
 ```
 
 **方式 B — vLLM（GPU，高吞吐）**
@@ -95,7 +104,7 @@ uv add vllm
 uv run python -m vllm serve <MODEL_PATH> --port 8000
 ```
 
-确保后端 `.env` 中：
+如使用其他 OpenAI 兼容服务，再修改后端 `.env`：
 
 ```
 LLM_BASE_URL=http://localhost:8000/v1
@@ -163,6 +172,7 @@ npm run test:cov
   - S-FN-01 finalized 后写操作 → 409
   - S-T-01 未答完 finalize → 400
   - S-T-03 重复创建会话幂等复用
+  - 未提交当前题目时禁止推进状态机
 
 集成测试使用独立 `test-e2e.db`，mock LLMClient，不依赖本地模型。
 
@@ -173,11 +183,13 @@ npm run test:cov
 | 方法 | 路径 | 角色 | 说明 |
 |------|------|------|------|
 | POST | `/api/auth/login` | 公开 | 用户名登录，返回 JWT |
+| GET | `/api/student/sessions` | 学生 | 查看自己的答题会话列表 |
 | GET | `/api/student/sessions/:id` | 学生 | 获取会话（未完成时不含分数/参考答案） |
 | POST | `/api/student/sessions/:id/answers` | 学生 | 提交回答，返回定性 `{verdict, feedback}` |
 | POST | `/api/student/sessions/:id/advance` | 学生 | 推进到下一题（后端状态机确认） |
 | POST | `/api/student/sessions/:id/finalize` | 学生 | 提交全部，触发批量最终评分 |
 | POST | `/api/teacher/sessions` | 教师 | 为学生创建会话（幂等） |
+| GET | `/api/teacher/question-sets/:id/sessions` | 教师 | 查看题集下的会话进度 |
 | GET | `/api/teacher/sessions/:id/results` | 教师 | 查看会话成绩 |
 | GET | `/api/teacher/question-sets/:id/export` | 教师 | 导出 CSV |
 | POST/PUT/DELETE | `/api/teacher/question-sets`、`/questions` | 教师 | 题集与题目 CRUD |
@@ -189,6 +201,8 @@ npm run test:cov
 - **逐题定性评价**：学生作答后只收到 `verdict`（correct / partial / needs_improvement）和文字反馈，**不含任何数字分数**，避免应试倾向。
 - **最佳回答选取**：同一题可多次作答，取 verdict 等级最高者；等级相同取最后一次。
 - **批量最终评分**：finalize 时把所有题目打包成**单次** LLM 调用，避免 N 次串行导致 HTTP 超时。
-- **后端二次校验**：LLM 返回的分数被截断到 `[0, maxScore]`，总分超出设定值时按比例缩放并在评语中追加告警。
-- **LLM 降级**：模型不可用时，逐题评价降级为固定文案，最终评分降级为 0 分，业务流程不中断。
+- **后端二次校验**：LLM 返回的分数被截断到 `[0, maxScore]`，未知题目、重复题目和漏题会被拒绝，总分超出设定值时按比例缩放。
+- **LLM 降级**：逐题评价不可用时仍保存回答；最终评分不可用时返回可重试错误，不会把会话错误标记为已完成。
 - **finalized 防写**：会话完成后所有写接口返回 409，确保成绩不可篡改。
+- **成绩可恢复**：分项成绩以 JSON 随会话持久化，刷新页面或服务重启后仍能看到各题得分。
+- **完整答题入口**：教师创建会话后可直接复制学生链接，学生登录首页可看到自己的会话列表。
