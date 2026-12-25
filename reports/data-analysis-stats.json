@@ -17,13 +17,13 @@
       "defects": 112,
       "subs": 100
     },
-    "approach_deviation": {
-      "defects": 97,
-      "subs": 91
-    },
     "boundary": {
       "defects": 55,
       "subs": 47
+    },
+    "approach_deviation": {
+      "defects": 97,
+      "subs": 91
     },
     "variable_use": {
       "defects": 84,
@@ -157,5 +157,5 @@
       "structural_redundancy": 0.502
     }
   },
-  "generatedReport": "reports\\竞赛代码数据完整分析报告_2026-12-25.docx"
+  "generatedReport": "reports\\竞赛代码数据完整分析报告_2026-12-25_v2.docx"
 }

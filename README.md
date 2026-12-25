@@ -146,7 +146,7 @@ C++ 评阅不再作为独立侧栏模块，而是题目集中的一种题型 `co
 
 运行依赖：本机 `g++`/`gcc`（编译检查）；运行判题需要 WSL Ubuntu（默认 `Ubuntu-26.04`，可用 `JUDGE_WSL_DISTRO` 指定）及其中的 `g++`；数据库需已导入竞赛数据与运行判定（`npm run import:verdicts`，见 `data/README.md`）。
 
-数据现状与分类报告见 `reports/竞赛代码数据完整分析报告_2026-12-25.docx`（生成脚本 `reports/generate_data_report.py`）。
+数据现状与分类报告见 `reports/竞赛代码数据完整分析报告_2026-12-25_v2.docx`（生成脚本 `reports/generate_data_report.py`）；逐文件主类/次类/判题状态清单见 `reports/file-classification.csv`。
 
 ## 项目目录
 

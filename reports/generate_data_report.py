@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+import sys
+
 import collections
 import io
 import json
@@ -640,6 +642,49 @@ add_table(doc, ["大类", "对应现有标签", "证据来源", "当前可靠性
 ], widths=[2.4, 4.1, 3.6, 3.4, 3.2], font_size=7.7)
 add_para(doc, "与 OJ 判题状态的映射：CE→A；WA→B/C；RE→C；TLE→C（死循环/输入阻塞）或 D（复杂度）；MLE→C/D；AC 仍可能存在 E（以及少量 D/E 质量问题）。因此“判题状态”应作为独立维度，不要和五类诊断混成一个字段。")
 
+add_heading(doc, "3.6 逐文件主类判定（450 份）", 2)
+add_para(doc, "为让“每份文件属于哪一类”可以直接核对，本报告把五类落成一条明确的判定规则，并对 450 份提交逐份给出主类、次类和判题状态。逐份清单见 reports/file-classification.csv 与 file-classification.json。")
+add_para(doc, "判定规则（主类取最高优先级）：A 语法/编译 > B 关键语句缺失 > C 语义/行为漏洞 > D 思路/算法偏差 > E 结构/冗余 > N 无标注缺陷。A=存在 syntax 或运行 CE；B=存在 missing_statement；C=存在 boundary / loop_control / variable_use；D=存在 approach_deviation；E=存在 structural_redundancy 且无更高优先级项；N=人工标注无任何缺陷（不等同 accepted）。")
+class_def = {
+    "A": ("A 语法/编译", "syntax"),
+    "B": ("B 关键语句缺失", "missing_statement"),
+    "C": ("C 语义/行为漏洞", "boundary / loop_control / variable_use"),
+    "D": ("D 思路/算法偏差", "approach_deviation"),
+    "E": ("E 结构/冗余", "structural_redundancy"),
+    "N": ("N 无标注缺陷", "—"),
+}
+defect_class = {"syntax": "A", "missing_statement": "B", "boundary": "C", "loop_control": "C", "variable_use": "C", "approach_deviation": "D", "structural_redundancy": "E"}
+class_order = ["A", "B", "C", "D", "E", "N"]
+primary_counts = collections.Counter()
+contains_counts = collections.Counter()
+for sid, lab in labels.items():
+    classes = {defect_class[d["type"]] for d in lab.get("defects", []) if d["type"] in defect_class}
+    primary_counts[min(classes, key=class_order.index) if classes else "N"] += 1
+    for c in classes:
+        contains_counts[c] += 1
+class_rows = [
+    [class_def[c][0], class_def[c][1], primary_counts.get(c, 0), f"{primary_counts.get(c, 0) / len(subs) * 100:.1f}%", contains_counts.get(c, 0)]
+    for c in class_order
+]
+add_table(doc, ["主类", "对应细标签", "主类份数", "占全部提交", "人工标注含该类"], class_rows, widths=[3.0, 5.5, 1.5, 2.0, 2.7], font_size=9.2)
+add_para(doc, f"说明：B 类为 0 是当前标注口径的结果（450 份 labels-final 中没有 missing_statement），不代表数据里没有“缺少关键语句”；引擎可在有测试且运行失败时给出候选，但尚未回写人工标签，因此不混入本表。D 类“人工标注含该类”为 {contains_counts.get('D', 0)} 份，但多数同时含更高优先级的 C 或 A，所以主类为 D 的只有 {primary_counts.get('D', 0)} 份。")
+runtime_by_id_report = {}
+for key, item in runtime_problems.items():
+    for r in item["results"]:
+        runtime_by_id_report[r["submissionId"]] = r
+cross = collections.Counter()
+for s in subs:
+    if s["submissionId"] not in runtime_by_id_report:
+        continue
+    classes = {defect_class[d["type"]] for d in labels[s["submissionId"]].get("defects", []) if d["type"] in defect_class}
+    primary = min(classes, key=class_order.index) if classes else "N"
+    cross[(runtime_by_id_report[s["submissionId"]]["verdict"], primary)] += 1
+cross_rows = [[v] + [cross.get((v, c), 0) for c in class_order] for v in ["AC", "CE", "WA", "RE", "TLE", "MLE"]]
+add_table(doc, ["运行判定", "A", "B", "C", "D", "E", "N"], cross_rows, widths=[2.4, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5], font_size=9.2)
+add_para(doc, "可见：通过不等于无缺陷（AC 中有 E 类 39 份、C 类 2 份）；未通过也并非都有缺陷标注（WA 中 3 份主类 N）。")
+add_body_note = "逐份清单字段：submissionId、contest、problemLabel、compiler、accepted、runtimeVerdict、testsPassed/testsTotal、compileOk、primaryClass、primaryLabel、secondaryClasses、allClasses、defectTypes、defectCount、confidence、labelConflict。"
+add_para(doc, add_body_note, size=8.5, color="475467")
+
 # ---------------------------------------------------------------------------
 # 四、运行级判定
 # ---------------------------------------------------------------------------
@@ -784,7 +829,10 @@ add_table(doc, ["文件", "说明"], [
     ["data/engine/m3-eval.json、m4-eval.json", "M3/M4 评估结果"],
     ["data/engine/missing-statement.md", "语句缺失检测的报告与变异验证"],
     ["data/engine/anti-overfit.md", "防过拟合措施与未完成项"],
+    ["reports/file-classification.csv", "450 份提交的逐文件主类/次类/判题状态清单"],
+    ["reports/file-classification.json、classification.md", "分类规则、统计与说明"],
     ["reports/generate_data_report.py", "本报告生成脚本（可重跑）"],
+    ["reports/build_classification.py", "逐文件分类脚本（可重跑）"],
 ], widths=[8.0, 8.6], font_size=8.2)
 add_para(doc, "复现本报告：在项目根目录运行 python reports/generate_data_report.py；运行判定批量生成命令见 data/runtime/README.md。")
 
@@ -813,7 +861,8 @@ add_table(doc, ["竞赛", "题号", "提交", "原 accepted", "C/C++", "测试�
 add_para(doc, "注：运行判定只针对有测试的三道题；“原 accepted”来自原始数据；标注缺陷为 labels-final 中该题全部缺陷条数。", size=8, color="6B7280")
 
 OUT.mkdir(parents=True, exist_ok=True)
-report_path = OUT / "竞赛代码数据完整分析报告_2026-12-25.docx"
+out_name = sys.argv[1] if len(sys.argv) > 1 else "竞赛代码数据完整分析报告_2026-12-25.docx"
+report_path = OUT / out_name
 doc.save(report_path)
 
 # 统计 JSON，便于后续复用
