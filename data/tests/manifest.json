@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "source": "synthetic-v1",
+  "problems": [
+    {
+      "problemKey": "兰州大学第9届程序设计竞赛|7-1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "file": "lu-7-1.json",
+      "source": "synthetic-v1",
+      "generator": "make_synthetic_tests.py",
+      "note": "输入年份 2018..2077 全枚举；oracle 为字符串模板"
+    },
+    {
+      "problemKey": "兰州大学第9届程序设计竞赛|7-3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "file": "lu-7-3.json",
+      "source": "synthetic-v1",
+      "generator": "make_synthetic_tests.py",
+      "note": "按清单顺序贪心购买；边界/全买/全不买/随机/最大规模"
+    },
+    {
+      "problemKey": "兰州大学第9届程序设计竞赛|7-13",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "file": "lu-7-13.json",
+      "source": "synthetic-v1",
+      "generator": "make_synthetic_tests.py",
+      "note": "按物品价值查询；含边界/随机/最大规模；避开 .005 舍入边界"
+    }
+  ]
+}

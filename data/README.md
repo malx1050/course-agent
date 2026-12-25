@@ -31,6 +31,13 @@
 - 一致性报告：`annotation/agreement-report.md`
 - 数据集卡：`annotation/dataset-card.md`
 
+## 运行级判定与合成测试
+
+- 测试集：`data/tests/`（说明见 `data/tests/README.md`）；当前覆盖兰大 7-1、7-3、7-13。
+- 运行器：`data/tools/judge_runner.py`、批量驱动 `judge_dataset.py`（WSL Ubuntu + g++，限时限内存）。
+- 判定结果：`data/runtime/verdicts.json`（说明见 `data/runtime/README.md`）；194 份 C/C++ 提交得到 AC 175、CE 6、WA 12、RE 1、TLE 0、MLE 0。
+- 已发现 4 条 `accepted=True` 标签与运行结果冲突（输出格式不符），需要在后续人工复核。
+
 ## 引擎（M1 表示层 / M2 归一化 / M3 匹配 / M4 规则检测 / M5 三级提示）
 
 - 说明：`data/engine/README.md`

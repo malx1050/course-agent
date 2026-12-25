@@ -1,0 +1,371 @@
+{
+ "problemKey": "兰州大学第9届程序设计竞赛|7-1",
+ "contest": "兰州大学第9届程序设计竞赛",
+ "problemLabel": "7-1",
+ "file": "lu-7-1.json",
+ "source": "synthetic-v1",
+ "generator": "make_synthetic_tests.py",
+ "note": "输入年份 2018..2077 全枚举；oracle 为字符串模板",
+ "cases": [
+  {
+   "id": "7-1-2018",
+   "kind": "boundary",
+   "input": "2018\n",
+   "expectedOutput": "Welcome to participate in 2018 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2019",
+   "kind": "generated",
+   "input": "2019\n",
+   "expectedOutput": "Welcome to participate in 2019 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2020",
+   "kind": "generated",
+   "input": "2020\n",
+   "expectedOutput": "Welcome to participate in 2020 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2021",
+   "kind": "generated",
+   "input": "2021\n",
+   "expectedOutput": "Welcome to participate in 2021 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2022",
+   "kind": "generated",
+   "input": "2022\n",
+   "expectedOutput": "Welcome to participate in 2022 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2023",
+   "kind": "generated",
+   "input": "2023\n",
+   "expectedOutput": "Welcome to participate in 2023 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2024",
+   "kind": "generated",
+   "input": "2024\n",
+   "expectedOutput": "Welcome to participate in 2024 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2025",
+   "kind": "generated",
+   "input": "2025\n",
+   "expectedOutput": "Welcome to participate in 2025 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2026",
+   "kind": "sample",
+   "input": "2026\n",
+   "expectedOutput": "Welcome to participate in 2026 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2027",
+   "kind": "generated",
+   "input": "2027\n",
+   "expectedOutput": "Welcome to participate in 2027 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2028",
+   "kind": "generated",
+   "input": "2028\n",
+   "expectedOutput": "Welcome to participate in 2028 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2029",
+   "kind": "generated",
+   "input": "2029\n",
+   "expectedOutput": "Welcome to participate in 2029 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2030",
+   "kind": "generated",
+   "input": "2030\n",
+   "expectedOutput": "Welcome to participate in 2030 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2031",
+   "kind": "generated",
+   "input": "2031\n",
+   "expectedOutput": "Welcome to participate in 2031 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2032",
+   "kind": "generated",
+   "input": "2032\n",
+   "expectedOutput": "Welcome to participate in 2032 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2033",
+   "kind": "generated",
+   "input": "2033\n",
+   "expectedOutput": "Welcome to participate in 2033 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2034",
+   "kind": "generated",
+   "input": "2034\n",
+   "expectedOutput": "Welcome to participate in 2034 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2035",
+   "kind": "generated",
+   "input": "2035\n",
+   "expectedOutput": "Welcome to participate in 2035 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2036",
+   "kind": "generated",
+   "input": "2036\n",
+   "expectedOutput": "Welcome to participate in 2036 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2037",
+   "kind": "generated",
+   "input": "2037\n",
+   "expectedOutput": "Welcome to participate in 2037 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2038",
+   "kind": "generated",
+   "input": "2038\n",
+   "expectedOutput": "Welcome to participate in 2038 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2039",
+   "kind": "generated",
+   "input": "2039\n",
+   "expectedOutput": "Welcome to participate in 2039 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2040",
+   "kind": "generated",
+   "input": "2040\n",
+   "expectedOutput": "Welcome to participate in 2040 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2041",
+   "kind": "generated",
+   "input": "2041\n",
+   "expectedOutput": "Welcome to participate in 2041 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2042",
+   "kind": "generated",
+   "input": "2042\n",
+   "expectedOutput": "Welcome to participate in 2042 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2043",
+   "kind": "generated",
+   "input": "2043\n",
+   "expectedOutput": "Welcome to participate in 2043 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2044",
+   "kind": "generated",
+   "input": "2044\n",
+   "expectedOutput": "Welcome to participate in 2044 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2045",
+   "kind": "generated",
+   "input": "2045\n",
+   "expectedOutput": "Welcome to participate in 2045 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2046",
+   "kind": "generated",
+   "input": "2046\n",
+   "expectedOutput": "Welcome to participate in 2046 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2047",
+   "kind": "generated",
+   "input": "2047\n",
+   "expectedOutput": "Welcome to participate in 2047 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2048",
+   "kind": "generated",
+   "input": "2048\n",
+   "expectedOutput": "Welcome to participate in 2048 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2049",
+   "kind": "generated",
+   "input": "2049\n",
+   "expectedOutput": "Welcome to participate in 2049 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2050",
+   "kind": "generated",
+   "input": "2050\n",
+   "expectedOutput": "Welcome to participate in 2050 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2051",
+   "kind": "generated",
+   "input": "2051\n",
+   "expectedOutput": "Welcome to participate in 2051 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2052",
+   "kind": "generated",
+   "input": "2052\n",
+   "expectedOutput": "Welcome to participate in 2052 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2053",
+   "kind": "generated",
+   "input": "2053\n",
+   "expectedOutput": "Welcome to participate in 2053 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2054",
+   "kind": "generated",
+   "input": "2054\n",
+   "expectedOutput": "Welcome to participate in 2054 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2055",
+   "kind": "generated",
+   "input": "2055\n",
+   "expectedOutput": "Welcome to participate in 2055 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2056",
+   "kind": "generated",
+   "input": "2056\n",
+   "expectedOutput": "Welcome to participate in 2056 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2057",
+   "kind": "generated",
+   "input": "2057\n",
+   "expectedOutput": "Welcome to participate in 2057 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2058",
+   "kind": "generated",
+   "input": "2058\n",
+   "expectedOutput": "Welcome to participate in 2058 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2059",
+   "kind": "generated",
+   "input": "2059\n",
+   "expectedOutput": "Welcome to participate in 2059 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2060",
+   "kind": "generated",
+   "input": "2060\n",
+   "expectedOutput": "Welcome to participate in 2060 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2061",
+   "kind": "generated",
+   "input": "2061\n",
+   "expectedOutput": "Welcome to participate in 2061 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2062",
+   "kind": "generated",
+   "input": "2062\n",
+   "expectedOutput": "Welcome to participate in 2062 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2063",
+   "kind": "generated",
+   "input": "2063\n",
+   "expectedOutput": "Welcome to participate in 2063 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2064",
+   "kind": "generated",
+   "input": "2064\n",
+   "expectedOutput": "Welcome to participate in 2064 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2065",
+   "kind": "generated",
+   "input": "2065\n",
+   "expectedOutput": "Welcome to participate in 2065 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2066",
+   "kind": "generated",
+   "input": "2066\n",
+   "expectedOutput": "Welcome to participate in 2066 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2067",
+   "kind": "generated",
+   "input": "2067\n",
+   "expectedOutput": "Welcome to participate in 2067 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2068",
+   "kind": "generated",
+   "input": "2068\n",
+   "expectedOutput": "Welcome to participate in 2068 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2069",
+   "kind": "generated",
+   "input": "2069\n",
+   "expectedOutput": "Welcome to participate in 2069 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2070",
+   "kind": "generated",
+   "input": "2070\n",
+   "expectedOutput": "Welcome to participate in 2070 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2071",
+   "kind": "generated",
+   "input": "2071\n",
+   "expectedOutput": "Welcome to participate in 2071 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2072",
+   "kind": "generated",
+   "input": "2072\n",
+   "expectedOutput": "Welcome to participate in 2072 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2073",
+   "kind": "generated",
+   "input": "2073\n",
+   "expectedOutput": "Welcome to participate in 2073 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2074",
+   "kind": "generated",
+   "input": "2074\n",
+   "expectedOutput": "Welcome to participate in 2074 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2075",
+   "kind": "generated",
+   "input": "2075\n",
+   "expectedOutput": "Welcome to participate in 2075 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2076",
+   "kind": "generated",
+   "input": "2076\n",
+   "expectedOutput": "Welcome to participate in 2076 LZU programming contest!\n"
+  },
+  {
+   "id": "7-1-2077",
+   "kind": "boundary",
+   "input": "2077\n",
+   "expectedOutput": "Welcome to participate in 2077 LZU programming contest!\n"
+  }
+ ]
+}
