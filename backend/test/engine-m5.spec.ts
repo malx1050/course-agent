@@ -1,6 +1,7 @@
 import {
   buildDefectHints,
   buildFeedback,
+  buildRuntimeHints,
   checkHintLeakage,
   chooseLevel,
   type EvidenceDefect,
@@ -59,5 +60,26 @@ describe("M5 three-level feedback", () => {
     const fb = buildFeedback([]);
     expect(fb.items).toHaveLength(0);
     expect(fb.summary).toContain("未发现");
+  });
+
+  it("运行级提示：WA 三级，反例出现在方向层", () => {
+    const hints = buildRuntimeHints({
+      verdict: "WA",
+      passedTests: 5,
+      totalTests: 10,
+      firstFailure: { testId: "T-3", input: "1 2\n", expectedOutput: "3\n", actualOutput: "2\n" },
+    });
+    expect(hints.map((h) => h.label)).toEqual(["现象", "方向", "思路线索"]);
+    expect(hints[0].text).toContain("5/10");
+    expect(hints[1].text).toContain("T-3");
+    expect(hints.every((h) => checkHintLeakage(h.text).ok)).toBe(true);
+  });
+
+  it("运行级提示：CE/RE/TLE/MLE 都有三级模板", () => {
+    for (const verdict of ["CE", "RE", "TLE", "MLE"]) {
+      const hints = buildRuntimeHints({ verdict, passedTests: 0, totalTests: 10, compileMessage: "error: expected ';'" });
+      expect(hints).toHaveLength(3);
+      expect(hints.map((h) => h.label)).toEqual(["现象", "方向", "思路线索"]);
+    }
   });
 });

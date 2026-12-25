@@ -5,7 +5,9 @@ import { normalizeAnalysis } from "../engine/match";
 import { cosineFeatureMaps, wlFeatureMap } from "../engine/similarity";
 import { detectDefects, type PredictedDefect } from "../engine/defects";
 import { compileCheck } from "../engine/compile";
-import { buildFeedback, chooseLevel, type EvidenceDefect } from "../engine/feedback";
+import { buildFeedback, buildRuntimeHints, chooseLevel, type EvidenceDefect, type FeedbackHint } from "../engine/feedback";
+import { judgeCode, getJudgeTestMeta, type JudgeRuntimeResult } from "../engine/judge";
+import { computeScore } from "../engine/score";
 import { APPROACH_LIBRARY_THRESHOLD } from "../engine/constants";
 
 type FeatureList = Map<string, number>[];
@@ -44,17 +46,23 @@ export class ContestService {
       _count: { _all: true },
     });
     const acceptedMap = new Map(acceptedGroups.map((g) => [g.problemId, g._count._all]));
-    return problems.map((p) => ({
-      id: p.id,
-      contest: p.contest.title,
-      label: p.label,
-      title: p.title,
-      order: p.order,
-      statementPreview: p.statement.slice(0, 140),
-      importedSubmissions: p._count.submissions,
-      importedAccepted: acceptedMap.get(p.id) ?? 0,
-      webSubmissions: p._count.codeSubmissions,
-    }));
+    return problems.map((p) => {
+      const meta = getJudgeTestMeta(`${p.contest.title}|${p.label}`);
+      return {
+        id: p.id,
+        contest: p.contest.title,
+        label: p.label,
+        title: p.title,
+        order: p.order,
+        statementPreview: p.statement.slice(0, 140),
+        importedSubmissions: p._count.submissions,
+        importedAccepted: acceptedMap.get(p.id) ?? 0,
+        webSubmissions: p._count.codeSubmissions,
+        hasTests: Boolean(meta),
+        testSource: meta?.source ?? null,
+        testCaseCount: meta?.caseCount ?? 0,
+      };
+    });
   }
 
   async getProblem(actor: Actor, id: string) {
@@ -67,6 +75,7 @@ export class ContestService {
     });
     if (!p) throw new NotFoundException("题目不存在");
     const accepted = await this.prisma.submission.count({ where: { problemId: id, accepted: true } });
+    const meta = getJudgeTestMeta(`${p.contest.title}|${p.label}`);
     return {
       id: p.id,
       contest: p.contest.title,
@@ -78,6 +87,9 @@ export class ContestService {
       importedSubmissions: p._count.submissions,
       importedAccepted: accepted,
       webSubmissions: p._count.codeSubmissions,
+      hasTests: Boolean(meta),
+      testSource: meta?.source ?? null,
+      testCaseCount: meta?.caseCount ?? 0,
     };
   }
 
@@ -97,6 +109,10 @@ export class ContestService {
       compiler: r.compiler,
       testCount: r.testCount,
       code: r.code,
+      verdict: r.verdict,
+      testsPassed: r.testsPassed,
+      testsTotal: r.testsTotal,
+      verdictSource: r.verdictSource,
       defects: this.parseJson(r.annotation?.defectsJson ?? "[]", []),
     }));
   }
@@ -120,6 +136,7 @@ export class ContestService {
     });
     return rows.map((r) => {
       const defects = this.parseJson(r.defectsJson, []) as unknown[];
+      const score = this.parseJson(r.scoreJson, { total: null }) as { total?: number | null };
       return {
         id: r.id,
         problemId: r.problemId,
@@ -127,6 +144,8 @@ export class ContestService {
         label: r.problem.label,
         createdAt: r.createdAt.toISOString(),
         compileOk: r.compileOk,
+        verdict: r.verdict,
+        score: score?.total ?? null,
         recommendedLevel: r.recommendedLevel,
         attemptCount: r.attemptCount,
         defectCount: Array.isArray(defects) ? defects.length : 0,
@@ -135,7 +154,17 @@ export class ContestService {
   }
 
   async teacherOverview() {
-    const [problems, imported, importedAccepted, annotations, codeSubmissionCount, recent, recentDefects] = await Promise.all([
+    const [
+      problems,
+      imported,
+      importedAccepted,
+      annotations,
+      codeSubmissionCount,
+      recent,
+      recentDefects,
+      importedVerdictGroups,
+      webVerdictGroups,
+    ] = await Promise.all([
       this.prisma.contestProblem.findMany({
         include: {
           contest: { select: { title: true } },
@@ -153,7 +182,18 @@ export class ContestService {
         take: 10,
       }),
       this.prisma.codeSubmission.findMany({ select: { defectsJson: true }, take: 500, orderBy: { createdAt: "desc" } }),
+      this.prisma.submission.groupBy({ by: ["verdict"], _count: { _all: true } }),
+      this.prisma.codeSubmission.groupBy({ by: ["verdict"], _count: { _all: true } }),
     ]);
+
+    const importedVerdictCounts: Record<string, number> = {};
+    for (const g of importedVerdictGroups) {
+      if (g.verdict) importedVerdictCounts[g.verdict] = g._count._all;
+    }
+    const webVerdictCounts: Record<string, number> = {};
+    for (const g of webVerdictGroups) {
+      if (g.verdict) webVerdictCounts[g.verdict] = g._count._all;
+    }
 
     const defectCounts: Record<string, number> = {};
     for (const a of annotations) {
@@ -185,6 +225,8 @@ export class ContestService {
       },
       datasetDefectCounts: defectCounts,
       webDefectCounts,
+      importedVerdictCounts,
+      webVerdictCounts,
       problems: problems.map((p) => ({
         id: p.id,
         contest: p.contest.title,
@@ -201,6 +243,8 @@ export class ContestService {
         recommendedLevel: r.recommendedLevel,
         attemptCount: r.attemptCount,
         compileOk: r.compileOk,
+        verdict: r.verdict,
+        score: (this.parseJson(r.scoreJson, { total: null }) as { total?: number | null }).total ?? null,
         defects: this.parseJson(r.defectsJson, []),
       })),
     };
@@ -215,21 +259,44 @@ export class ContestService {
     });
     if (!problem) throw new NotFoundException("题目不存在");
 
+    const problemKey = `${problem.contest.title}|${problem.label}`;
+    const testMeta = getJudgeTestMeta(problemKey);
     const started = Date.now();
     const analysis = await analyzeSource(code);
     const detection = await detectDefects(code);
     let defects: PredictedDefect[] = [...detection.defects];
     const compile = await compileCheck(code, { compiler, timeoutMs: 10000 });
+    let compileOk = compile.ok;
+    let compileMessage = compile.message;
+    let compileFirstLine = compile.firstErrorLine ?? null;
+    let runtimeResult: JudgeRuntimeResult | null = null;
+    let runtimeSource: string | null = null;
+
+    // 有测试数据的题目：再跑一次 WSL 运行级判题；编译失败时直接使用编译错误，不运行测试
+    if (compile.ok && testMeta) {
+      const outcome = await judgeCode(problemKey, code, { stopOnFailure: false });
+      if (outcome.available && outcome.result) {
+        runtimeResult = outcome.result;
+        runtimeSource = outcome.source ?? null;
+        if (runtimeResult.verdict === "CE") {
+          compileOk = false;
+          compileMessage = runtimeResult.compile.message;
+          const m = /main\.cpp:(\d+)/.exec(compileMessage);
+          compileFirstLine = m ? Number(m[1]) : 1;
+        }
+      }
+    }
+
     // 编译结果优先判定 syntax：编译失败时只保留 syntax（与标注规范一致）
-    if (!compile.ok) {
-      const line = compile.firstErrorLine ?? 1;
+    if (!compileOk) {
+      const line = compileFirstLine ?? 1;
       defects = [
         {
           type: "syntax",
           startLine: line,
           endLine: line,
-          evidence: compile.message.slice(0, 120),
-          note: `编译失败：${compile.message}`,
+          evidence: compileMessage.slice(0, 120),
+          note: `编译失败：${compileMessage}`,
           rule: "compile-error",
         },
       ];
@@ -239,7 +306,7 @@ export class ContestService {
 
     let nearestLibrary: number | null = null;
     let referenceBest: number | null = null;
-    if (compile.ok) {
+    if (compileOk) {
       const library = await this.ensureLibrary(problemId, problem.referenceCode);
       const reference = this.referenceFeatures.get(problemId) ?? [];
       const studentFeatures = normalizeAnalysis(analysis).map((fn) => wlFeatureMap(fn));
@@ -258,9 +325,14 @@ export class ContestService {
       }
     }
 
+    const verdict = runtimeResult?.verdict ?? (compileOk ? null : "CE");
+    const testsPassed = runtimeResult ? runtimeResult.passedTests : verdict === "CE" && testMeta ? 0 : null;
+    const testsTotal = runtimeResult ? runtimeResult.totalTests : verdict === "CE" && testMeta ? testMeta.caseCount : null;
+    const verdictSource = runtimeSource ?? (verdict === "CE" && testMeta ? "compile-check" : null);
+
     const prior = await this.prisma.codeSubmission.findMany({
       where: { userId: actor.userId, problemId },
-      select: { defectsJson: true },
+      select: { defectsJson: true, verdict: true },
       orderBy: { createdAt: "desc" },
     });
     const attemptCount = prior.length + 1;
@@ -268,7 +340,9 @@ export class ContestService {
     let sameErrorRepeated = 0;
     for (const p of prior) {
       const prev = this.parseJson(p.defectsJson, []) as Array<{ type?: string }>;
-      if (prev.some((d) => d.type && currentTypes.has(d.type))) sameErrorRepeated += 1;
+      const sameDefect = prev.some((d) => d.type && currentTypes.has(d.type));
+      const sameVerdict = Boolean(verdict && p.verdict && p.verdict === verdict);
+      if (sameDefect || sameVerdict) sameErrorRepeated += 1;
     }
     const recommendedLevel = chooseLevel(attemptCount, sameErrorRepeated);
 
@@ -281,15 +355,51 @@ export class ContestService {
       confidence: CONFIDENCE_BY_RULE[d.rule] ?? "medium",
     }));
     const feedback = buildFeedback(evidenceDefects);
+    const runtimeHints: FeedbackHint[] = verdict
+      ? buildRuntimeHints({
+          verdict,
+          passedTests: testsPassed,
+          totalTests: testsTotal,
+          firstFailure: runtimeResult?.firstFailure ?? null,
+          compileMessage: runtimeResult?.compile.message ?? compileMessage,
+        })
+      : [];
+    const runtimeInfo = {
+      source: runtimeSource,
+      verdict,
+      passedTests: testsPassed,
+      totalTests: testsTotal,
+      testsRun: runtimeResult?.testsRun ?? (verdict === "CE" && testMeta ? 0 : null),
+      firstFailure: runtimeResult?.firstFailure ?? null,
+      compile: {
+        ok: compileOk,
+        message: compileMessage,
+        firstErrorLine: compileFirstLine,
+        timeMs: runtimeResult?.compile.timeMs ?? null,
+      },
+      hints: runtimeHints,
+      tests: runtimeResult?.tests ?? [],
+      maxRuntimeMs: runtimeResult?.maxRuntimeMs ?? null,
+      maxMemoryKb: runtimeResult?.maxMemoryKb ?? null,
+    };
+    const score = computeScore({ verdict, compileOk, testsPassed, testsTotal, defects: evidenceDefects });
     const evidence = {
       schemaVersion: "1.0",
       problemId,
-      problemKey: `${problem.contest.title}|${problem.label}`,
+      problemKey,
       analyzedAt: new Date().toISOString(),
       durationMs: Date.now() - started,
       parse: { hasError: analysis.hasParseError },
-      compile: { ok: compile.ok, firstErrorLine: compile.firstErrorLine, message: compile.message },
+      compile: { ok: compileOk, firstErrorLine: compileFirstLine, message: compileMessage },
       similarity: { nearestLibrary, referenceBest },
+      runtime: {
+        verdict,
+        passedTests: testsPassed,
+        totalTests: testsTotal,
+        verdictSource,
+        firstFailure: runtimeResult?.firstFailure ?? null,
+      },
+      score,
       defects: evidenceDefects,
       attemptCount,
       sameErrorRepeated,
@@ -303,7 +413,13 @@ export class ContestService {
         code,
         compiler,
         parseError: analysis.hasParseError,
-        compileOk: compile.ok,
+        compileOk,
+        verdict,
+        testsPassed,
+        testsTotal,
+        verdictSource,
+        runtimeJson: JSON.stringify(runtimeInfo),
+        scoreJson: JSON.stringify(score),
         defectsJson: JSON.stringify(evidenceDefects),
         feedbackJson: JSON.stringify(feedback),
         evidenceJson: JSON.stringify(evidence),
@@ -374,6 +490,12 @@ export class ContestService {
       createdAt: Date;
       compileOk: boolean | null;
       parseError: boolean;
+      verdict?: string | null;
+      testsPassed?: number | null;
+      testsTotal?: number | null;
+      verdictSource?: string | null;
+      runtimeJson?: string;
+      scoreJson?: string;
       recommendedLevel: number;
       attemptCount: number;
       defectsJson: string;
@@ -399,16 +521,57 @@ export class ContestService {
               rejectedHints: [],
             })),
           };
+
+    const runtimeFull = this.parseJson(row.runtimeJson ?? "{}", {}) as {
+      source?: string | null;
+      verdict?: string | null;
+      passedTests?: number | null;
+      totalTests?: number | null;
+      testsRun?: number | null;
+      firstFailure?: unknown;
+      compile?: unknown;
+      hints?: FeedbackHint[];
+      tests?: unknown[];
+      maxRuntimeMs?: number | null;
+      maxMemoryKb?: number | null;
+    };
+    const allRuntimeHints = (runtimeFull.hints ?? []).filter((h) => h.level >= 1 && h.level <= 3);
+    const visibleRuntimeHints =
+      viewerRole === "teacher"
+        ? allRuntimeHints
+        : allRuntimeHints.filter((h) => h.level <= row.recommendedLevel);
+    const revealCounterexample = viewerRole === "teacher" || row.recommendedLevel >= 2;
+    const runtime = {
+      source: runtimeFull.source ?? row.verdictSource ?? null,
+      verdict: runtimeFull.verdict ?? row.verdict ?? null,
+      passedTests: runtimeFull.passedTests ?? row.testsPassed ?? null,
+      totalTests: runtimeFull.totalTests ?? row.testsTotal ?? null,
+      testsRun: runtimeFull.testsRun ?? null,
+      // 学生首次提交只看到判题症状；重复提交/教师可见反例与逐用例结果
+      firstFailure: revealCounterexample ? runtimeFull.firstFailure ?? null : null,
+      compile: runtimeFull.compile ?? null,
+      tests: viewerRole === "teacher" ? runtimeFull.tests ?? [] : undefined,
+      maxRuntimeMs: runtimeFull.maxRuntimeMs ?? null,
+      maxMemoryKb: runtimeFull.maxMemoryKb ?? null,
+    };
+
     return {
       id: row.id,
       problemId: row.problemId,
       createdAt: row.createdAt.toISOString(),
       parseError: row.parseError,
       compileOk: row.compileOk,
+      verdict: row.verdict ?? runtimeFull.verdict ?? null,
+      testsPassed: row.testsPassed ?? runtimeFull.passedTests ?? null,
+      testsTotal: row.testsTotal ?? runtimeFull.totalTests ?? null,
+      verdictSource: row.verdictSource ?? runtimeFull.source ?? null,
       recommendedLevel: row.recommendedLevel,
       attemptCount: row.attemptCount,
       defects: this.parseJson(row.defectsJson, []),
       feedback: visibleFeedback,
+      runtimeHints: visibleRuntimeHints,
+      runtime,
+      score: this.parseJson(row.scoreJson ?? "{}", {}),
       evidence: this.parseJson(row.evidenceJson, {}),
       student: row.user?.name,
       problemLabel: row.problem?.label,

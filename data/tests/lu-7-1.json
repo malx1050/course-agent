@@ -3,9 +3,10 @@
  "contest": "兰州大学第9届程序设计竞赛",
  "problemLabel": "7-1",
  "file": "lu-7-1.json",
- "source": "synthetic-v1",
+ "source": "synthetic-tests-v1",
  "generator": "make_synthetic_tests.py",
  "note": "输入年份 2018..2077 全枚举；oracle 为字符串模板",
+ "caseCount": 60,
  "cases": [
   {
    "id": "7-1-2018",

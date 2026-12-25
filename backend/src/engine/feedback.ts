@@ -181,6 +181,80 @@ export function chooseLevel(attemptCount: number, sameErrorRepeated: number): Fe
   return 1;
 }
 
+export interface RuntimeFailureInfo {
+  testId?: string;
+  input?: string;
+  expectedOutput?: string;
+  actualOutput?: string;
+  stderr?: string;
+  exitCode?: number | null;
+  runtimeMs?: number | null;
+  memoryKb?: number | null;
+  verdict?: string;
+}
+
+/** 让 OJ 判题结果（CE/WA/RE/TLE/MLE/AC）变成可解释的“现象—方向—思路线索”。 */
+export function buildRuntimeHints(input: {
+  verdict: string;
+  passedTests?: number | null;
+  totalTests?: number | null;
+  firstFailure?: RuntimeFailureInfo | null;
+  compileMessage?: string;
+}): FeedbackHint[] {
+  const { verdict } = input;
+  const passed = Math.max(0, input.passedTests ?? 0);
+  const total = Math.max(0, input.totalTests ?? 0);
+  const counts = total > 0 ? `（通过 ${passed}/${total} 个测试点）` : "";
+  const fail = input.firstFailure;
+  let texts: string[];
+
+  if (verdict === "CE") {
+    texts = [
+      `编译未通过${counts}。`,
+      "编译器给出的第一条错误需要优先处理；先定位到具体语句。",
+      "修复第一条编译错误后重新编译，后续错误常由第一处引起。",
+    ];
+  } else if (verdict === "WA") {
+    texts = [
+      `部分测试未通过${counts}。`,
+      fail?.testId
+        ? `反例：测试 ${fail.testId} 的输出与期望不一致；对照证据区的输入/输出逐行模拟。`
+        : "存在输出不一致的测试点；对照输入、期望输出与实际输出。",
+      "优先检查边界、循环范围、变量初值和输出格式；用最小输入复现一次。",
+    ];
+  } else if (verdict === "RE") {
+    texts = [
+      `运行异常${counts}。`,
+      "检查数组越界、除零、空指针、未初始化、递归过深等问题。",
+      "用能复现异常的最小输入手工执行，重点看下标和递归终止条件。",
+    ];
+  } else if (verdict === "TLE") {
+    texts = [
+      `运行超时${counts}。`,
+      "检查是否有死循环、循环变量未推进、重复计算。",
+      "按题目最大规模估算运算次数，并与时间限制比较。",
+    ];
+  } else if (verdict === "MLE") {
+    texts = [
+      `内存超限${counts}。`,
+      "检查数组/容器大小、递归深度、重复分配与拷贝。",
+      "按最大输入估算内存需求，尝试复用或缩小数据结构。",
+    ];
+  } else if (verdict === "AC") {
+    texts = [`全部测试点通过${counts}。`, "可以继续检查边界与极端规模。", "尝试自己构造新的反例验证鲁棒性。"];
+  } else {
+    texts = [];
+  }
+
+  const hints: FeedbackHint[] = [];
+  texts.forEach((text, index) => {
+    const level = (index + 1) as FeedbackLevel;
+    const checked = checkHintLeakage(text);
+    if (checked.ok) hints.push({ level, label: LABELS[level], text });
+  });
+  return hints;
+}
+
 export function buildFeedback(defects: EvidenceDefect[]): FeedbackResult {
   const items: FeedbackItem[] = [];
   for (let i = 0; i < defects.length; i += 1) {

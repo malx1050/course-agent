@@ -3,9 +3,10 @@
  "contest": "兰州大学第9届程序设计竞赛",
  "problemLabel": "7-13",
  "file": "lu-7-13.json",
- "source": "synthetic-v1",
+ "source": "synthetic-tests-v1",
  "generator": "make_synthetic_tests.py",
  "note": "按物品价值查询；含边界/随机/最大规模；避开 .005 舍入边界",
+ "caseCount": 21,
  "cases": [
   {
    "id": "7-13-sample1",

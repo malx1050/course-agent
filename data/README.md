@@ -37,6 +37,7 @@
 - 运行器：`data/tools/judge_runner.py`、批量驱动 `judge_dataset.py`（WSL Ubuntu + g++，限时限内存）。
 - 判定结果：`data/runtime/verdicts.json`（说明见 `data/runtime/README.md`）；194 份 C/C++ 提交得到 AC 175、CE 6、WA 12、RE 1、TLE 0、MLE 0。
 - 已发现 4 条 `accepted=True` 标签与运行结果冲突（输出格式不符），需要在后续人工复核。
+- 判定已导入数据库（`backend: npm run import:verdicts`）；Web 评阅会实时调用同一运行沙箱并展示 verdict/测试通过数/反例/部分分。
 
 ## 引擎（M1 表示层 / M2 归一化 / M3 匹配 / M4 规则检测 / M5 三级提示）
 

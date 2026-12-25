@@ -31,16 +31,20 @@
 
 - `data/runtime/verdicts.json`：按题目分组的完整结果（每条含 verdict、passed/total、首错用例、编译与运行信息）。
 - `data/runtime/verdicts.jsonl`：扁平化版本，便于后续导入或训练。
-- 生成命令（在 Windows 侧）：
+- 已通过 `npm run import:verdicts` 导入 `Submission.verdict/testsPassed/testsTotal/verdictSource`；教师历史答卷列表会显示运行判定。
+- Web 评阅会即时调用同一沙箱（`JUDGE_WSL_DISTRO`，默认 `Ubuntu-26.04`），在评阅结果中展示 verdict、通过数、失败反例（学生端第二次提交后可见）、运行级三级提示与部分分。
+- 生成/导入命令（在 Windows 侧）：
 
 ```powershell
 $py="C:\Users\mal17\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
 & $py .\course-agent\data\tools\make_synthetic_tests.py
 wsl -d Ubuntu-26.04 -- python3 /mnt/c/.../course-agent/data/tools/judge_dataset.py --workers 4
+cd course-agent\backend; npm run import:verdicts
 ```
 
 ## 尚未完成
 
-- 还没有把运行判定接入 `backend` 与 Web 页面；当前只是离线数据。
-- 还没有“语句缺失”专门的运行/静态判定；下一步将结合 PDG/CFG 与等价写法库。
-- 部分分评分、官方测试导入与更多题目（含 TLE/MLE 样例）待做。
+- 还没有“语句缺失”专项检测（将结合 PDG/CFG 对齐、等价写法库与运行反例）。
+- 没有测试数据的题目只做静态分析，评分只给静态部分分；正确性总分需要官方/合成测试。
+- 官方测试导入接口和更多题目（含自然 TLE/MLE 样例）待做。
+- 目前运行沙箱依赖本机 WSL；生产部署需要换成真正的隔离沙箱。

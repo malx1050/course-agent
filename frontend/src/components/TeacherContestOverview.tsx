@@ -13,6 +13,8 @@ interface Overview {
   };
   datasetDefectCounts: Record<string, number>;
   webDefectCounts: Record<string, number>;
+  importedVerdictCounts: Record<string, number>;
+  webVerdictCounts: Record<string, number>;
   problems: Array<{
     id: string;
     contest: string;
@@ -29,8 +31,19 @@ interface Overview {
     recommendedLevel: number;
     attemptCount: number;
     compileOk: boolean | null;
+    verdict?: string | null;
+    score?: number | null;
   }>;
 }
+
+const VERDICT_LABELS: Record<string, string> = {
+  AC: "通过",
+  CE: "编译错误",
+  WA: "答案错误",
+  RE: "运行错误",
+  TLE: "运行超时",
+  MLE: "内存超限",
+};
 
 const TYPE_LABELS: Record<string, string> = {
   syntax: "语法/编译",
@@ -93,6 +106,38 @@ export default function TeacherContestOverview() {
           </section>
 
           <section style={panel}>
+            <h2 style={title}>运行判定分布</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+              <div>
+                <div style={{ color: "#667085", fontSize: 13, marginBottom: 8 }}>历史答卷（合成/官方测试）</div>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {Object.entries(data.importedVerdictCounts).length === 0 && <span style={{ color: "#98a2b3" }}>暂无运行判定</span>}
+                  {Object.entries(data.importedVerdictCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([verdict, count]) => (
+                      <span key={verdict} style={verdictTag}>
+                        {VERDICT_LABELS[verdict] ?? verdict} {count}
+                      </span>
+                    ))}
+                </div>
+              </div>
+              <div>
+                <div style={{ color: "#667085", fontSize: 13, marginBottom: 8 }}>课堂提交</div>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {Object.entries(data.webVerdictCounts).length === 0 && <span style={{ color: "#98a2b3" }}>暂无运行判定</span>}
+                  {Object.entries(data.webVerdictCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([verdict, count]) => (
+                      <span key={verdict} style={verdictTag}>
+                        {VERDICT_LABELS[verdict] ?? verdict} {count}
+                      </span>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section style={panel}>
             <h2 style={title}>题目数据</h2>
             <div style={{ overflowX: "auto" }}>
               <table style={table}>
@@ -136,7 +181,10 @@ export default function TeacherContestOverview() {
                     <strong style={{ color: "#101828" }}>{s.student}</strong> · {s.problem} · 第 {s.attemptCount} 次
                   </span>
                   <span>
-                    {new Date(s.createdAt).toLocaleString()} · 编译{s.compileOk ? "通过" : "未通过"} · 层级 {s.recommendedLevel}
+                    {new Date(s.createdAt).toLocaleString()} · 编译{s.compileOk ? "通过" : "未通过"}
+                    {s.verdict ? ` · ${VERDICT_LABELS[s.verdict] ?? s.verdict}` : ""}
+                    {s.score !== null && s.score !== undefined ? ` · 得分 ${s.score}` : ""}
+                    {" · "}层级 {s.recommendedLevel}
                   </span>
                 </div>
               ))}
@@ -166,6 +214,14 @@ const panel: React.CSSProperties = {
 };
 const title: React.CSSProperties = { margin: "0 0 14px", fontSize: 17 };
 const miniCard: React.CSSProperties = { border: "1px solid #e4e7ec", borderRadius: 8, padding: 12 };
+const verdictTag: React.CSSProperties = {
+  fontSize: 12,
+  padding: "4px 10px",
+  borderRadius: 999,
+  border: "1px solid #e4e7ec",
+  background: "#f8fafc",
+  color: "#344054",
+};
 const table: React.CSSProperties = { width: "100%", borderCollapse: "collapse", fontSize: 13 };
 const th: React.CSSProperties = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #e4e7ec", color: "#667085", fontWeight: 600 };
 const td: React.CSSProperties = { padding: "8px 10px", borderBottom: "1px solid #f2f4f7", color: "#344054" };

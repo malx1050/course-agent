@@ -183,6 +183,10 @@ model Submission {
   createdAt      DateTime       @default(now())
 
   annotation     Annotation?
+  verdict        String?        // AC / CE / WA / RE / TLE / MLE（运行级判定）
+  testsPassed    Int?
+  testsTotal     Int?
+  verdictSource  String?        // synthetic-tests-v1 / official
 
   @@unique([contestantId, problemId])
   @@index([problemId])
@@ -221,6 +225,12 @@ model CodeSubmission {
   status           String         @default("completed") // completed | failed
   parseError       Boolean        @default(false)
   compileOk        Boolean?
+  verdict          String?
+  testsPassed      Int?
+  testsTotal       Int?
+  verdictSource    String?
+  runtimeJson      String         @default("{}")
+  scoreJson        String         @default("{}")
   defectsJson      String         @default("[]")
   feedbackJson     String         @default("{}")
   evidenceJson     String         @default("{}")

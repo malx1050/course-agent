@@ -90,10 +90,26 @@ function main(): void {
     ? (JSON.parse(fs.readFileSync(compilePath, "utf-8")) as { records: Record<string, CompileRecord> }).records
     : {};
   const m3ById = new Map(m3.records.map((r) => [r.submissionId, r]));
+  const verdictPath = path.join(root, "data", "runtime", "verdicts.json");
+  const runtimeFile = fs.existsSync(verdictPath)
+    ? (JSON.parse(fs.readFileSync(verdictPath, "utf-8")) as {
+        source: string;
+        problems: Record<string, { results: Array<{ submissionId: string; verdict: string; passedTests: number; totalTests: number; testsRun?: number; accepted: boolean; firstFailure?: unknown }> }>;
+      })
+    : null;
+  const runtimeById = new Map<string, { source: string; verdict: string; passedTests: number; totalTests: number; testsRun?: number; accepted: boolean; firstFailure?: unknown }>();
+  if (runtimeFile) {
+    for (const p of Object.values(runtimeFile.problems)) {
+      for (const r of p.results) {
+        runtimeById.set(r.submissionId, { ...r, source: runtimeFile.source });
+      }
+    }
+  }
 
   const records = m4.records.map((r) => {
     const m3rec = m3ById.get(r.submissionId);
     const comp = compileRecords[r.submissionId] ?? null;
+    const rt = runtimeById.get(r.submissionId);
     return {
       submissionId: r.submissionId,
       problemKey: `${r.contest}|${r.problemLabel}`,
@@ -106,6 +122,17 @@ function main(): void {
       parse: { hasError: r.parseError },
       compile: comp
         ? { ok: comp.ok, firstErrorLine: comp.firstErrorLine, message: comp.message, compiler: comp.compiler }
+        : null,
+      runtime: rt
+        ? {
+            source: rt.source,
+            verdict: rt.verdict,
+            passedTests: rt.passedTests,
+            totalTests: rt.totalTests,
+            testsRun: rt.testsRun ?? null,
+            firstFailure: rt.firstFailure ?? null,
+            labelConflict: (rt.verdict === "AC") !== rt.accepted,
+          }
         : null,
       similarity: m3rec
         ? {
@@ -136,7 +163,10 @@ function main(): void {
     schemaVersion: "1.0",
     generatedAt: new Date().toISOString(),
     description: "AI 代码评阅引擎的提交级结构化证据（C++）",
-    counts: { submissions: records.length },
+    counts: {
+      submissions: records.length,
+      withRuntimeVerdict: records.filter((r) => r.runtime).length,
+    },
     records,
   };
   fs.writeFileSync(path.join(engineDir, "evidence-v1.json"), JSON.stringify(out, null, 2), "utf-8");

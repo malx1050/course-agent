@@ -14,6 +14,9 @@ interface ProblemSummary {
   importedSubmissions: number;
   importedAccepted: number;
   webSubmissions: number;
+  hasTests?: boolean;
+  testSource?: string | null;
+  testCaseCount?: number;
 }
 
 export default function ContestProblemsPage() {
@@ -76,7 +79,8 @@ export default function ContestProblemsPage() {
                   {p.statementPreview.replace(/\s+/g, " ").slice(0, 80)}…
                 </p>
                 <div style={{ color: "#667085", fontSize: 12, marginTop: 10 }}>
-                  课堂提交 {p.webSubmissions} 次
+                  课堂提交 {p.webSubmissions} 次 ·{" "}
+                  {p.hasTests ? `运行判题 ${p.testCaseCount ?? 0} 个测试点` : "暂无运行测试数据"}
                 </div>
               </button>
             ))}

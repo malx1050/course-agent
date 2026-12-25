@@ -3,9 +3,10 @@
  "contest": "兰州大学第9届程序设计竞赛",
  "problemLabel": "7-3",
  "file": "lu-7-3.json",
- "source": "synthetic-v1",
+ "source": "synthetic-tests-v1",
  "generator": "make_synthetic_tests.py",
  "note": "按清单顺序贪心购买；边界/全买/全不买/随机/最大规模",
+ "caseCount": 24,
  "cases": [
   {
    "id": "7-3-sample1",

@@ -17,7 +17,8 @@
     "engine:m4": "ts-node -T src/engine/m4-cli.ts",
     "engine:compile": "ts-node -T src/engine/compile-check-cli.ts",
     "engine:evidence": "ts-node -T src/engine/evidence-cli.ts",
-    "engine:m5": "ts-node -T src/engine/m5-cli.ts"
+    "engine:m5": "ts-node -T src/engine/m5-cli.ts",
+    "import:verdicts": "ts-node -T prisma/import_verdicts.ts"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"

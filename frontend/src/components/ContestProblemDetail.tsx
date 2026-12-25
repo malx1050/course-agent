@@ -14,6 +14,39 @@ interface ProblemDetail {
   importedSubmissions: number;
   importedAccepted: number;
   webSubmissions: number;
+  hasTests?: boolean;
+  testSource?: string | null;
+  testCaseCount?: number;
+}
+
+interface RuntimeFailure {
+  testId?: string;
+  input?: string;
+  expectedOutput?: string;
+  actualOutput?: string;
+  stderr?: string;
+  exitCode?: number | null;
+  runtimeMs?: number | null;
+  memoryKb?: number | null;
+  verdict?: string;
+}
+
+interface ScoreDimension {
+  key: string;
+  label: string;
+  max: number;
+  earned: number | null;
+  note?: string;
+}
+
+interface ScoreResult {
+  available?: boolean;
+  total?: number | null;
+  staticScore?: number;
+  staticMax?: number;
+  dimensions?: ScoreDimension[];
+  deductions?: Array<{ reason: string; points: number }>;
+  note?: string;
 }
 
 interface ReviewDefect {
@@ -47,6 +80,23 @@ interface ReviewResult {
   recommendedLevel: number;
   attemptCount: number;
   defects: ReviewDefect[];
+  verdict?: string | null;
+  testsPassed?: number | null;
+  testsTotal?: number | null;
+  verdictSource?: string | null;
+  runtimeHints?: FeedbackHint[];
+  runtime?: {
+    source?: string | null;
+    verdict?: string | null;
+    passedTests?: number | null;
+    totalTests?: number | null;
+    testsRun?: number | null;
+    firstFailure?: RuntimeFailure | null;
+    compile?: { ok?: boolean; message?: string; firstErrorLine?: number | null } | null;
+    maxRuntimeMs?: number | null;
+    maxMemoryKb?: number | null;
+  };
+  score?: ScoreResult;
   feedback: { summary: string; items: FeedbackItem[] };
   evidence: {
     compile?: { ok?: boolean; message?: string };
@@ -63,6 +113,10 @@ interface ImportedSubmission {
   compiler: string;
   testCount: number;
   code: string;
+  verdict?: string | null;
+  testsPassed?: number | null;
+  testsTotal?: number | null;
+  verdictSource?: string | null;
   defects: Array<{ type: string; startLine?: number; endLine?: number; note?: string }>;
 }
 
@@ -71,6 +125,8 @@ interface MySubmission {
   problemId: string;
   createdAt: string;
   compileOk: boolean | null;
+  verdict?: string | null;
+  score?: number | null;
   recommendedLevel: number;
   attemptCount: number;
   defectCount: number;
@@ -92,6 +148,24 @@ const TYPE_COLORS: Record<string, string> = {
   variable_use: "#6941c6",
   approach_deviation: "#175cd3",
   structural_redundancy: "#475467",
+};
+
+const VERDICT_LABELS: Record<string, string> = {
+  AC: "通过",
+  CE: "编译错误",
+  WA: "答案错误",
+  RE: "运行错误",
+  TLE: "运行超时",
+  MLE: "内存超限",
+};
+
+const VERDICT_COLORS: Record<string, string> = {
+  AC: "#16794b",
+  CE: "#b42318",
+  WA: "#b54708",
+  RE: "#b42318",
+  TLE: "#6941c6",
+  MLE: "#9a3412",
 };
 
 export default function ContestProblemDetail() {
@@ -174,6 +248,10 @@ export default function ContestProblemDetail() {
           <h1 style={{ fontSize: 24, margin: "18px 0 4px" }}>{problem.contest} · 题目 {problem.label}</h1>
           <div style={{ color: "#667085", fontSize: 13 }}>
             历史提交 {problem.importedSubmissions} 份，已通过 {problem.importedAccepted} 份 · 课堂提交 {problem.webSubmissions} 次
+            {" · "}
+            {problem.hasTests
+              ? `运行判题：${problem.testCaseCount ?? 0} 个测试点（${problem.testSource ?? "未知来源"}）`
+              : "运行判题：暂无测试数据"}
           </div>
 
           <section style={panel}>
@@ -214,6 +292,21 @@ export default function ContestProblemDetail() {
             <section style={panel}>
               <h2 style={sectionTitle}>评阅结果</h2>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
+                {result.verdict && (
+                  <span style={statusChip(VERDICT_COLORS[result.verdict] ?? "#344054")}>
+                    判题结果：{VERDICT_LABELS[result.verdict] ?? result.verdict}
+                  </span>
+                )}
+                {result.testsTotal ? (
+                  <span style={statusChip("#344054")}>
+                    测试点：{result.testsPassed ?? 0}/{result.testsTotal}
+                  </span>
+                ) : (
+                  <span style={statusChip("#667085")}>暂无运行测试数据</span>
+                )}
+                {result.score && result.score.total !== null && result.score.total !== undefined && (
+                  <span style={statusChip("#175cd3")}>综合得分：{result.score.total}/100</span>
+                )}
                 <span style={statusChip(result.compileOk ? "#16794b" : "#b42318")}>
                   编译：{result.compileOk ? "通过" : "未通过"}
                 </span>
@@ -227,6 +320,70 @@ export default function ContestProblemDetail() {
               </div>
 
               <p style={{ color: "#475467", lineHeight: 1.6 }}>{result.feedback.summary}</p>
+
+              {result.runtimeHints && result.runtimeHints.length > 0 && (
+                <div style={runtimePanel}>
+                  <strong style={{ fontSize: 13 }}>运行级提示</strong>
+                  <div style={{ display: "grid", gap: 6, marginTop: 8 }}>
+                    {result.runtimeHints.map((hint) => (
+                      <div key={`runtime-${hint.level}`} style={hintRow}>
+                        <span style={hintBadge(hint.level)}>{hint.label}</span>
+                        <span style={{ color: "#344054", fontSize: 13, lineHeight: 1.55 }}>{hint.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {result.runtime?.firstFailure && (
+                <div style={counterexamplePanel}>
+                  <strong style={{ fontSize: 13 }}>
+                    失败反例：测试 {result.runtime.firstFailure.testId ?? "-"} · 退出码 {result.runtime.firstFailure.exitCode ?? "-"}
+                  </strong>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 8 }}>
+                    <div>
+                      <div style={miniLabel}>输入</div>
+                      <pre style={miniPre}>{result.runtime.firstFailure.input ?? "(空)"}</pre>
+                    </div>
+                    <div>
+                      <div style={miniLabel}>期望输出</div>
+                      <pre style={miniPre}>{result.runtime.firstFailure.expectedOutput ?? "(空)"}</pre>
+                      <div style={miniLabel}>实际输出</div>
+                      <pre style={miniPre}>{result.runtime.firstFailure.actualOutput ?? "(空)"}</pre>
+                    </div>
+                  </div>
+                  {result.runtime.firstFailure.stderr && (
+                    <pre style={{ ...miniPre, borderColor: "#fda29b", color: "#b42318" }}>
+                      {result.runtime.firstFailure.stderr}
+                    </pre>
+                  )}
+                </div>
+              )}
+
+              {result.score && (
+                <div style={scorePanel}>
+                  <strong style={{ fontSize: 13 }}>
+                    评分明细
+                    {result.score.total !== null && result.score.total !== undefined
+                      ? `：${result.score.total}/100`
+                      : `：静态部分 ${result.score.staticScore ?? 0}/${result.score.staticMax ?? 0}`}
+                  </strong>
+                  <div style={{ display: "grid", gap: 4, marginTop: 8 }}>
+                    {(result.score.dimensions ?? []).map((dim) => (
+                      <div key={dim.key} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#475467" }}>
+                        <span>{dim.label}{dim.note ? `（${dim.note}）` : ""}</span>
+                        <span>{dim.earned === null ? "—" : `${dim.earned}/${dim.max}`}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {(result.score.deductions ?? []).length > 0 && (
+                    <div style={{ color: "#667085", fontSize: 12, marginTop: 8 }}>
+                      扣分明细：{result.score.deductions?.map((d) => `${d.reason} -${d.points}`).join("；")}
+                    </div>
+                  )}
+                  {result.score.note && <div style={{ color: "#98a2b3", fontSize: 12, marginTop: 6 }}>{result.score.note}</div>}
+                </div>
+              )}
 
               {!result.compileOk && result.evidence?.compile?.message && (
                 <pre style={{ ...codeStyle, borderColor: "#fda29b", color: "#b42318" }}>
@@ -277,8 +434,14 @@ export default function ContestProblemDetail() {
               <div style={{ display: "grid", gap: 8 }}>
                 {mySubs.map((s) => (
                   <div key={s.id} style={{ display: "flex", justifyContent: "space-between", color: "#475467", fontSize: 13 }}>
-                    <span>{new Date(s.createdAt).toLocaleString()} · 第 {s.attemptCount} 次</span>
-                    <span>{s.defectCount} 条缺陷 · 层级 {s.recommendedLevel}</span>
+                    <span>
+                      {new Date(s.createdAt).toLocaleString()} · 第 {s.attemptCount} 次
+                      {s.verdict ? ` · ${VERDICT_LABELS[s.verdict] ?? s.verdict}` : ""}
+                    </span>
+                    <span>
+                      {s.score !== null && s.score !== undefined ? `得分 ${s.score} · ` : ""}
+                      {s.defectCount} 条缺陷 · 层级 {s.recommendedLevel}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -302,6 +465,12 @@ export default function ContestProblemDetail() {
                       <span style={{ marginLeft: 8, color: "#667085", fontSize: 12 }}>
                         {s.compiler} · {s.testCount} 个测试点 · 标注 {s.defects.length} 条
                       </span>
+                      {s.verdict && (
+                        <span style={{ marginLeft: 8, color: VERDICT_COLORS[s.verdict] ?? "#344054", fontSize: 12 }}>
+                          运行判定：{VERDICT_LABELS[s.verdict] ?? s.verdict}
+                          {s.testsTotal ? `（${s.testsPassed ?? 0}/${s.testsTotal}）` : ""}
+                        </span>
+                      )}
                     </summary>
                     <pre style={codeStyle}>{s.code}</pre>
                   </details>
@@ -384,6 +553,41 @@ const statusChip = (color: string): React.CSSProperties => ({
   color,
   background: `${color}0d`,
 });
+const runtimePanel: React.CSSProperties = {
+  border: "1px solid #d1e9ff",
+  background: "#f5faff",
+  borderRadius: 8,
+  padding: 12,
+  marginTop: 12,
+};
+const counterexamplePanel: React.CSSProperties = {
+  border: "1px solid #fedf89",
+  background: "#fffcf5",
+  borderRadius: 8,
+  padding: 12,
+  marginTop: 12,
+};
+const scorePanel: React.CSSProperties = {
+  border: "1px solid #e4e7ec",
+  background: "#f8fafc",
+  borderRadius: 8,
+  padding: 12,
+  marginTop: 12,
+};
+const miniLabel: React.CSSProperties = { color: "#667085", fontSize: 12, marginBottom: 4 };
+const miniPre: React.CSSProperties = {
+  fontFamily: "Consolas, 'Courier New', monospace",
+  fontSize: 12,
+  background: "#fff",
+  border: "1px solid #e4e7ec",
+  borderRadius: 6,
+  padding: 8,
+  margin: "0 0 8px",
+  whiteSpace: "pre-wrap",
+  wordBreak: "break-word",
+  maxHeight: 180,
+  overflowY: "auto",
+};
 const defectCard: React.CSSProperties = {
   border: "1px solid #e4e7ec",
   borderRadius: 8,

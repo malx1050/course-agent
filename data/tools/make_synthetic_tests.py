@@ -22,6 +22,7 @@ rng = random.Random(20261225)
 
 def write(entry, cases):
     os.makedirs(OUT, exist_ok=True)
+    entry = {**entry, "caseCount": len(cases)}
     fname = entry["file"]
     with io.open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
         json.dump({**entry, "cases": cases}, f, ensure_ascii=False, indent=1)
@@ -39,7 +40,7 @@ def make_7_1():
         })
     return write({
         "problemKey": "兰州大学第9届程序设计竞赛|7-1", "contest": "兰州大学第9届程序设计竞赛", "problemLabel": "7-1",
-        "file": "lu-7-1.json", "source": "synthetic-v1", "generator": "make_synthetic_tests.py",
+        "file": "lu-7-1.json", "source": "synthetic-tests-v1", "generator": "make_synthetic_tests.py",
         "note": "输入年份 2018..2077 全枚举；oracle 为字符串模板",
     }, cases)
 
@@ -76,7 +77,7 @@ def make_7_3():
         add(f"7-3-random-{i+1:02d}", "generated", n, b, a)
     return write({
         "problemKey": "兰州大学第9届程序设计竞赛|7-3", "contest": "兰州大学第9届程序设计竞赛", "problemLabel": "7-3",
-        "file": "lu-7-3.json", "source": "synthetic-v1", "generator": "make_synthetic_tests.py",
+        "file": "lu-7-3.json", "source": "synthetic-tests-v1", "generator": "make_synthetic_tests.py",
         "note": "按清单顺序贪心购买；边界/全买/全不买/随机/最大规模",
     }, cases)
 
@@ -167,14 +168,14 @@ def make_7_13():
 
     return write({
         "problemKey": "兰州大学第9届程序设计竞赛|7-13", "contest": "兰州大学第9届程序设计竞赛", "problemLabel": "7-13",
-        "file": "lu-7-13.json", "source": "synthetic-v1", "generator": "make_synthetic_tests.py",
+        "file": "lu-7-13.json", "source": "synthetic-tests-v1", "generator": "make_synthetic_tests.py",
         "note": "按物品价值查询；含边界/随机/最大规模；避开 .005 舍入边界",
     }, cases)
 
 
 def main():
     entries = [make_7_1(), make_7_3(), make_7_13()]
-    manifest = {"schemaVersion": "1.0", "source": "synthetic-v1", "problems": entries}
+    manifest = {"schemaVersion": "1.0", "source": "synthetic-tests-v1", "problems": entries}
     with io.open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     for e in entries:
