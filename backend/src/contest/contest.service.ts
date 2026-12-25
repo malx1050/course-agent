@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { PrismaService } from "../prisma/prisma.service";
 import { analyzeSource } from "../engine/analyzer";
 import { normalizeAnalysis } from "../engine/match";
+import { categorize, chooseBestMissing, isNoiseNode, mainSequence, type SeqNode } from "../engine/missing";
 import { cosineFeatureMaps, wlFeatureMap } from "../engine/similarity";
 import { detectDefects, type PredictedDefect } from "../engine/defects";
 import { compileCheck } from "../engine/compile";
@@ -27,8 +28,9 @@ const CONFIDENCE_BY_RULE: Record<string, string> = {
 
 @Injectable()
 export class ContestService {
-  private readonly libraryCache = new Map<string, Array<{ submissionId: string; features: FeatureList }>>();
+  private readonly libraryCache = new Map<string, Array<{ submissionId: string; features: FeatureList; mainSeq: SeqNode[] }>>();
   private readonly referenceFeatures = new Map<string, FeatureList>();
+  private readonly referenceMainSeq = new Map<string, SeqNode[]>();
 
   constructor(private readonly prisma: PrismaService) {}
 
@@ -323,6 +325,31 @@ export class ContestService {
           rule: "library-similarity",
         });
       }
+
+      // 语句缺失：仅在运行失败时，与最相近的已通过写法做语句序列 LCS 对齐
+      if (runtimeResult && ["WA", "RE", "TLE", "MLE"].includes(runtimeResult.verdict)) {
+        const studentSeq = mainSequence(normalizeAnalysis(analysis));
+        const references = [...library.map((e) => e.mainSeq), this.referenceMainSeq.get(problemId) ?? []].filter((s) => s.length > 0);
+        const candidate = chooseBestMissing(studentSeq, references);
+        if (candidate && candidate.similarity >= 0.8) {
+          let added = 0;
+          for (const m of candidate.missing) {
+            if (added >= 3) break;
+            if (isNoiseNode(m.node)) continue;
+            const line = m.anchorLine || 1;
+            const cat = categorize(m.node);
+            defects.push({
+              type: "missing_statement",
+              startLine: line,
+              endLine: line,
+              evidence: `bestPatternSimilarity=${candidate.similarity.toFixed(3)}`,
+              note: `与最相近的已通过写法对齐后，疑似缺少${cat}语句`,
+              rule: "pattern-diff",
+            });
+            added += 1;
+          }
+        }
+      }
     }
 
     const verdict = runtimeResult?.verdict ?? (compileOk ? null : "CE");
@@ -430,10 +457,10 @@ export class ContestService {
     return { ...this.toReviewResponse(saved, actor.role), problemLabel: problem.label, contest: problem.contest.title };
   }
 
-  private async ensureLibrary(problemId: string, referenceCode: string): Promise<Array<{ submissionId: string; features: FeatureList }>> {
+  private async ensureLibrary(problemId: string, referenceCode: string): Promise<Array<{ submissionId: string; features: FeatureList; mainSeq: SeqNode[] }>> {
     const cached = this.libraryCache.get(problemId);
     if (cached) return cached;
-    const entries: Array<{ submissionId: string; features: FeatureList }> = [];
+    const entries: Array<{ submissionId: string; features: FeatureList; mainSeq: SeqNode[] }> = [];
     const subs = await this.prisma.submission.findMany({
       where: { problemId, accepted: true },
       select: { id: true, code: true },
@@ -444,21 +471,25 @@ export class ContestService {
         if (analysis.hasParseError) continue;
         const fns = normalizeAnalysis(analysis);
         if (!fns.length) continue;
-        entries.push({ submissionId: s.id, features: fns.map((fn) => wlFeatureMap(fn)) });
+        entries.push({ submissionId: s.id, features: fns.map((fn) => wlFeatureMap(fn)), mainSeq: mainSequence(fns) });
       } catch {
         // 单条语料失败不影响模式库
       }
     }
     let refFeatures: FeatureList = [];
+    let refMainSeq: SeqNode[] = [];
     if (referenceCode) {
       try {
         const analysis = await analyzeSource(referenceCode);
-        refFeatures = normalizeAnalysis(analysis).map((fn) => wlFeatureMap(fn));
+        const fns = normalizeAnalysis(analysis);
+        refFeatures = fns.map((fn) => wlFeatureMap(fn));
+        refMainSeq = mainSequence(fns);
       } catch {
         // ignore
       }
     }
     this.referenceFeatures.set(problemId, refFeatures);
+    this.referenceMainSeq.set(problemId, refMainSeq);
     this.libraryCache.set(problemId, entries);
     return entries;
   }

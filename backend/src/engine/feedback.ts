@@ -124,6 +124,13 @@ function textForRule(defect: EvidenceDefect, level: FeedbackLevel): string | nul
         ? "先根据第一处编译错误定位到具体语句。"
         : "修复第一条报错后重新编译；后续报错常由第一处引起。";
   }
+  if (defect.type === "missing_statement") {
+    return level === 1
+      ? `${lineRange(defect)}附近可能缺少关键语句：${defect.note}`
+      : level === 2
+        ? "对照输入—处理—输出流程，检查是否漏掉了计数、更新、判断或输出等必要步骤。"
+        : "选择最相近的已通过写法逐段对齐，重点检查循环体内外、分支前后是否少了一步操作。";
+  }
   if (defect.type === "approach_deviation") {
     return level === 1
       ? "整体写法与本题参考写法差异较大，疑似思路偏差。"

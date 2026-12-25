@@ -100,6 +100,14 @@ syntax 检测（解析失败 = 预测 syntax，校准集 C/C++）：标注 12、
 - 可选 LLM 改写：`FEEDBACK_LLM=1` 时把证据+模板交给 qwen-plus 受限改写，必须过泄漏过滤且（现象层）保留行号，否则回退模板。
 - 全量 450 份：308 条缺陷 → 924 条提示（三级各 308），过滤拒绝 0 条；模板覆盖 6 类 × 3 级 = 18/18。默认不调 LLM。
 
+## 运行级诊断与语句缺失（2026-12-25）
+
+- `backend/src/engine/judge.ts`：调用 WSL 运行沙箱，返回 verdict、通过数、首错反例与逐用例结果。
+- `backend/src/engine/score.ts`：部分分（测试通过率 + 静态缺陷 + 思路；见 README 评分公式）。
+- `backend/src/engine/missing.ts`：main 语句序列 LCS 对齐，报告高置信缺失语句；受控变异验证与局限见 `missing-statement.md`。
+- `backend/src/engine/feedback.ts`：`buildRuntimeHints` 将 CE/WA/RE/TLE/MLE/AC 转成三级提示；与静态提示一样受尝试次数控制。
+- 防过拟合约束与未验证项见 `anti-overfit.md`。
+
 ## 如何运行
 
 ```powershell

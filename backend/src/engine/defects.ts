@@ -8,7 +8,8 @@ export type DefectType =
   | "loop_control"
   | "variable_use"
   | "approach_deviation"
-  | "structural_redundancy";
+  | "structural_redundancy"
+  | "missing_statement";
 
 export interface PredictedDefect {
   type: DefectType;

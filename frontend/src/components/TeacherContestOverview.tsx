@@ -52,6 +52,7 @@ const TYPE_LABELS: Record<string, string> = {
   variable_use: "变量使用",
   approach_deviation: "思路偏差",
   structural_redundancy: "结构冗余",
+  missing_statement: "语句缺失",
 };
 
 export default function TeacherContestOverview() {

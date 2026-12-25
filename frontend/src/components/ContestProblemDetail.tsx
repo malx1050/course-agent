@@ -139,6 +139,7 @@ const TYPE_LABELS: Record<string, string> = {
   variable_use: "变量使用",
   approach_deviation: "思路偏差",
   structural_redundancy: "结构冗余",
+  missing_statement: "语句缺失",
 };
 
 const TYPE_COLORS: Record<string, string> = {
@@ -148,6 +149,7 @@ const TYPE_COLORS: Record<string, string> = {
   variable_use: "#6941c6",
   approach_deviation: "#175cd3",
   structural_redundancy: "#475467",
+  missing_statement: "#c11574",
 };
 
 const VERDICT_LABELS: Record<string, string> = {
