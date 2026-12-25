@@ -14,7 +14,8 @@ export type QuestionType =
   | "multiple_choice"
   | "true_false"
   | "fill_blank"
-  | "code_analysis";
+  | "code_analysis"
+  | "code_submission";
 
 export interface RubricCriterion {
   id: string;
@@ -64,6 +65,8 @@ export interface Question {
   options: ChoiceOption[];
   type: QuestionType;
   maxScore: number;
+  /** C++ 代码题关联的题库题目（ContestProblem.id） */
+  codeProblemId?: string | null;
 }
 
 export interface Session {

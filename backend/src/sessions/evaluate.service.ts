@@ -1,9 +1,19 @@
-import { ConflictException, Injectable, Logger, NotFoundException, OnModuleInit } from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, OnModuleInit } from "@nestjs/common";
 import type { Question } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { LLMClient, type EvaluateResult } from "../llm/llm.client";
 import { parseRubric, type RubricCriterion } from "../llm/rubric";
 import { SessionService } from "./session.service";
+import { ContestService } from "../contest/contest.service";
+
+const CODE_VERDICT_LABELS: Record<string, string> = {
+  AC: "通过",
+  CE: "编译错误",
+  WA: "答案错误",
+  RE: "运行错误",
+  TLE: "运行超时",
+  MLE: "内存超限",
+};
 
 @Injectable()
 export class EvaluateService implements OnModuleInit {
@@ -13,6 +23,7 @@ export class EvaluateService implements OnModuleInit {
     private readonly prisma: PrismaService,
     private readonly llm: LLMClient,
     private readonly sessionService: SessionService,
+    private readonly contestService: ContestService,
   ) {}
 
   async onModuleInit() {
@@ -125,6 +136,122 @@ export class EvaluateService implements OnModuleInit {
       scoreBreakdown: [],
       round: historyAnswers.length + 1,
       readyToAdvance: false,
+    };
+  }
+
+  /**
+   * C++ 代码题：调用运行级评阅引擎（编译/测试/缺陷/提示/部分分），同步写入 Answer。
+   * 与问答题不同，不走 LLM 评分。
+   */
+  async submitCodeAndEvaluate(sessionId: string, questionId: string, studentId: string, content: string) {
+    const question = await this.prisma.question.findUnique({ where: { id: questionId } });
+    if (!question) throw new NotFoundException("题目不存在");
+    if (question.type !== "code_submission" || !question.codeProblemId) {
+      throw new BadRequestException("该题未配置 C++ 题库题目");
+    }
+    const initialSession = await this.sessionService.assertCanAnswer(sessionId);
+    const questions = await this.prisma.question.findMany({
+      where: { questionSetId: initialSession.questionSetId },
+      orderBy: { order: "asc" },
+      select: { id: true },
+    });
+    if (questions[initialSession.currentIndex]?.id !== questionId) {
+      throw new ConflictException("当前题目已变化，请刷新页面后重试");
+    }
+    const historyCount = await this.prisma.answer.count({ where: { sessionId, questionId } });
+
+    const review: any = await this.contestService.review(
+      { userId: studentId, role: "student", name: "" },
+      question.codeProblemId,
+      content,
+    );
+
+    const engine = review.score;
+    let percent = 0;
+    let usedStatic = false;
+    if (engine && engine.total !== null && engine.total !== undefined) {
+      percent = engine.total / 100;
+    } else if (engine && engine.staticMax > 0) {
+      percent = engine.staticScore / engine.staticMax;
+      usedStatic = true;
+    }
+    const score = Math.round(Math.max(0, Math.min(1, percent)) * question.maxScore * 100) / 100;
+    const verdict = review.verdict === "AC" ? "correct" : percent >= 0.6 ? "partial" : "needs_improvement";
+    const label = review.verdict ? CODE_VERDICT_LABELS[review.verdict] ?? review.verdict : "未判定";
+    const testsNote = review.testsTotal ? `通过 ${review.testsPassed ?? 0}/${review.testsTotal} 个测试点` : "暂无运行测试数据";
+    const feedback = `${label}${review.verdict ? `（${review.verdict}）` : ""}，${testsNote}，引擎评分 ${engine?.total ?? "-"}/100${usedStatic ? "（按静态分析折算）" : ""}。${review.feedback?.summary ?? ""}`;
+
+    const lines: string[] = [];
+    lines.push(`判题结果：${label}；${testsNote}。`);
+    lines.push(`引擎评分：${engine?.total ?? "—"}/100${usedStatic ? "（暂无运行测试数据，按静态分析折算）" : ""}；本题折算 ${score}/${question.maxScore}。`);
+    const dimensions = (engine?.dimensions ?? [])
+      .map((d) => `${d.label} ${d.earned === null ? "—" : d.earned}/${d.max}${d.note ? `（${d.note}）` : ""}`)
+      .join("；");
+    if (dimensions) lines.push(`评分维度：${dimensions}`);
+    const deductions = (engine?.deductions ?? []).map((d) => `${d.reason} -${d.points}`).join("；");
+    if (deductions) lines.push(`扣分：${deductions}`);
+    if (review.defects?.length) {
+      lines.push("缺陷证据：");
+      for (const d of review.defects) {
+        lines.push(`- ${d.type} 第 ${d.location.startLine}–${d.location.endLine} 行：${d.note}`);
+      }
+    }
+    if (review.feedback?.items?.length) {
+      lines.push("静态提示：");
+      for (const item of review.feedback.items) {
+        for (const hint of item.hints) lines.push(`- ${hint.label}：${hint.text}`);
+      }
+    }
+    if (review.runtimeHints?.length) {
+      lines.push("运行级提示：");
+      for (const hint of review.runtimeHints) lines.push(`- ${hint.label}：${hint.text}`);
+    }
+    const reasoning = lines.join("\n");
+    const scoreBreakdown = [
+      {
+        id: "cpp-review",
+        title: "C++ 评阅综合得分",
+        maxScore: question.maxScore,
+        score,
+        covered: percent >= 0.6,
+        rationale: review.feedback?.summary ?? "",
+        evidence: `verdict=${review.verdict ?? "-"}; tests=${review.testsPassed ?? 0}/${review.testsTotal ?? 0}`,
+      },
+    ];
+
+    const answer = await this.prisma.answer.create({
+      data: {
+        sessionId,
+        questionId,
+        studentId,
+        content: content.trim(),
+        verdict,
+        evaluationStatus: "completed",
+        feedback,
+        score,
+        maxScore: question.maxScore,
+        isComplete: true,
+        followUpQuestion: "",
+        reasoning,
+        scoreBreakdown: JSON.stringify(scoreBreakdown),
+      },
+    });
+    if (!initialSession.startedAt) {
+      await this.prisma.session.update({ where: { id: sessionId }, data: { startedAt: new Date() } });
+    }
+    return {
+      answerId: answer.id,
+      verdict,
+      evaluationStatus: "completed",
+      feedback,
+      followUpQuestion: "",
+      score,
+      maxScore: question.maxScore,
+      isComplete: true,
+      reasoning,
+      scoreBreakdown,
+      round: historyCount + 1,
+      readyToAdvance: true,
     };
   }
 

@@ -5,5 +5,6 @@ import { ContestService } from "./contest.service";
 @Module({
   controllers: [ContestController],
   providers: [ContestService],
+  exports: [ContestService],
 })
 export class ContestModule {}

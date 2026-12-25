@@ -1,0 +1,161 @@
+{
+  "submissions": 450,
+  "problems": 21,
+  "cppSubmissions": 444,
+  "compilerCounts": {
+    "GXX": 328,
+    "GCC": 110,
+    "PYTHON3": 5,
+    "CLANGXX": 4,
+    "MODERN_GCC": 2,
+    "JAVAC": 1
+  },
+  "annotatedSubmissionsWithDefects": 233,
+  "totalDefects": 385,
+  "defectTypes": {
+    "structural_redundancy": {
+      "defects": 112,
+      "subs": 100
+    },
+    "approach_deviation": {
+      "defects": 97,
+      "subs": 91
+    },
+    "boundary": {
+      "defects": 55,
+      "subs": 47
+    },
+    "variable_use": {
+      "defects": 84,
+      "subs": 67
+    },
+    "loop_control": {
+      "defects": 15,
+      "subs": 14
+    },
+    "syntax": {
+      "defects": 22,
+      "subs": 18
+    }
+  },
+  "acceptedWithDefects": 97,
+  "acceptedWithNonStructuralDefects": 3,
+  "rejectedWithoutDefects": [
+    "cmxt3gotq005q3xi5wppyxu9p"
+  ],
+  "runtime": {
+    "problems": [
+      "兰州大学第9届程序设计竞赛|7-1",
+      "兰州大学第9届程序设计竞赛|7-3",
+      "兰州大学第9届程序设计竞赛|7-13"
+    ],
+    "verdictCounts": {
+      "AC": 175,
+      "CE": 6,
+      "WA": 12,
+      "RE": 1
+    },
+    "labelConflicts": [
+      {
+        "problem": "兰州大学第9届程序设计竞赛|7-1",
+        "submissionId": "cmxt3goy100cq3xi5t0pzcfcx",
+        "accepted": true,
+        "verdict": "WA",
+        "passed": 0,
+        "total": 60,
+        "compiler": "GCC"
+      },
+      {
+        "problem": "兰州大学第9届程序设计竞赛|7-3",
+        "submissionId": "cmxt3goy500cz3xi5tnz4cphp",
+        "accepted": true,
+        "verdict": "WA",
+        "passed": 0,
+        "total": 24,
+        "compiler": "GCC"
+      },
+      {
+        "problem": "兰州大学第9届程序设计竞赛|7-3",
+        "submissionId": "cmxt3gox000b33xi528ucucb2",
+        "accepted": true,
+        "verdict": "WA",
+        "passed": 0,
+        "total": 24,
+        "compiler": "GXX"
+      },
+      {
+        "problem": "兰州大学第9届程序设计竞赛|7-13",
+        "submissionId": "cmxt3goub006s3xi50uwynnq0",
+        "accepted": true,
+        "verdict": "WA",
+        "passed": 0,
+        "total": 21,
+        "compiler": "GXX"
+      }
+    ]
+  },
+  "m4Presence": {
+    "syntax": {
+      "pred": 10,
+      "gold": 12,
+      "p": 1.0,
+      "r": 0.8333333333333334,
+      "f1": 0.9090909090909091
+    },
+    "boundary": {
+      "pred": 2,
+      "gold": 28,
+      "p": 0.5,
+      "r": 0.03571428571428571,
+      "f1": 0.06666666666666667
+    },
+    "loop_control": {
+      "pred": 8,
+      "gold": 10,
+      "p": 0.125,
+      "r": 0.1,
+      "f1": 0.11111111111111112
+    },
+    "variable_use": {
+      "pred": 14,
+      "gold": 48,
+      "p": 0.42857142857142855,
+      "r": 0.125,
+      "f1": 0.19354838709677416
+    },
+    "approach_deviation": {
+      "pred": 113,
+      "gold": 59,
+      "p": 0.37168141592920356,
+      "r": 0.711864406779661,
+      "f1": 0.48837209302325585
+    },
+    "structural_redundancy": {
+      "pred": 20,
+      "gold": 58,
+      "p": 0.7,
+      "r": 0.2413793103448276,
+      "f1": 0.358974358974359
+    },
+    "missing_statement": {
+      "pred": 0,
+      "gold": 0,
+      "p": 0,
+      "r": 0,
+      "f1": 0
+    }
+  },
+  "agreement": {
+    "exact": "265/450（58.9%）",
+    "presence": "393/450（κ=0.746）",
+    "kappa": {
+      "syntax": 1.0,
+      "boundary": 0.677,
+      "loop_control": 0.627,
+      "variable_use": 0.65,
+      "approach_deviation": 0.905,
+      "structural_redundancy": 0.502
+    }
+  },
+  "generatedReport": "reports\\竞赛代码数据完整分析报告_2026-12-25.docx"
+}

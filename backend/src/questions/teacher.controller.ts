@@ -20,7 +20,7 @@ import { hashPassword } from "../auth/password";
 import { LLMClient } from "../llm/llm.client";
 import { normalizeRubric, parseRubric } from "../llm/rubric";
 
-const QUESTION_TYPES = ["short_answer", "command_analysis", "single_choice", "multiple_choice", "true_false", "fill_blank", "code_analysis"] as const;
+const QUESTION_TYPES = ["short_answer", "command_analysis", "single_choice", "multiple_choice", "true_false", "fill_blank", "code_analysis", "code_submission"] as const;
 
 class CreateQuestionSetDto {
   @IsString()
@@ -96,6 +96,11 @@ class CreateQuestionDto {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0.01)
   maxScore!: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  codeProblemId?: string | null;
 }
 
 class UpdateQuestionDto {
@@ -135,6 +140,11 @@ class UpdateQuestionDto {
   @IsInt()
   @Min(1)
   order?: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  codeProblemId?: string | null;
 }
 
 class GenerateRubricDto {
@@ -363,8 +373,9 @@ export class TeacherController {
       ? parseRubric(dto.scoringPoints, dto.maxScore)
       : parseRubric("", dto.maxScore);
     const options = this.normalizeOptions(dto.type, dto.options, dto.referenceAnswer);
+    const codeProblemId = await this.resolveCodeProblemId(dto.type, dto.codeProblemId ?? null);
     return this.prisma.question.create({
-      data: { ...dto, scoringPoints: JSON.stringify(rubric), options: JSON.stringify(options) },
+      data: { ...dto, codeProblemId, scoringPoints: JSON.stringify(rubric), options: JSON.stringify(options) },
     });
   }
 
@@ -388,7 +399,8 @@ export class TeacherController {
     const options = dto.options !== undefined || type === "true_false"
       ? JSON.stringify(this.normalizeOptions(type, dto.options ?? question.options, referenceAnswer))
       : undefined;
-    return this.prisma.question.update({ where: { id }, data: { ...dto, scoringPoints, options } });
+    const codeProblemId = await this.resolveCodeProblemId(type, dto.codeProblemId !== undefined ? dto.codeProblemId : question.codeProblemId);
+    return this.prisma.question.update({ where: { id }, data: { ...dto, codeProblemId, scoringPoints, options } });
   }
 
   @Delete("questions/:id")
@@ -410,6 +422,15 @@ export class TeacherController {
     if (set?.status !== "draft") throw new ConflictException("只有草稿题集可以修改题目");
     const assigned = await this.prisma.session.count({ where: { questionSetId } });
     if (assigned > 0) throw new ConflictException("题集已分配，题目已锁定。请新建题集后修改。");
+  }
+
+  private async resolveCodeProblemId(type: string, codeProblemId?: string | null) {
+    if (type !== "code_submission") return null;
+    const id = codeProblemId?.trim();
+    if (!id) throw new BadRequestException("C++ 代码题需要选择题库题目");
+    const problem = await this.prisma.contestProblem.findUnique({ where: { id }, select: { id: true } });
+    if (!problem) throw new BadRequestException("关联的题库题目不存在");
+    return id;
   }
 
   private normalizeOptions(type: string, raw: string | undefined, referenceAnswer: string) {

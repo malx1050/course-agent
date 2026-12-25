@@ -29,6 +29,30 @@ export class TeacherSessionController {
     private readonly sessionService: SessionService,
   ) {}
 
+  /** 当前教师名下全部会话，供答题结果查询下拉选择。 */
+  @Get("sessions")
+  async listAllSessions(@CurrentUser() actor: CU) {
+    const sessions = await this.prisma.session.findMany({
+      where: { student: { createdById: actor.userId } },
+      include: {
+        student: { select: { id: true, name: true, username: true } },
+        questionSet: { select: { title: true, _count: { select: { questions: true } } } },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 500,
+    });
+    return sessions.map((session) => ({
+      id: session.id,
+      student: session.student,
+      questionSetTitle: session.questionSet.title,
+      status: session.status,
+      currentIndex: session.currentIndex,
+      questionCount: session.questionSet._count.questions,
+      createdAt: session.createdAt.toISOString(),
+      ...(session.status === "finalized" ? { finalScore: session.finalScore } : {}),
+    }));
+  }
+
   @Get("question-sets/:id/sessions")
   async listSessions(@CurrentUser() actor: CU, @Param("id") questionSetId: string) {
     const sessions = await this.prisma.session.findMany({
@@ -112,6 +136,8 @@ export class TeacherSessionController {
           questionId: q.id,
           order: q.order,
           body: q.body,
+          questionType: q.type,
+          content: latest?.content ?? null,
           verdict: latest?.verdict ?? null,
           feedback: latest?.feedback ?? null,
           maxScore: q.maxScore,

@@ -21,6 +21,7 @@ const questionTypeLabel: Record<string, string> = {
   true_false: "判断题",
   fill_blank: "填空题",
   code_analysis: "代码分析",
+  code_submission: "C++ 代码题",
 };
 
 function formatStudentAnswer(type: string, content: string, options: Array<{ id: string; text: string }>) {
@@ -155,12 +156,15 @@ export default function StudentSessionPage() {
     setSubmitting(true);
     setErr("");
     try {
-      await api.post(`/student/sessions/${id}/answers`, {
-        content: isChoice ? JSON.stringify(selectedOptions) : input.trim(),
-      });
+      await api.post(
+        `/student/sessions/${id}/${currentQ.type === "code_submission" ? "code-answers" : "answers"}`,
+        { content: isChoice ? JSON.stringify(selectedOptions) : input.trim() },
+      );
       setInput("");
       setSelectedOptions([]);
       const updated = await fetchSession();
+      // 代码题提交后停留在当前题，展示引擎分析；题目仍可重复提交以获取更高层级提示
+      if (currentQ.type === "code_submission") return;
       if (updated && updated.questions.length > 1) {
         const nextPending = updated.questions.findIndex((question, index) => index !== updated.currentIndex
           && !question.answers[question.answers.length - 1]?.isComplete
@@ -278,7 +282,11 @@ export default function StudentSessionPage() {
                   <span>{a.evaluationStatus === "processing" ? "正在处理" : a.evaluationStatus === "failed" ? "评价失败" : `回答 · ${verdictLabel[a.verdict]}`}</span>
                   <span style={{ color: "#aaa" }}>{new Date(a.createdAt).toLocaleTimeString()}</span>
                 </div>
-                <div style={{ marginTop: 6, fontSize: 14, whiteSpace: "pre-wrap" }}>{formatStudentAnswer(currentQ.type, a.content, currentQ.options)}</div>
+                {currentQ.type === "code_submission" ? (
+                  <pre style={codeAnswerBlock}>{a.content}</pre>
+                ) : (
+                  <div style={{ marginTop: 6, fontSize: 14, whiteSpace: "pre-wrap" }}>{formatStudentAnswer(currentQ.type, a.content, currentQ.options)}</div>
+                )}
                 {a.evaluationStatus === "completed" && <div style={{ marginTop: 8, fontSize: 13, color: "#667eea", fontWeight: 600 }}>
                   本轮得分：{a.score.toFixed(1)} / {a.maxScore.toFixed(1)}
                 </div>}
@@ -331,14 +339,15 @@ export default function StudentSessionPage() {
           <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="填写答案" style={answerInput} />
         ) : (
           <textarea value={input} onChange={(event) => setInput(event.target.value)}
-            placeholder={needsFollowUp ? "请针对上方追问补充回答..." : currentQ.type === "code_analysis" ? "粘贴或编写代码分析..." : "在这里输入你的回答..."}
-            rows={currentQ.type === "code_analysis" ? 8 : 4} style={answerTextarea} />
+            placeholder={needsFollowUp ? "请针对上方追问补充回答..." : currentQ.type === "code_submission" ? "编写或粘贴 C++ 代码；提交后立即给出编译/运行判定、证据、提示与得分..." : currentQ.type === "code_analysis" ? "粘贴或编写代码分析..." : "在这里输入你的回答..."}
+            rows={currentQ.type === "code_submission" ? 14 : currentQ.type === "code_analysis" ? 8 : 4}
+            style={currentQ.type === "code_submission" ? { ...answerTextarea, fontFamily: "Consolas, 'Courier New', monospace" } : answerTextarea} />
         )}
         {err && <div style={{ color: "#e74c3c", fontSize: 13, marginTop: 8 }}>{err}</div>}
         <div style={paginationFooter}>
           <button onClick={() => void navigateTo(session.currentIndex - 1)} disabled={session.currentIndex === 0} style={btnSecondary}>← 上一题</button>
           <button onClick={submitAnswer} disabled={submitting || currentAnswerProcessing || (["single_choice", "multiple_choice", "true_false"].includes(currentQ.type) ? selectedOptions.length === 0 : !input.trim())} style={btnPrimary}>
-            {currentAnswerProcessing ? "正在后台评价..." : submitting ? "正在提交..." : currentAnswerFailed ? "重新提交回答" : needsFollowUp ? "提交补充回答" : "提交回答"}
+            {currentAnswerProcessing ? "正在后台评价..." : submitting ? "正在提交..." : currentAnswerFailed ? "重新提交回答" : needsFollowUp ? "提交补充回答" : currentQ.type === "code_submission" ? "提交代码并分析" : "提交回答"}
           </button>
           <button onClick={() => void navigateTo(session.currentIndex + 1)} disabled={session.currentIndex === session.questions.length - 1} style={btnSecondary}>下一题 →</button>
         </div>
@@ -392,3 +401,4 @@ const choiceOption: React.CSSProperties = { display: "flex", alignItems: "center
 const choiceOptionSelected: React.CSSProperties = { borderColor: "#287c69", background: "#f0f8f5" };
 const answerInput: React.CSSProperties = { width: "100%", minHeight: 44, padding: 12, border: "1px solid #cbd5e1", borderRadius: 6 };
 const answerTextarea: React.CSSProperties = { width: "100%", padding: 12, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 14, resize: "vertical", fontFamily: "inherit" };
+const codeAnswerBlock: React.CSSProperties = { margin: "8px 0 0", padding: 12, background: "#0f172a", color: "#e2e8f0", borderRadius: 6, fontSize: 12, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowX: "auto" };

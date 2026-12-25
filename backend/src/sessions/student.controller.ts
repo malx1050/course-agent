@@ -24,6 +24,14 @@ class SubmitAnswerBody {
   content!: string;
 }
 
+class SubmitCodeBody {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(200000)
+  @Matches(/\S/, { message: "代码不能只包含空白字符" })
+  content!: string;
+}
+
 class NavigateBody {
   @IsInt()
   index!: number;
@@ -109,6 +117,9 @@ export class StudentController {
     if (!currentQ) {
       throw new BadRequestException("当前没有可答的题目，请刷新页面后重试");
     }
+    if (currentQ.type === "code_submission") {
+      throw new BadRequestException("C++ 代码题请通过代码提交接口作答");
+    }
 
     // 3. 提交并评价
     const result = await this.evaluateService.submitAndEvaluate(
@@ -119,6 +130,26 @@ export class StudentController {
     );
 
     return result;
+  }
+
+  /** C++ 代码题：提交代码并同步运行评阅引擎。 */
+  @Post("sessions/:id/code-answers")
+  async submitCodeAnswer(
+    @CurrentUser() user: CU,
+    @Param("id") id: string,
+    @Body() body: SubmitCodeBody,
+  ) {
+    const session = await this.sessionService.assertOwnership(id, user.userId);
+    await this.sessionService.assertCanAnswer(id);
+    const questions = await this.getQuestionsForSession(session.questionSetId);
+    const currentQ = questions[session.currentIndex];
+    if (!currentQ) {
+      throw new BadRequestException("当前没有可答的题目，请刷新页面后重试");
+    }
+    if (currentQ.type !== "code_submission") {
+      throw new BadRequestException("当前题目不是 C++ 代码题");
+    }
+    return this.evaluateService.submitCodeAndEvaluate(id, currentQ.id, user.userId, body.content);
   }
 
   /** 继续下一题（必须由后端状态机确认推进） */

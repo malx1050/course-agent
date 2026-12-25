@@ -25,6 +25,7 @@ interface QuestionItem {
   options: string;
   type: QuestionType;
   maxScore: number;
+  codeProblemId?: string | null;
 }
 
 interface AccountItem {
@@ -46,6 +47,8 @@ interface SessionResult {
     questionId: string;
     order: number;
     body: string;
+    content?: string | null;
+    questionType?: string | null;
     verdict: string | null;
     feedback: string | null;
     maxScore: number;
@@ -56,6 +59,26 @@ interface SessionResult {
   }>;
 }
 
+interface TeacherSessionItem {
+  id: string;
+  student: { id: string; name: string; username: string };
+  questionSetTitle: string;
+  status: string;
+  currentIndex: number;
+  questionCount: number;
+  createdAt: string;
+  finalScore?: number | null;
+}
+
+interface CodeProblemItem {
+  id: string;
+  contest: string;
+  label: string;
+  statementPreview: string;
+  hasTests?: boolean;
+  testCaseCount?: number;
+}
+
 interface QuestionDraft {
   order: number;
   body: string;
@@ -64,6 +87,7 @@ interface QuestionDraft {
   maxScore: number;
   rubric: RubricCriterion[];
   options: ChoiceOption[];
+  codeProblemId?: string | null;
 }
 
 type Workspace = "sets" | "results" | "accounts";
@@ -76,6 +100,7 @@ const questionTypes: Array<{ value: QuestionType; label: string; hint: string }>
   { value: "true_false", label: "判断题", hint: "填写标准答案为正确或错误。" },
   { value: "fill_blank", label: "填空题", hint: "学生填写关键术语、数值或命令片段。" },
   { value: "code_analysis", label: "代码分析", hint: "学生编写或分析代码并说明结果。" },
+  { value: "code_submission", label: "C++ 代码题", hint: "选择题库中的 C++ 题目；学生提交代码，系统给出编译/运行判定、证据、提示与部分分。" },
 ];
 
 const emptyDraft = (order = 1): QuestionDraft => ({
@@ -89,6 +114,7 @@ const emptyDraft = (order = 1): QuestionDraft => ({
     { id: "option-1", text: "", isCorrect: false },
     { id: "option-2", text: "", isCorrect: false },
   ],
+  codeProblemId: null,
 });
 
 function toLocalDateTime(value: string | null | undefined) {
@@ -146,6 +172,8 @@ export default function TeacherDashboard() {
   const [createdSessionLinks, setCreatedSessionLinks] = useState<string[]>([]);
   const [sessionIdInput, setSessionIdInput] = useState("");
   const [sessionResult, setSessionResult] = useState<SessionResult | null>(null);
+  const [teacherSessions, setTeacherSessions] = useState<TeacherSessionItem[]>([]);
+  const [codeProblems, setCodeProblems] = useState<CodeProblemItem[]>([]);
   const [accountRows, setAccountRows] = useState("");
   const [accountResults, setAccountResults] = useState<Array<{ label: string; status: string }>>([]);
   const [error, setError] = useState("");
@@ -185,6 +213,22 @@ export default function TeacherDashboard() {
     void loadSets().catch((cause: unknown) => setError(errorMessage(cause, "题集加载失败")));
     void loadAccounts().catch((cause: unknown) => setError(errorMessage(cause, "账号加载失败")));
   }, [loadAccounts, loadSets]);
+
+  useEffect(() => {
+    if (workspace !== "results") return;
+    api
+      .get<TeacherSessionItem[]>("/teacher/sessions")
+      .then(({ data }) => setTeacherSessions(data))
+      .catch((cause: unknown) => setError(errorMessage(cause, "会话列表加载失败")));
+  }, [workspace]);
+
+  useEffect(() => {
+    if (questionDraft.type !== "code_submission" || codeProblems.length > 0) return;
+    api
+      .get<CodeProblemItem[]>("/contest/problems")
+      .then(({ data }) => setCodeProblems(data))
+      .catch((cause: unknown) => setError(errorMessage(cause, "代码题库加载失败")));
+  }, [questionDraft.type, codeProblems.length]);
 
   const isDraft = selectedSet?.status === "draft";
   const typeInfo = questionTypes.find((item) => item.value === questionDraft.type)!;
@@ -330,12 +374,17 @@ export default function TeacherDashboard() {
       type,
       referenceAnswer: type === "true_false" ? "true" : current.referenceAnswer,
       options: current.options.length >= 2 ? current.options : emptyDraft().options,
+      codeProblemId: type === "code_submission" ? current.codeProblemId ?? null : null,
     }));
   }
 
   async function saveQuestion() {
     if (!selSet || !questionDraft.body.trim() || !questionDraft.referenceAnswer.trim()) {
       setError("题目正文和参考答案不能为空。");
+      return;
+    }
+    if (questionDraft.type === "code_submission" && !questionDraft.codeProblemId) {
+      setError("C++ 代码题需要先选择一个题库题目。");
       return;
     }
     // 未设置评分点时，自动按满分生成一个默认评分点，避免新题无处下手。
@@ -370,6 +419,7 @@ export default function TeacherDashboard() {
         options: JSON.stringify(questionDraft.options.filter((option) => option.text.trim())),
         type: questionDraft.type,
         maxScore: questionDraft.maxScore,
+        codeProblemId: questionDraft.type === "code_submission" ? questionDraft.codeProblemId ?? null : null,
       };
       if (editingQuestionId) await api.put(`/teacher/questions/${editingQuestionId}`, payload);
       else await api.post("/teacher/questions", { ...payload, questionSetId: selSet });
@@ -394,7 +444,28 @@ export default function TeacherDashboard() {
       maxScore: question.maxScore,
       rubric: readRubric(question.scoringPoints),
       options: readOptions(question.options),
+      codeProblemId: question.codeProblemId ?? null,
     });
+  }
+
+  async function selectCodeProblem(problemId: string) {
+    if (!problemId) {
+      setQuestionDraft((current) => ({ ...current, codeProblemId: null }));
+      return;
+    }
+    try {
+      const { data } = await api.get<{ id: string; statement: string; referenceCode?: string }>(`/contest/problems/${problemId}`);
+      setQuestionDraft((current) => ({
+        ...current,
+        type: "code_submission",
+        codeProblemId: problemId,
+        body: data.statement,
+        referenceAnswer: data.referenceCode ?? current.referenceAnswer,
+      }));
+      setError("");
+    } catch (cause) {
+      setError(errorMessage(cause, "加载题库题目失败"));
+    }
   }
 
   async function removeQuestion(id: string) {
@@ -532,7 +603,6 @@ export default function TeacherDashboard() {
           <button style={navButton(workspace === "sets")} onClick={() => setWorkspace("sets")}>题目集</button>
           <button style={navButton(workspace === "results")} onClick={() => setWorkspace("results")}>答题与成绩</button>
           <button style={navButton(workspace === "accounts")} onClick={() => setWorkspace("accounts")}>账号管理</button>
-          <button style={navButton(false)} onClick={() => navigate("/teacher/contest")}>C++ 评阅</button>
         </div>
 
         <div style={{ borderTop: "1px solid #e4e7ec", marginTop: 20, paddingTop: 16 }}>
@@ -640,6 +710,28 @@ export default function TeacherDashboard() {
                     <label style={fieldLabel}>满分<input type="number" min={0.01} step={0.5} value={questionDraft.maxScore} onChange={(event) => setQuestionDraft({ ...questionDraft, maxScore: Number(event.target.value) })} style={fieldInput} /></label>
                   </div>
                   <div style={{ color: "#667085", fontSize: 12 }}>{typeInfo.hint}</div>
+                  {questionDraft.type === "code_submission" && (
+                    <div style={{ border: "1px solid #d1e9ff", background: "#f5faff", borderRadius: 8, padding: 12, display: "grid", gap: 8 }}>
+                      <label style={fieldLabel}>
+                        关联题库题目
+                        <select value={questionDraft.codeProblemId ?? ""} onChange={(event) => void selectCodeProblem(event.target.value)} style={fieldInput}>
+                          <option value="">{codeProblems.length ? "请选择 C++ 题目" : "正在加载题库…"}</option>
+                          {codeProblems.map((problem) => (
+                            <option key={problem.id} value={problem.id}>
+                              {problem.contest} · {problem.label}
+                              {problem.hasTests ? `（运行测试 ${problem.testCaseCount ?? 0} 个）` : "（暂无运行测试）"}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <div style={{ color: "#667085", fontSize: 12 }}>
+                        选择题库题目后自动填充题面与参考解；学生提交后由 C++ 评阅引擎给出编译/运行判定、证据、三级提示和部分分。没有运行测试的题目只能按静态分析折算。
+                      </div>
+                      <div>
+                        <button type="button" onClick={() => navigate("/teacher/contest")} style={secondaryButton}>查看题库历史答卷与分析</button>
+                      </div>
+                    </div>
+                  )}
                   <label style={fieldLabel}>题目正文<textarea value={questionDraft.body} onChange={(event) => setQuestionDraft({ ...questionDraft, body: event.target.value })} rows={4} style={fieldTextarea} /></label>
 
                   {usesChoices && <div style={{ display: "grid", gap: 8 }}>
@@ -652,7 +744,8 @@ export default function TeacherDashboard() {
                     </div>)}
                   </div>}
                   {questionDraft.type === "true_false" && <label style={fieldLabel}>标准答案<select value={questionDraft.referenceAnswer} onChange={(event) => setQuestionDraft({ ...questionDraft, referenceAnswer: event.target.value })} style={fieldInput}><option value="true">正确</option><option value="false">错误</option></select></label>}
-                  {!usesChoices && questionDraft.type !== "true_false" && <label style={fieldLabel}>参考答案<textarea value={questionDraft.referenceAnswer} onChange={(event) => setQuestionDraft({ ...questionDraft, referenceAnswer: event.target.value })} rows={questionDraft.type === "code_analysis" ? 4 : 3} style={fieldTextarea} /></label>}
+                  {!usesChoices && questionDraft.type !== "true_false" && <label style={fieldLabel}>参考答案<textarea value={questionDraft.referenceAnswer} onChange={(event) => setQuestionDraft({ ...questionDraft, referenceAnswer: event.target.value })} rows={questionDraft.type === "code_submission" ? 6 : questionDraft.type === "code_analysis" ? 4 : 3} style={fieldTextarea} /></label>}
+                  {questionDraft.type === "code_submission" && <div style={{ color: "#667085", fontSize: 12 }}>最终得分由 C++ 评阅引擎计算并折算为本题满分；下方评分小点仅保留用于展示/兼容，不参与引擎评分。</div>}
 
                   <div style={{ borderTop: "1px solid #eaecf0", paddingTop: 14, display: "grid", gap: 10 }}>
                     <div style={sectionHeader}>
@@ -699,10 +792,20 @@ export default function TeacherDashboard() {
 
         {workspace === "results" && <section style={sectionStyle}>
           <div style={sectionHeader}><h2 style={sectionTitle}>查询答题结果</h2>{selectedSet && <button onClick={() => void exportCsv()} style={secondaryButton}>导出当前题集 CSV</button>}</div>
-          <div style={accountImportRow}><input value={sessionIdInput} onChange={(event) => setSessionIdInput(event.target.value)} placeholder="答题会话 ID" style={fieldInput} /><button onClick={() => void viewSessionResult()} style={primaryButton}>查询</button></div>
+          <div style={accountImportRow}>
+            <select value={sessionIdInput} onChange={(event) => setSessionIdInput(event.target.value)} style={fieldInput} aria-label="选择答题会话">
+              <option value="">{teacherSessions.length ? "请选择答题会话" : "暂无答题会话"}</option>
+              {teacherSessions.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.student.name}（{item.student.username}） · {item.questionSetTitle} · {item.status === "finalized" ? "已完成" : `进行中 ${item.currentIndex + 1}/${item.questionCount}`} · {item.id.slice(-8)}
+                </option>
+              ))}
+            </select>
+            <button onClick={() => void viewSessionResult()} disabled={!sessionIdInput} style={primaryButton}>查询</button>
+          </div>
           {sessionResult && <div style={{ marginTop: 18 }}>
             <div style={resultSummary}><div><strong>{sessionResult.student.name}</strong><div style={{ color: "#667085", fontSize: 12 }}>{sessionResult.status === "finalized" ? "已完成" : "进行中"} · {sessionResult.sessionId}</div></div><strong>{sessionResult.finalScore?.toFixed(1) ?? "未提交"}</strong></div>
-            {sessionResult.scores.map((score) => <article key={score.questionId} style={questionRow}><div style={{ width: "100%" }}><strong>第 {score.order} 题 · {score.score ?? 0} / {score.maxScore}</strong><div style={{ marginTop: 6 }}>{score.body}</div><p style={{ color: "#667085", marginBottom: 0 }}>{score.comment ?? score.feedback ?? "尚无评分"}</p>{score.reasoning && <div style={resultReasoning}><strong>评分依据</strong><p style={{ margin: "5px 0 8px" }}>{score.reasoning}</p>{score.scoreBreakdown.map((criterion) => <div key={criterion.id} style={resultCriterion}><span>{criterion.covered ? "✓" : "○"} {criterion.title}</span><span>{criterion.score} / {criterion.maxScore}</span><small>{criterion.rationale}{criterion.evidence ? ` · 原文：${criterion.evidence}` : ""}</small></div>)}</div>}</div></article>)}
+            {sessionResult.scores.map((score) => <article key={score.questionId} style={questionRow}><div style={{ width: "100%" }}><strong>第 {score.order} 题 · {score.score ?? 0} / {score.maxScore}</strong><div style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>{score.body}</div>{score.content && <pre style={resultCodeBlock}>{score.content}</pre>}<p style={{ color: "#667085", marginBottom: 0 }}>{score.comment ?? score.feedback ?? "尚无评分"}</p>{score.reasoning && <div style={resultReasoning}><strong>评分依据</strong><p style={{ margin: "5px 0 8px", whiteSpace: "pre-wrap" }}>{score.reasoning}</p>{score.scoreBreakdown.map((criterion) => <div key={criterion.id} style={resultCriterion}><span>{criterion.covered ? "✓" : "○"} {criterion.title}</span><span>{criterion.score} / {criterion.maxScore}</span><small>{criterion.rationale}{criterion.evidence ? ` · 原文：${criterion.evidence}` : ""}</small></div>)}</div>}</div></article>)}
           </div>}
         </section>}
 
@@ -757,6 +860,7 @@ const accountImportRow: React.CSSProperties = { display: "grid", gridTemplateCol
 const accountRow: React.CSSProperties = { display: "flex", alignItems: "center", gap: 12, padding: 10, border: "1px solid #eaecf0", borderRadius: 6 };
 const resultLine: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, borderTop: "1px solid #eaecf0", padding: "9px 0", fontSize: 13 };
 const resultSummary: React.CSSProperties = { display: "flex", justifyContent: "space-between", alignItems: "center", padding: 14, marginBottom: 12, borderRadius: 6, background: "#f2f7f5", color: "#24584a" };
+const resultCodeBlock: React.CSSProperties = { margin: "10px 0 0", padding: 12, borderRadius: 6, background: "#0f172a", color: "#e2e8f0", fontSize: 12, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowX: "auto" };
 const resultReasoning: React.CSSProperties = { marginTop: 10, padding: 12, borderRadius: 6, background: "#f2f7f5", fontSize: 13, color: "#24584a" };
 const resultCriterion: React.CSSProperties = { display: "grid", gridTemplateColumns: "1fr auto", gap: "4px 12px", padding: "8px 0", borderTop: "1px solid #d8e8e2" };
 const emptyPanel: React.CSSProperties = { background: "#fff", border: "1px solid #e4e7ec", borderRadius: 7, padding: 24 };

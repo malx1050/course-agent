@@ -57,7 +57,8 @@ Ollama 评价请求使用 `json_object` 模式与不超过 256 token 的生成�
 - 提交回答后前端应转到下一道可作答题目；模型耗时不能阻塞题目导航。当前题的最新回答处于 processing 时禁止重复提交，但允许浏览其他题。
 - 评价理由、评分小点、证据原文和追问均随 Answer 持久化，学生刷新后仍可查看。
 - 不显示“最佳答案”或推荐完整答案，不向学生暴露参考答案、内部评分要点和正确选项。
-- 题型为 `short_answer`、`command_analysis`、`single_choice`、`multiple_choice`、`true_false`、`fill_blank`、`code_analysis`。变更题型时同时更新共享类型、后端校验、题目编辑控件、答题控件与演示数据。
+- 题型为 `short_answer`、`command_analysis`、`single_choice`、`multiple_choice`、`true_false`、`fill_blank`、`code_analysis`、`code_submission`。变更题型时同时更新共享类型、后端校验、题目编辑控件、答题控件与演示数据。
+- `code_submission` 是 C++ 代码题：必须关联 `Question.codeProblemId`（`ContestProblem`）；教师端从题库选择题目，学生端通过 `/student/sessions/:id/code-answers` 提交，得分由评阅引擎计算，不调用 LLM。C++ 评阅不再单独作为侧栏模块。
 
 ## 题集和开放时间
 
@@ -67,7 +68,7 @@ Ollama 评价请求使用 `json_object` 模式与不超过 256 token 的生成�
 - 发布前必须至少有一道题，并设置有效的开放和截止时间。
 - 只有处于开放时间窗口的已发布题集可被学生加入。服务端时间是最终判定依据。
 - 截止后不接受新会话；截止前已开始的会话可继续作答。归档后阻止会话写入。
-- 演示题集应覆盖全部七类题型。运行 seed 会更新题目内容，并重置演示账号密码、重新启用演示账号。
+- 演示题集覆盖文本/选择类七类题型；`code_submission` 需教师从代码题库选择题目，不由 seed 自动生成。运行 seed 会更新题目内容，并重置演示账号密码、重新启用演示账号。
 
 ## 账号和权限
 

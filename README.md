@@ -118,32 +118,35 @@ LLM_TIMEOUT_MS="240000"
 | POST | `/api/teacher/sessions` | 为一组学生预建答题会话 |
 | GET | `/api/teacher/sessions/:id/results` | 查看学生逐题成绩和评分依据 |
 
-## C++ 代码评阅（Web）
+## C++ 代码题（题型集成）
 
-前端首页（学生）与教师后台侧栏均提供「C++ 代码评阅」入口：
+C++ 评阅不再作为独立侧栏模块，而是题目集中的一种题型 `code_submission`（“C++ 代码题”）：
 
-- 题目列表与详情、题面浏览；教师可见参考解与历史答卷（含人工标注缺陷）；学生看不到参考解。
-- 学生提交 C++ 代码后，后端运行静态评阅引擎：AST/CFG/PDG 表示、规则检测、`g++/gcc -fsyntax-only` 编译检查、等价写法库（同题已通过提交 + 参考解）相似度匹配，生成结构化证据与「现象 → 方向 → 思路线索」三级提示。
-- 对已配置测试数据的题目（当前为兰大 7-1、7-3、7-13），后端还会调用运行沙箱（WSL Ubuntu 中 `g++ -O2`，限时限内存），给出 **CE/WA/RE/TLE/MLE/AC** 判定、通过测试数、失败反例与运行级三级提示。
-- 提示按尝试次数与重复错误分级：首次只给“现象”，重复/多次尝试才升级；服务端对学生只返回推荐层级以内的提示（教师可见全部三级）；失败反例同样只在第二次及以后（或教师查看时）显示，避免把隐藏测试直接喂成答案。
-- 语句缺失（首版）：运行失败且与已通过写法的语句序列高度相似（≥0.8）时，用 LCS 对齐报告缺失类别（输入/输出/更新/条件等）；受控变异验证见 `data/engine/missing-statement.md`。不同思路或大幅改写不会被强行判缺失。
+- 教师在题目集编辑器中新增题目时选择题型「C++ 代码题」，从代码题库选择一道题；系统自动填充题面与参考解，并保留关联的 `codeProblemId`。
+- 学生在答题会话中看到 C++ 编辑器，提交后立即在同一页面看到判题结果、失败反例、证据、三级提示与部分分；代码题答案写入 `Answer`，教师「答题与成绩」中可以查看学生代码和分析依据。
+- 教师侧栏不再有独立「C++ 评阅」入口；「答题与成绩」的会话查询改为下拉选择（`GET /api/teacher/sessions`）。
+- 题库历史答卷/教师看板仍可从代码题编辑器的「查看题库历史答卷与分析」进入；`/contest` 页面仅教师可访问，作为题库辅助页。
+- 引擎能力不变：AST/CFG/PDG、规则检测、`g++/gcc -fsyntax-only`、等价写法库匹配；对已配置测试的三道题（兰大 7-1、7-3、7-13）还会调用 WSL 运行沙箱，给出 CE/WA/RE/TLE/MLE/AC、测试通过数、失败反例和运行级三级提示。
+- 提示与反例按尝试次数分级：第一次只给“现象”，重复/多次尝试才升级；服务端只返回推荐层级以内的内容（教师始终可见全部）。
+- 语句缺失（首版）：运行失败且与已通过写法高度相似（≥0.8）时用 LCS 对齐报告缺失类别（输入/输出/更新/条件等）；受控变异验证见 `data/engine/missing-statement.md`。
 - 评分：编译与结构 10 + 正确性（测试通过率）60 + 语义鲁棒性 20 + 思路与算法 10；WA/RE/TLE/MLE 另扣 10 分整体完成度；没有测试数据的题目只计算静态部分分，不伪造正确性总分。防过拟合措施与未完成项见 `data/engine/anti-overfit.md`。
-- 教师看板：历史答卷/课堂提交统计、缺陷类型分布、运行判定分布、最近提交，可按题目进入历史答卷浏览（含运行判定、测试通过数）。
 - 测试数据格式与产物见 `data/tests/README.md`、`data/runtime/README.md`。
 
 相关接口（均需登录）：
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/contest/problems` | 题目列表（含历史提交/通过数、课堂提交数） |
-| GET | `/api/contest/problems/:id` | 题目详情（题面；教师额外返回参考解） |
-| POST | `/api/contest/problems/:id/review` | 提交 C++ 代码并评阅（返回证据与三级提示） |
-| GET | `/api/contest/my-submissions` | 我的课堂提交 |
-| GET | `/api/contest/submissions/:id` | 查看某次提交结果（本人或教师） |
+| GET | `/api/teacher/sessions` | 当前教师名下会话列表（答题结果下拉） |
+| POST | `/api/student/sessions/:id/code-answers` | 提交当前 C++ 代码题，返回引擎分析与得分 |
+| GET | `/api/contest/problems` | 题库题目列表（题目选择器；含历史提交/通过数、测试覆盖） |
+| GET | `/api/contest/problems/:id` | 题库题目详情（题面；教师额外返回参考解） |
+| POST | `/api/contest/problems/:id/review` | 题库题目即时评阅（教师/题库分析使用） |
 | GET | `/api/contest/problems/:id/imported-submissions` | 历史答卷（教师） |
-| GET | `/api/contest/teacher/overview` | 教师看板（教师） |
+| GET | `/api/contest/teacher/overview` | 题库教师看板（教师） |
 
 运行依赖：本机 `g++`/`gcc`（编译检查）；运行判题需要 WSL Ubuntu（默认 `Ubuntu-26.04`，可用 `JUDGE_WSL_DISTRO` 指定）及其中的 `g++`；数据库需已导入竞赛数据与运行判定（`npm run import:verdicts`，见 `data/README.md`）。
+
+数据现状与分类报告见 `reports/竞赛代码数据完整分析报告_2026-12-25.docx`（生成脚本 `reports/generate_data_report.py`）。
 
 ## 项目目录
 
@@ -153,4 +156,5 @@ LLM_TIMEOUT_MS="240000"
 - `frontend/`：React 前端（含 C++ 评阅页面）
 - `shared/`：前后端共享类型
 - `data/`：竞赛数据、标注数据、引擎产物与脚本（见 `data/README.md`）
+- `reports/`：现有数据的完整分析报告、分类建议与生成脚本
 - `AGENT.md`：项目约定和开发运行说明

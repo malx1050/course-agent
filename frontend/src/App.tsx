@@ -64,9 +64,6 @@ function HomePage() {
     <div style={{ padding: 40, maxWidth: 760, margin: "0 auto" }}>
       <h1 style={{ margin: 0 }}>你好，{user.name}</h1>
       <p style={{ color: "#667085" }}>选择一个会话继续答题。</p>
-      <button onClick={() => navigate("/contest")} style={contestEntryButton}>
-        C++ 代码评阅 · 提交代码获取证据化反馈 →
-      </button>
       {error && <div style={{ color: "#cf1322", marginBottom: 16 }}>{error}</div>}
       {sessions.length === 0 && !error && <div style={{ background: "#fff", padding: 24, borderRadius: 12 }}>暂无答题会话，请联系教师分配。</div>}
       <div style={{ display: "grid", gap: 12 }}>
@@ -122,16 +119,7 @@ const joinButton: React.CSSProperties = {
   cursor: "pointer",
 };
 
-const contestEntryButton: React.CSSProperties = {
-  margin: "4px 0 20px",
-  padding: "10px 16px",
-  border: "1px solid #287c69",
-  borderRadius: 8,
-  background: "#eef7f4",
-  color: "#155e4f",
-  fontWeight: 600,
-  cursor: "pointer",
-};
+
 
 export default function App() {
   return (
@@ -151,12 +139,12 @@ export default function App() {
             </ProtectedRoute>
           } />
           <Route path="/contest" element={
-            <ProtectedRoute>
+            <ProtectedRoute requireRole="teacher">
               <ContestProblemsPage />
             </ProtectedRoute>
           } />
           <Route path="/contest/:id" element={
-            <ProtectedRoute>
+            <ProtectedRoute requireRole="teacher">
               <ContestProblemDetail />
             </ProtectedRoute>
           } />

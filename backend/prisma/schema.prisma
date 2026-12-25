@@ -60,8 +60,10 @@ model Question {
   referenceAnswer String
   scoringPoints   String
   options         String      @default("[]")
-  type            String      // short_answer | command_analysis | single_choice | multiple_choice | true_false | fill_blank | code_analysis
+  type            String      // short_answer | command_analysis | single_choice | multiple_choice | true_false | fill_blank | code_analysis | code_submission
   maxScore        Float       @default(10)
+  codeProblemId   String?
+  codeProblem     ContestProblem? @relation("QuestionCodeProblem", fields: [codeProblemId], references: [id], onDelete: SetNull)
 
   answers         Answer[]
 
@@ -146,6 +148,7 @@ model ContestProblem {
 
   submissions   Submission[]
   codeSubmissions CodeSubmission[]
+  codeQuestions Question[] @relation("QuestionCodeProblem")
 
   @@unique([contestId, label])
 }
