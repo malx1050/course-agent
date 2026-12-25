@@ -1,0 +1,7205 @@
+{
+  "generatedAt": "2026-12-25T02:57:22.212Z",
+  "method": "rule-based local defect detector + M3 library similarity for approach deviation",
+  "approachThreshold": 0.4136,
+  "counts": {
+    "submissions": 450,
+    "byType": {
+      "approach_deviation": 171,
+      "variable_use": 31,
+      "structural_redundancy": 70,
+      "syntax": 21,
+      "loop_control": 11,
+      "boundary": 4
+    }
+  },
+  "records": [
+    {
+      "submissionId": "cmxt3gnw1000kzso6x4cyc116",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 20,
+          "evidence": "nearestLibrarySimilarity=0.2862",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxp002lzso621udbrsx",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnxv002rzso6jdcla0li",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnyj003lzso6s1lldjzr",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwi0017zso6gkqvrv9d",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnxz002yzso6fb55f6nw",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnz30046zso6jgyoozb6",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 13,
+          "endLine": 63,
+          "evidence": "nearestLibrarySimilarity=0.4124",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxe002bzso6x0on83to",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwn001ezso62yzc9gbo",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 162,
+          "evidence": "nearestLibrarySimilarity=0.3402",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnwy001qzso6apleyen2",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwt001kzso62ie15nak",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnx4001xzso692oz77pn",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 76,
+          "endLine": 82,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnzc004gzso6710v0pt5",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnxj002gzso60uhh3a5o",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnz8004bzso63hyuldgr",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 60,
+          "evidence": "nearestLibrarySimilarity=0.3281",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnyt003vzso6tu2jsiso",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 11,
+          "endLine": 75,
+          "evidence": "nearestLibrarySimilarity=0.4027",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnw7000uzso62vxqqnre",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwd0011zso6ll7p57v8",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnya003azso6ylpgmfuq",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 133,
+          "evidence": "nearestLibrarySimilarity=0.3819",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnx90023zso6f8nfyrrk",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnyy0040zso65n4cdfmj",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnye003fzso65odicxvm",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnyo003pzso6bos7aqk7",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gny40034zso6ev7fuyh2",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw1000lzso6hiq8w2ng",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnxp002mzso6izj1tsaf",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwi0018zso6i2mp8msl",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnzu004vzso6a6b8357e",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 48,
+          "evidence": "nearestLibrarySimilarity=0.4083",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnwn001fzso6lpijuen6",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwy001rzso6pr9c0n9n",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwt001lzso6er79felq",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnzm004nzso6o555vkh9",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 29,
+          "endLine": 29,
+          "evidence": "max = 0",
+          "note": "条件中使用了赋值（=）而非比较（==）",
+          "rule": "assignment-in-condition"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 30,
+          "endLine": 30,
+          "evidence": "max = end -began",
+          "note": "条件中使用了赋值（=）而非比较（==）",
+          "rule": "assignment-in-condition"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnw7000vzso67fdug6fo",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 45,
+          "endLine": 45,
+          "evidence": "deque<int> s;",
+          "note": "变量 s 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnwd0012zso6m9s13udt",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnyy0041zso6ppusrqv9",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 21,
+          "endLine": 21,
+          "evidence": "bool pd=false;",
+          "note": "变量 pd 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnye003gzso65cp3orm3",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 24,
+          "endLine": 24,
+          "evidence": "int L=1,R=n,ans=0;",
+          "note": "变量 L 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnyo003qzso6cko425rj",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw1000mzso6txv0600k",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 88,
+          "evidence": "nearestLibrarySimilarity=0.3167",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnyt003wzso6g2by9oil",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 56,
+          "endLine": 80,
+          "evidence": "nearestLibrarySimilarity=0.105",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnx90024zso69vj630ec",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 107,
+          "endLine": 116,
+          "evidence": "nearestLibrarySimilarity=0.1489",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxv002szso6i9lijqiw",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw7000wzso6h3dj3894",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 54,
+          "endLine": 77,
+          "evidence": "nearestLibrarySimilarity=0.3694",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnx90025zso63ssl8qh8",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 15,
+          "endLine": 39,
+          "evidence": "nearestLibrarySimilarity=0.36",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gny40035zso6mtwxgprx",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw1000nzso64dn97qe7",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 33,
+          "evidence": "nearestLibrarySimilarity=0.113",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnw1000ozso69yprtyae",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 25,
+          "evidence": "nearestLibrarySimilarity=0.286",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxp002nzso6wywpkixx",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnxv002tzso6pe0apuxf",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 46,
+          "endLine": 46,
+          "evidence": "nowv<0 && ans+nowv>=T",
+          "note": "条件中使用了赋值（=）而非比较（==）",
+          "rule": "assignment-in-condition"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnwi0019zso6e7zh7r1g",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 9,
+          "endLine": 46,
+          "evidence": "nearestLibrarySimilarity=0.3405",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxz002zzso6h69q6qkp",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 13,
+          "endLine": 46,
+          "evidence": "nearestLibrarySimilarity=0.3794",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnz30047zso6djhikzls",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnzq004rzso60wmbbe2g",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "PYTHON3",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "",
+          "note": "解析发现语法/结构错误",
+          "rule": "parse-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxe002czso6c52oihet",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 15,
+          "endLine": 58,
+          "evidence": "nearestLibrarySimilarity=0.3853",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnwn001gzso644pxdr2g",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwy001szso6he6pellk",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 20,
+          "endLine": 20,
+          "evidence": "bool cann = 0;",
+          "note": "变量 cann 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnwt001mzso6hj50v7vy",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnx4001yzso60ckus2z6",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnzc004hzso6ij2e20tn",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 26,
+          "endLine": 29,
+          "evidence": "if(a.c==b.c) { return a.v>b.v; }",
+          "note": "return 之后存在不可达代码",
+          "rule": "unreachable-code"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 35,
+          "endLine": 38,
+          "evidence": "if(a.v==b.v) { return a.c>b.c; }",
+          "note": "return 之后存在不可达代码",
+          "rule": "unreachable-code"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxj002hzso6echpj4rr",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 18,
+          "endLine": 18,
+          "evidence": "scanf(\"%d%lld\",&a[i].c,&a[i].v)",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long long",
+          "rule": "scanf-format-mismatch"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnz8004czso6adm62vhf",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw7000xzso647n4sjmr",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwd0013zso6o2yt496y",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnya003bzso6rr3v739g",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnx90026zso6opn6nc0n",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 17,
+          "endLine": 78,
+          "evidence": "nearestLibrarySimilarity=0.3006",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnyy0042zso6d90c07xl",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 89,
+          "evidence": "nearestLibrarySimilarity=0.3843",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnye003hzso6hd2ps3rc",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnyo003rzso6t22nigho",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gny40036zso6tpxehivd",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-6",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw1000pzso62w44xd23",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 14,
+          "endLine": 80,
+          "evidence": "nearestLibrarySimilarity=0.2359",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxv002uzso6o1tanbgb",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwi001azso6p552ty77",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 57,
+          "endLine": 72,
+          "evidence": "nearestLibrarySimilarity=0.3831",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnxz0030zso62moq2p04",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnwy001tzso6anns7lvx",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnx4001zzso6ca8v7qu0",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 87,
+          "endLine": 92,
+          "evidence": "nearestLibrarySimilarity=0.4125",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gnx90027zso6xs9qdxk6",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gnw1000qzso6jlz063og",
+      "contest": "2026集训队选拔赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 19,
+          "endLine": 63,
+          "evidence": "nearestLibrarySimilarity=0.3419",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3got3004h3xi57nnpotkf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyj00dg3xi50hvy68qe",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goz700ea3xi59bo7bumq",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0100fi3xi5y4vl91dh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxj00bv3xi5vf0k3yuu",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp1300gw3xi58qv6w7h7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 8,
+          "endLine": 8,
+          "evidence": "expected ';' before '}' token",
+          "note": "编译失败：expected ';' before '}' token",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goub006n3xi5jikzi75e",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosm003l3xi5rv1h3ig4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox800bi3xi521cv1b8z",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "PYTHON3",
+      "accepted": true,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "",
+          "note": "解析发现语法/结构错误",
+          "rule": "parse-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov500823xi5w4hkbx2w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowl00ae3xi5o5gehplx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0y00gr3xi5ytyor4l1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotv005v3xi575sfpwg1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goum00753xi595f4pv3k",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozx00f73xi5rv49wh5s",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gore000u3xi5xuueiyme",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gouw007l3xi5wamprz2q",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 12,
+          "evidence": "nearestLibrarySimilarity=0.3536",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv001y3xi5gscc77zb",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos1002b3xi5ed6azdfy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gota004r3xi5ci68mv4z",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 274,
+          "endLine": 275,
+          "evidence": "i64 v;",
+          "note": "变量 v 未初始化即被读取",
+          "rule": "uninitialized-use"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork00183xi5adbmwtf7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govf008h3xi5mzr6i0lp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy500cy3xi54qls2sxh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0700fq3xi5ur3dibud",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosy00473xi5qb6kp5i5",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosi003a3xi56sl80nfz",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gour007d3xi5xu79pa0m",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotq005l3xi51g99msws",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govu00983xi5zpttorz0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozm00eu3xi5v0o04zfa",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowa009w3xi5ulfw8crk",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxe00bo3xi5bz3jdcqi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotl005b3xi5h8l9a14f",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gov1007t3xi5qcb3nubx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0t00gl3xi5mv0fibhc",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosc002y3xi56inzta8j",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorp001l3xi54i5goycd",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowu00av3xi5frbiqet4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyx00dx3xi515zb612h",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy100cq3xi5t0pzcfcx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0p00gf3xi58iiw9xpv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozc00eg3xi5ikl8r66w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 4,
+          "endLine": 4,
+          "evidence": "scanf(\"%d\",&a)",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long",
+          "rule": "scanf-format-mismatch"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotg00513xi5hsbs8q4p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0f00g23xi5fdg7bjvi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyb00d53xi5fu91x4x9",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowq00al3xi5h57dtjhr",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowf00a53xi5lv12fqvf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govp008z3xi5rmsfgaf2",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gou100653xi58ldglyyn",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozs00f03xi5mgqxph51",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govb008a3xi5em19wk28",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox500bb3xi5utwcd756",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxr00ca3xi5lkz0gbg7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0b00fw3xi56hts4l5e",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goz200e43xi508t8dqzi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyg00db3xi5k2qlq3wf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goss003w3xi55h9dh28t",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos6002m3xi51584npxy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyn00dl3xi5d9ft81rg",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gouh006w3xi5d5h3w1v7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gow5009p3xi5pmiy42um",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govz009h3xi5lz0aq3o3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0k00g93xi58i1il0ae",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyt00dr3xi58qfjo2o8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gou7006e3xi5lil7t3qt",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox000b23xi51pe9obwj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxn00c33xi5g6i9thu8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govl008q3xi5mflcuzoi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxw00ch3xi54whr66gj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozh00eo3xi55h3lb2ml",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozx00f83xi5127m8j2e",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "expected unqualified-id before numeric constant",
+          "note": "编译失败：expected unqualified-id before numeric constant",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gota004s3xi5ezvdsvvh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 335,
+          "endLine": 348,
+          "evidence": "Polygon<T> hull;",
+          "note": "变量 hull 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 338,
+          "endLine": 338,
+          "evidence": "T cp = cross(b - a, cur - b);",
+          "note": "变量 cp 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 469,
+          "endLine": 470,
+          "evidence": "Polygon<T> res;",
+          "note": "变量 res 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 477,
+          "endLine": 490,
+          "evidence": "Polygon<T> hull;",
+          "note": "变量 hull 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 479,
+          "endLine": 479,
+          "evidence": "T cp = cross(b - a, c - b);",
+          "note": "变量 cp 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 601,
+          "endLine": 601,
+          "evidence": "double res;",
+          "note": "变量 res 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 614,
+          "endLine": 614,
+          "evidence": "auto d1 = query(hull[0], hull[1], p);",
+          "note": "变量 d1 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 615,
+          "endLine": 615,
+          "evidence": "auto d2 = query(hull[0], hull.back(), p);",
+          "note": "变量 d2 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 619,
+          "endLine": 619,
+          "evidence": "int l = 1, r = (int)hull.size() - 1;",
+          "note": "变量 l 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 621,
+          "endLine": 621,
+          "evidence": "auto mid = (l + r + 1) >> 1;",
+          "note": "变量 mid 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0p00gg3xi5vs2m97px",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-2",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 17,
+          "evidence": "nearestLibrarySimilarity=0.2869",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3got3004i3xi5gr85h5iq",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyj00dh3xi5h39wopc3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 19,
+          "evidence": "nearestLibrarySimilarity=0.4032",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goz700eb3xi5otqc39ws",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0100fj3xi5y19i3q2v",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxj00bw3xi5flwe3s7n",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp1300gx3xi5xg73j32l",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 3,
+          "endLine": 4,
+          "evidence": "int n,b,m=0;",
+          "note": "变量 n 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "loop_control",
+          "startLine": 8,
+          "endLine": 8,
+          "evidence": "i++",
+          "note": "循环条件向大比较，但 i 在递增，可能死循环",
+          "rule": "loop-direction"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 8,
+          "endLine": 8,
+          "evidence": "int i;",
+          "note": "变量 i 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 11,
+          "endLine": 12,
+          "evidence": "int k;",
+          "note": "变量 k 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 21,
+          "evidence": "nearestLibrarySimilarity=0.3509",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goub006o3xi5hfouydre",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 20,
+          "evidence": "nearestLibrarySimilarity=0.3892",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosm003m3xi5wmtimtra",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox800bj3xi5az7jkeso",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "PYTHON3",
+      "accepted": true,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "",
+          "note": "解析发现语法/结构错误",
+          "rule": "parse-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov500833xi5g7lhpknx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowl00af3xi56kudyjfp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0y00gs3xi5uwg5cq6u",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 22,
+          "evidence": "nearestLibrarySimilarity=0.3386",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotw005w3xi50qjm4hz1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goum00763xi5o9leuuc3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 20,
+          "evidence": "nearestLibrarySimilarity=0.3846",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozx00f93xi5n61vngf0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gore000v3xi56rrw1vkk",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 17,
+          "endLine": 17,
+          "evidence": "vi a(n + 3);",
+          "note": "变量 a 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gouw007m3xi585fazo4w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 26,
+          "evidence": "nearestLibrarySimilarity=0.3772",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv001z3xi5qvpei91a",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos1002c3xi5ilgwij0k",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gota004t3xi50qcyvyty",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 39,
+          "endLine": 48,
+          "evidence": "nearestLibrarySimilarity=0.383",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork00193xi5cxnanmjk",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 26,
+          "endLine": 35,
+          "evidence": "nearestLibrarySimilarity=0.4041",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govf008i3xi5ecsew4be",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy500cz3xi5tnz4cphp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0700fr3xi5bft2fa3n",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosy00483xi5mb0dzs2y",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosi003b3xi54y0b16s6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 17,
+          "evidence": "nearestLibrarySimilarity=0.3356",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gour007e3xi54e6ka56w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 20,
+          "evidence": "nearestLibrarySimilarity=0.3603",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotq005m3xi5uro6rmr0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govu00993xi58d2illti",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 5,
+          "endLine": 5,
+          "evidence": "int n,b,yu,num;",
+          "note": "变量 num 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozm00ev3xi5knnkdl4s",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowa009x3xi5g6t6zi30",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxe00bp3xi5wa60a05g",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 25,
+          "evidence": "nearestLibrarySimilarity=0.3985",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotl005c3xi5olsbyjao",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 17,
+          "evidence": "nearestLibrarySimilarity=0.3665",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov1007u3xi510k7q53r",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0t00gm3xi5u70azoxp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosc002z3xi5y4ur3vw2",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorp001m3xi5yd6n4yxj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 18,
+          "evidence": "nearestLibrarySimilarity=0.4031",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowu00aw3xi5vdbtnwsn",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyx00dy3xi5mh1k2vw9",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy100cr3xi5d2qe8zrt",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0p00gh3xi5qo9ub3gh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozc00eh3xi58b9t7wyd",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotg00523xi5gpweiziy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0f00g33xi5hoiqpctj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyb00d63xi5gxu4en20",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowq00am3xi5htl4too1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowf00a63xi5um8vpso3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govp00903xi50t7sx3ga",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gou100663xi5v8ftg9nf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozs00f13xi583kif7cf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govb008b3xi5tqa14pmx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 18,
+          "evidence": "nearestLibrarySimilarity=0.4039",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gox500bc3xi5i7bg4p8q",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxr00cb3xi57grm4eo9",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0b00fx3xi5l9b82vlh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goz200e53xi5ocuuhqw0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 18,
+          "evidence": "nearestLibrarySimilarity=0.3623",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goyg00dc3xi5t8p0odff",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goss003x3xi5mxu7hame",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 19,
+          "evidence": "nearestLibrarySimilarity=0.3964",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos6002n3xi513e09szv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 24,
+          "evidence": "nearestLibrarySimilarity=0.3524",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goyn00dm3xi58c74crgi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gouh006x3xi5lnbvngg9",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gow5009q3xi5a486hnjz",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 8,
+          "endLine": 8,
+          "evidence": "(cin >> x)",
+          "note": "while 条件变量 cin 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govz009i3xi5fuhz0cm3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0k00ga3xi5n3izvcpd",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyt00ds3xi56a871uv5",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gou7006f3xi51yxbp2l6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox000b33xi528ucucb2",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxn00c43xi520j6tvcr",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govl008r3xi5kba5n8ex",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxw00ci3xi57o3q973p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozh00ep3xi5v7dw4hzk",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-3",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozx00fa3xi59ac2hhed",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 13,
+          "evidence": "nearestLibrarySimilarity=0.3333",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore000w3xi59eb0sv90",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 28,
+          "endLine": 28,
+          "evidence": "vl t(n + 3);",
+          "note": "变量 t 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 29,
+          "endLine": 29,
+          "evidence": "ll s = k;",
+          "note": "变量 s 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 30,
+          "endLine": 30,
+          "evidence": "priority_queue<i2> q;",
+          "note": "变量 q 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 39,
+          "endLine": 39,
+          "evidence": "ll v = min({ll(c), s, x - a[i] - t[i]});",
+          "note": "变量 v 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00203xi5bq26r0jx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gork001a3xi5uarjll9p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy500d03xi5zhiuy6rp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 26,
+          "endLine": 26,
+          "evidence": "'arr' was not declared in this scope",
+          "note": "编译失败：'arr' was not declared in this scope",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowa009y3xi5vwye1gcq",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosc00303xi5dp7vhzt8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 40,
+          "endLine": 40,
+          "evidence": "priority_queue<pii> pq;",
+          "note": "变量 pq 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 41,
+          "endLine": 41,
+          "evidence": "vi pre(N + 2);",
+          "note": "变量 pre 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 42,
+          "endLine": 42,
+          "evidence": "long long sum = 0;",
+          "note": "变量 sum 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 51,
+          "endLine": 51,
+          "evidence": "long long k = mid - a[i];",
+          "note": "变量 k 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorp001n3xi5ma1q2llo",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goss003y3xi5g8fq4zzt",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-4",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3got3004j3xi553379nm1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxj00bx3xi5exvoeiqi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 20,
+          "evidence": "nearestLibrarySimilarity=0.2979",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goub006p3xi56rzi5ak4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosn003n3xi52lpqwynt",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gov500843xi50nk1l1dl",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 9,
+          "endLine": 50,
+          "evidence": "nearestLibrarySimilarity=0.2219",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore000x3xi5ok21qh5p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 30,
+          "endLine": 30,
+          "evidence": "vl d(n + 3, inf);",
+          "note": "变量 d 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 32,
+          "endLine": 32,
+          "evidence": "priority_queue<l2, vector<l2>, greater<l2>> q;",
+          "note": "变量 q 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 50,
+          "endLine": 50,
+          "evidence": "vl d(n + 3, inf);",
+          "note": "变量 d 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 52,
+          "endLine": 52,
+          "evidence": "priority_queue<l2, vector<l2>, greater<l2>> q;",
+          "note": "变量 q 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00213xi58b6wy9q0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos1002d3xi5bfwt9zhb",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gork001b3xi576bya8lf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 67,
+          "endLine": 68,
+          "evidence": "int x, y, z;",
+          "note": "变量 x 未初始化即被读取",
+          "rule": "uninitialized-use"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosy00493xi5xg315w9o",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosi003c3xi5ff8t41s4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotq005n3xi5melace78",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "CLANGXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 36,
+          "endLine": 63,
+          "evidence": "nearestLibrarySimilarity=0.3498",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowa009z3xi5ub5po60i",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotl005d3xi5ayoomufj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosc00313xi5nakhzi67",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 85,
+          "endLine": 95,
+          "evidence": "nearestLibrarySimilarity=0.3536",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorp001o3xi5nethzwjj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotg00533xi5rdejnt01",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 26,
+          "endLine": 26,
+          "evidence": "long long d = t.first;",
+          "note": "变量 d 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowf00a73xi5s2fpq8fl",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 20,
+          "endLine": 33,
+          "evidence": "int i=1,u,v,w;",
+          "note": "变量 u 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 13,
+          "endLine": 58,
+          "evidence": "nearestLibrarySimilarity=0.2214",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govp00913xi5xxn538ts",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 12,
+          "endLine": 30,
+          "evidence": "nearestLibrarySimilarity=0.3546",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxr00cc3xi5ao3w9s4v",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 24,
+          "endLine": 24,
+          "evidence": "'head' was not declared in this scope; did you mean 'heap'?",
+          "note": "编译失败：'head' was not declared in this scope; did you mean 'heap'?",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goss003z3xi5zx3iqs3r",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos6002o3xi5eobwwrca",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 28,
+          "endLine": 42,
+          "evidence": "nearestLibrarySimilarity=0.3307",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gouh006y3xi504kojaoh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 33,
+          "endLine": 33,
+          "evidence": "scanf(\"%d%d%d%d\",&n,&m,&s,&t)",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long long",
+          "rule": "scanf-format-mismatch"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 36,
+          "endLine": 36,
+          "evidence": "scanf(\"%d%d%d\",&u,&v,&vall)",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long long",
+          "rule": "scanf-format-mismatch"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 31,
+          "endLine": 44,
+          "evidence": "nearestLibrarySimilarity=0.3172",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou7006g3xi57vmegsxu",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 47,
+          "endLine": 58,
+          "evidence": "nearestLibrarySimilarity=0.3546",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gox000b43xi5ynza7w2f",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-5",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 9,
+          "endLine": 9,
+          "evidence": "expected initializer before 'd'",
+          "note": "编译失败：expected initializer before 'd'",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore000y3xi5a72gjdlo",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 66,
+          "endLine": 66,
+          "evidence": "vi fa(n + 3), siz(n + 3), son(n + 3);",
+          "note": "变量 siz 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 67,
+          "endLine": 67,
+          "evidence": "vi top(n + 3), dep(n + 3), dfn(n + 3), pos(n + 3);",
+          "note": "变量 pos 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 68,
+          "endLine": 68,
+          "evidence": "int tot = 0;",
+          "note": "变量 tot 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 69,
+          "endLine": 69,
+          "evidence": "vl dis(n + 3);",
+          "note": "变量 dis 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 106,
+          "endLine": 106,
+          "evidence": "auto get_lca = [&](int x, int y) { while(top[x] != top[y]) { if(dep[top[x]] > dep[top[y]]) { x = fa[",
+          "note": "变量 get_lca 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00223xi57xcpt5bm",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 65,
+          "endLine": 65,
+          "evidence": "std::vector<int> val(n << 1), dep(n << 1), size(n << 1), top(n << 1), dfn(n << 1), son(n << 1);",
+          "note": "变量 dep 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 66,
+          "endLine": 66,
+          "evidence": "std::vector<std::vector<int>> g(n << 1), p(n << 1, std::vector<int>(20));",
+          "note": "变量 g 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork001c3xi5sjfu5e8e",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 104,
+          "endLine": 106,
+          "evidence": "int x, y, w;",
+          "note": "变量 x 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 117,
+          "endLine": 106,
+          "evidence": "int x, y;",
+          "note": "变量 x 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 149,
+          "endLine": 106,
+          "evidence": "int x;",
+          "note": "变量 x 未初始化即被读取",
+          "rule": "uninitialized-use"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorp001p3xi5da2hkldo",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotg00543xi5yls0ufq7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-6",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 73,
+          "endLine": 145,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goub006q3xi5qzpjv0du",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 32,
+          "evidence": "nearestLibrarySimilarity=0.4095",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosn003o3xi5ilkgsyti",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotw005x3xi5v65qwyfv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozx00fb3xi57c1yeqdx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gore000z3xi51yntks5y",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorv00233xi5a5tmi3dx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos1002e3xi5iicgxbw9",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gota004u3xi5bmreq32e",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 275,
+          "endLine": 276,
+          "evidence": "i64 v;",
+          "note": "变量 v 未初始化即被读取",
+          "rule": "uninitialized-use"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork001d3xi58g9dkotv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosy004a3xi5kw5dnocn",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 35,
+          "endLine": 54,
+          "evidence": "nearestLibrarySimilarity=0.3417",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosi003d3xi57fnuqhnr",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gour007f3xi5k010m5vs",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 33,
+          "evidence": "nearestLibrarySimilarity=0.3899",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotq005o3xi5leq8mql6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "CLANGXX",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 5,
+          "endLine": 5,
+          "evidence": "expected nested-name-specifier before 'using'",
+          "note": "编译失败：expected nested-name-specifier before 'using'",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowa00a03xi5us3enmcy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 15,
+          "endLine": 15,
+          "evidence": "redeclaration of 'int k'",
+          "note": "编译失败：redeclaration of 'int k'",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov1007v3xi586f82jl5",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 29,
+          "endLine": 35,
+          "evidence": "nearestLibrarySimilarity=0.4095",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosc00323xi5ebtcwf66",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorp001q3xi559dxseh8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotg00553xi53tpkgtkr",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 37,
+          "evidence": "nearestLibrarySimilarity=0.4009",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowq00an3xi5l3qygvt8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "boundary",
+          "startLine": 8,
+          "endLine": 8,
+          "evidence": "num[20]",
+          "note": "数组 num[20] 访问下标 20 越界",
+          "rule": "constant-index-oob"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos6002p3xi51ntoyz7w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-7",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3got3004k3xi5g9ni5qr4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0100fk3xi5m90sc0xv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 27,
+          "evidence": "nearestLibrarySimilarity=0.3347",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxj00by3xi582zuxgr9",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 26,
+          "evidence": "nearestLibrarySimilarity=0.297",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goub006r3xi5yldwmd07",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosn003p3xi54o4o2jz2",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 23,
+          "endLine": 42,
+          "evidence": "nearestLibrarySimilarity=0.3291",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov500853xi5ez9nm0ti",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 71,
+          "evidence": "nearestLibrarySimilarity=0.2426",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowl00ag3xi5i9akwjat",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.264",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotw005y3xi5sqrftrpn",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 17,
+          "endLine": 38,
+          "evidence": "nearestLibrarySimilarity=0.3333",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goum00773xi5dl1nhvm5",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 50,
+          "endLine": 50,
+          "evidence": "scanf(\"%d%d%d%d\",&a[i],&b[i],&d[i],&c[i])",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long long",
+          "rule": "scanf-format-mismatch"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 45,
+          "endLine": 54,
+          "evidence": "nearestLibrarySimilarity=0.3545",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozx00fc3xi58q37t8k7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "boundary",
+          "startLine": 17,
+          "endLine": 20,
+          "evidence": "loop to n / a[f-1]",
+          "note": "循环使用 <= n，可能越界访问 a",
+          "rule": "loop-bound-array-size"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 32,
+          "endLine": 32,
+          "evidence": "h=1",
+          "note": "条件中使用了赋值（=）而非比较（==）",
+          "rule": "assignment-in-condition"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 46,
+          "evidence": "nearestLibrarySimilarity=0.3121",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore00103xi51a91n6lm",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 22,
+          "endLine": 22,
+          "evidence": "ll v = 0;",
+          "note": "变量 v 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gouw007n3xi52xs48iuc",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 19,
+          "endLine": 19,
+          "evidence": "ll uzi = 0;",
+          "note": "变量 uzi 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 57,
+          "evidence": "nearestLibrarySimilarity=0.3515",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00243xi5szi6ej72",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 17,
+          "endLine": 17,
+          "evidence": "long long cur = 0;",
+          "note": "变量 cur 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 20,
+          "endLine": 20,
+          "evidence": "long long nd = b + d * t;",
+          "note": "变量 nd 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos1002f3xi5iaocaesf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gota004v3xi5r5zn3bgl",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 254,
+          "endLine": 254,
+          "evidence": "i64 store = 0;",
+          "note": "变量 store 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 258,
+          "endLine": 258,
+          "evidence": "i64 cost = bi + di * x;",
+          "note": "变量 cost 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 288,
+          "endLine": 297,
+          "evidence": "nearestLibrarySimilarity=0.383",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork001e3xi5btcltsmc",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 36,
+          "endLine": 53,
+          "evidence": "nearestLibrarySimilarity=0.3531",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govf008j3xi5k36iuyma",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 17,
+          "endLine": 17,
+          "evidence": "ll cur = 0;",
+          "note": "变量 cur 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 20,
+          "endLine": 20,
+          "evidence": "ll p = v[i].b + (ll)x * v[i].d;",
+          "note": "变量 p 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosy004b3xi5nonqr386",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 19,
+          "endLine": 37,
+          "evidence": "nearestLibrarySimilarity=0.3876",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosi003e3xi5iu0wrf85",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gour007g3xi5n5vjw86p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 12,
+          "endLine": 65,
+          "evidence": "nearestLibrarySimilarity=0.2269",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govu009a3xi5llnxay8y",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 4,
+          "endLine": 4,
+          "evidence": "int n,x=0,a[101],b[101],c[101],d[101],stock=0,day,i,p,flag=0;",
+          "note": "变量 p 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.3368",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozm00ew3xi50stjy0p5",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 37,
+          "evidence": "nearestLibrarySimilarity=0.2395",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotl005e3xi5jqxjmlbw",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 52,
+          "evidence": "nearestLibrarySimilarity=0.2106",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov1007w3xi5vsj4beyl",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 20,
+          "endLine": 36,
+          "evidence": "nearestLibrarySimilarity=0.3876",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0t00gn3xi5ueac1cfe",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 44,
+          "evidence": "nearestLibrarySimilarity=0.3035",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosc00333xi5wpkwebka",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 31,
+          "endLine": 31,
+          "evidence": "long long sum = 0;",
+          "note": "变量 sum 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorp001r3xi59c721b1x",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowu00ax3xi5m3psug5k",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "MODERN_GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.2345",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goy100cs3xi57olwxlnw",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gozc00ei3xi5xte8bq27",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 7,
+          "endLine": 7,
+          "evidence": "scanf(\"%d\",&N)",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long",
+          "rule": "scanf-format-mismatch"
+        },
+        {
+          "type": "loop_control",
+          "startLine": 13,
+          "endLine": 13,
+          "evidence": "for(x=1;;x++)",
+          "note": "恒真循环体中无 break/return，可能死循环",
+          "rule": "infinite-loop"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 43,
+          "evidence": "nearestLibrarySimilarity=0.361",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowq00ao3xi5w0oszi89",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 23,
+          "endLine": 32,
+          "evidence": "nearestLibrarySimilarity=0.3953",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowf00a83xi514jtjj0g",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 10,
+          "endLine": 28,
+          "evidence": "nearestLibrarySimilarity=0.2833",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govp00923xi53or4jkd0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 24,
+          "endLine": 51,
+          "evidence": "nearestLibrarySimilarity=0.2981",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou100673xi5w8slt17c",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 21,
+          "endLine": 37,
+          "evidence": "nearestLibrarySimilarity=0.3239",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozs00f23xi5jlm1q9ui",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 15,
+          "endLine": 15,
+          "evidence": "'kuncun' was not declared in this scope; did you mean 'kucun'?",
+          "note": "编译失败：'kuncun' was not declared in this scope; did you mean 'kucun'?",
+          "rule": "compile-error"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 29,
+          "evidence": "nearestLibrarySimilarity=0.35",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govb008c3xi5oapow8fg",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 35,
+          "evidence": "nearestLibrarySimilarity=0.3143",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0b00fy3xi5xbvs82o8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 10,
+          "endLine": 10,
+          "evidence": "(day < n)",
+          "note": "while 条件变量 day 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 22,
+          "evidence": "nearestLibrarySimilarity=0.3637",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goz200e63xi5t7a7u351",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 5,
+          "endLine": 8,
+          "evidence": "int x,count,flag,i,m;",
+          "note": "变量 i 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "boundary",
+          "startLine": 19,
+          "endLine": 20,
+          "evidence": "loop to n / supply[i]",
+          "note": "循环使用 <= n，可能越界访问 supply",
+          "rule": "loop-bound-array-size"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 39,
+          "evidence": "nearestLibrarySimilarity=0.2863",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goss00403xi5u17uyrmy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 15,
+          "endLine": 32,
+          "evidence": "nearestLibrarySimilarity=0.325",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos6002q3xi5j94rjtsb",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 43,
+          "endLine": 57,
+          "evidence": "nearestLibrarySimilarity=0.3392",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gouh006z3xi575h66w8k",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 32,
+          "endLine": 48,
+          "evidence": "long long tail,head,mid;",
+          "note": "变量 head 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 33,
+          "endLine": 33,
+          "evidence": "int j=1;",
+          "note": "变量 j 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 30,
+          "endLine": 61,
+          "evidence": "nearestLibrarySimilarity=0.312",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gow5009r3xi53qimtp67",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 28,
+          "evidence": "nearestLibrarySimilarity=0.2937",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govz009j3xi5geo4yjxs",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 24,
+          "evidence": "nearestLibrarySimilarity=0.3094",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0k00gb3xi5fv5jh38d",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "boundary",
+          "startLine": 11,
+          "endLine": 12,
+          "evidence": "loop to n-1 / a[i]",
+          "note": "循环使用 <= n-1，可能越界访问 a",
+          "rule": "loop-bound-array-size"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 30,
+          "evidence": "nearestLibrarySimilarity=0.282",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goyt00dt3xi583fo0g1a",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 4,
+          "endLine": 5,
+          "evidence": "int n,x,wu=0,yu=0,i;",
+          "note": "变量 n 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 29,
+          "evidence": "nearestLibrarySimilarity=0.3307",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou7006h3xi59v6dgvmo",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 16,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.325",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gox000b53xi5p7zfgodt",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 18,
+          "endLine": 36,
+          "evidence": "nearestLibrarySimilarity=0.325",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govl008s3xi5w7sy2768",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 35,
+          "evidence": "nearestLibrarySimilarity=0.227",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxw00cj3xi59xkrm29h",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 28,
+          "evidence": "nearestLibrarySimilarity=0.2897",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozh00eq3xi538hxrms4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-8",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.3216",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govf008k3xi50srplaeg",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-9",
+      "split": "calibration",
+      "compiler": "CLANGXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 39,
+          "endLine": 55,
+          "evidence": "nearestLibrarySimilarity=0.3328",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowq00ap3xi5x86wpknj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-9",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.3353",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxw00ck3xi53zdw5i6x",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-9",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 33,
+          "evidence": "nearestLibrarySimilarity=0.3353",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3got3004l3xi5kf8olhft",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0100fl3xi5a7v00cma",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 21,
+          "evidence": "nearestLibrarySimilarity=0.407",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp1300gy3xi5h9nz49mg",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 9,
+          "endLine": 9,
+          "evidence": "expected primary-expression before ')' token",
+          "note": "编译失败：expected primary-expression before ')' token",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosn003q3xi5owwgnu4w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 12,
+          "endLine": 21,
+          "evidence": "nearestLibrarySimilarity=0.3582",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotw005z3xi5szaesvos",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 27,
+          "evidence": "nearestLibrarySimilarity=0.3652",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore00113xi5kubsjggm",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gouw007o3xi59uxu6e28",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 36,
+          "evidence": "nearestLibrarySimilarity=0.3209",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00253xi5mbdk4pbb",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos1002g3xi5vcyss1jq",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 28,
+          "endLine": 28,
+          "evidence": "(head < tail and slope_up(i,q[tail])*slope_down(q[tail],q[tail-1]) <= slope_up(q[tail],q[tail-1])*sl",
+          "note": "while 条件变量 head 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gota004w3xi5jw1ive94",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 275,
+          "endLine": 276,
+          "evidence": "i64 v;",
+          "note": "变量 v 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 459,
+          "endLine": 459,
+          "evidence": "auto getY = [&](int j) -> i64 { return dp[j] + s[j] * s[j]; };",
+          "note": "变量 getY 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 464,
+          "endLine": 464,
+          "evidence": "auto ya = getY(a), yb = getY(b), yc = getY(c);",
+          "note": "变量 ya 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 465,
+          "endLine": 465,
+          "evidence": "i64 xa = s[a], xb = s[b], xc = s[c];",
+          "note": "变量 xa 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 505,
+          "endLine": 514,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork001f3xi54e252por",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 61,
+          "endLine": 61,
+          "evidence": "(st < ed && check(nde[ed].L, i, nde[ed].id))",
+          "note": "while 条件变量 st 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 50,
+          "endLine": 69,
+          "evidence": "nearestLibrarySimilarity=0.3887",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govf008l3xi5vggro1as",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 59,
+          "evidence": "nearestLibrarySimilarity=0.3559",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosi003f3xi526upf5io",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 9,
+          "endLine": 9,
+          "evidence": "long long n,m,c;",
+          "note": "变量 m 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.3351",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotq005p3xi5k0dcsuk0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "CLANGXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 37,
+          "endLine": 37,
+          "evidence": "(h<t&& (__int128)(Y(q[t])-Y(q[t-1])) *(s[i]-s[q[t]]) >= (__int128)(Y(i)-Y(q[t])) *(s[q[t]]-s[q[t-1]]",
+          "note": "while 条件变量 h 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govu009b3xi5rzgp9gu2",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 20,
+          "evidence": "nearestLibrarySimilarity=0.3727",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotl005f3xi571ce1j4p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 29,
+          "evidence": "nearestLibrarySimilarity=0.2638",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosc00343xi5z5n4uz8p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorp001s3xi585o2nwxp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 58,
+          "evidence": "nearestLibrarySimilarity=0.3333",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goyx00dz3xi5q7enhe15",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 6,
+          "endLine": 6,
+          "evidence": "invalid operands of types 'const char [6]' and 'int' to binary 'operator&'",
+          "note": "编译失败：invalid operands of types 'const char [6]' and 'int' to binary 'operator&'",
+          "rule": "compile-error"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 29,
+          "evidence": "nearestLibrarySimilarity=0.3475",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozc00ej3xi5lz65xpww",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 24,
+          "evidence": "nearestLibrarySimilarity=0.3824",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0f00g43xi5jj95xkwp",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 30,
+          "evidence": "nearestLibrarySimilarity=0.4028",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou100683xi5cj68j0jd",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 32,
+          "evidence": "nearestLibrarySimilarity=0.3208",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gox500bd3xi5x30cjbqw",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 23,
+          "endLine": 36,
+          "evidence": "nearestLibrarySimilarity=0.3426",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goss00413xi5qapkiyaa",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 24,
+          "endLine": 24,
+          "evidence": "(head<tail&&slope_up(i,q[tail])*slope_down(q[tail],q[tail-1])<=slope_up(q[tail],q[tail-1])*slope_dow",
+          "note": "while 条件变量 head 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos6002r3xi5ce7zc2ca",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govz009k3xi514vux5jv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 32,
+          "evidence": "nearestLibrarySimilarity=0.3827",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gox000b63xi5h5hkqnvh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 45,
+          "endLine": 45,
+          "evidence": "(head<tail&&is_bad(q[tail]-1,q[tail],i))",
+          "note": "while 条件变量 head 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 50,
+          "evidence": "nearestLibrarySimilarity=0.3358",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govl008t3xi55ltbpku4",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "loop_control",
+          "startLine": 75,
+          "endLine": 75,
+          "evidence": "(size>=2)",
+          "note": "while 条件变量 size 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        },
+        {
+          "type": "loop_control",
+          "startLine": 81,
+          "endLine": 81,
+          "evidence": "(size!=0)",
+          "note": "while 条件变量 size 在循环体中未更新，可能死循环",
+          "rule": "loop-var-not-updated"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 65,
+          "endLine": 88,
+          "evidence": "nearestLibrarySimilarity=0.3918",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxw00cl3xi5npjboouz",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-10",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 20,
+          "endLine": 37,
+          "evidence": "nearestLibrarySimilarity=0.3187",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore00123xi50p20hqzx",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-11",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 56,
+          "endLine": 57,
+          "evidence": "vi re;",
+          "note": "变量 re 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 90,
+          "endLine": 111,
+          "evidence": "vi ans;",
+          "note": "变量 ans 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "variable_use",
+          "startLine": 123,
+          "endLine": 125,
+          "evidence": "vi d;",
+          "note": "变量 d 未初始化即被读取",
+          "rule": "uninitialized-use"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 127,
+          "endLine": 127,
+          "evidence": "auto re = decode(d);",
+          "note": "变量 re 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 128,
+          "endLine": 128,
+          "evidence": "vi ls(n + 3), rs(n + 3);",
+          "note": "变量 ls 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 129,
+          "endLine": 129,
+          "evidence": "int id = 0, tot = 0;",
+          "note": "变量 id 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 130,
+          "endLine": 130,
+          "evidence": "vi dep(n + 3);",
+          "note": "变量 dep 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 131,
+          "endLine": 131,
+          "evidence": "vii f(21, vi(n + 3));",
+          "note": "变量 f 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 133,
+          "endLine": 133,
+          "evidence": "int x = ++ tot;",
+          "note": "变量 x 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 139,
+          "endLine": 139,
+          "evidence": "int hasl = re[id];",
+          "note": "变量 hasl 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 140,
+          "endLine": 140,
+          "evidence": "int hasr = re[id + 1];",
+          "note": "变量 hasr 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 152,
+          "endLine": 152,
+          "evidence": "vi pos(n + 3), dfn(n + 3);",
+          "note": "变量 pos 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 166,
+          "endLine": 166,
+          "evidence": "int x = pos[l], y = pos[r];",
+          "note": "变量 x 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 193,
+          "endLine": 204,
+          "evidence": "nearestLibrarySimilarity=0.3642",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos6002s3xi5yb0tug3f",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-11",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 52,
+          "endLine": 120,
+          "evidence": "nearestLibrarySimilarity=0.1826",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3got3004m3xi5nguxrl0j",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 40,
+          "endLine": 66,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosn003r3xi5gjdpbhiy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotw00603xi5n3gcen45",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 31,
+          "endLine": 53,
+          "evidence": "nearestLibrarySimilarity=0.4007",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goum00783xi5vdttceew",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 55,
+          "endLine": 86,
+          "evidence": "nearestLibrarySimilarity=0.2956",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozx00fd3xi539a0odvf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gore00133xi5yri8xwhc",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 42,
+          "endLine": 42,
+          "evidence": "queue<i2> q;",
+          "note": "变量 q 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 43,
+          "endLine": 43,
+          "evidence": "int fx[4] = {0, 0, -1, 1};",
+          "note": "变量 fx 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 44,
+          "endLine": 44,
+          "evidence": "int fy[4] = {1, -1, 0, 0};",
+          "note": "变量 fy 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 51,
+          "endLine": 51,
+          "evidence": "int nx = x + fx[i];",
+          "note": "变量 nx 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 52,
+          "endLine": 52,
+          "evidence": "int ny = y + fy[i];",
+          "note": "变量 ny 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00263xi5k6ze3dwn",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 21,
+          "endLine": 21,
+          "evidence": "std::queue<std::pair<int, int>> q;",
+          "note": "变量 q 声明后未使用",
+          "rule": "unused-variable"
+        },
+        {
+          "type": "structural_redundancy",
+          "startLine": 30,
+          "endLine": 30,
+          "evidence": "int tx = x + dx[i], ty = y + dy[i];",
+          "note": "变量 tx 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos1002h3xi5gvtlyan8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gork001g3xi56zmn2749",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosy004c3xi5zxk3keaa",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 16,
+          "endLine": 73,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosi003g3xi5xduh652r",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotq005q3xi5wppyxu9p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "PYTHON3",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "",
+          "note": "解析发现语法/结构错误",
+          "rule": "parse-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govu009c3xi508fwbzk0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 43,
+          "evidence": "nearestLibrarySimilarity=0.2796",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxe00bq3xi5fwiqe4y5",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 39,
+          "endLine": 67,
+          "evidence": "nearestLibrarySimilarity=0.2433",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotl005g3xi5h835pzcd",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 51,
+          "endLine": 69,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov1007x3xi5x0xh6m7l",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 30,
+          "endLine": 31,
+          "evidence": "dis[nx][ny]=dis[x][y]+1;",
+          "note": "continue 之后存在不可达代码",
+          "rule": "unreachable-code"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 35,
+          "endLine": 73,
+          "evidence": "nearestLibrarySimilarity=0.3086",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosc00353xi5rzr8p1xq",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorp001t3xi5c3vayqxn",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 11,
+          "endLine": 104,
+          "evidence": "nearestLibrarySimilarity=0.3672",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goy100ct3xi5ypcdf0u2",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 68,
+          "endLine": 94,
+          "evidence": "nearestLibrarySimilarity=0.238",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotg00563xi51oykda9c",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 53,
+          "endLine": 77,
+          "evidence": "nearestLibrarySimilarity=0.2729",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowq00aq3xi55i1cyla1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 46,
+          "endLine": 87,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowf00a93xi5hh4h2j4j",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 24,
+          "endLine": 40,
+          "evidence": "nearestLibrarySimilarity=0.3082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govp00933xi5kpvx3ttw",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 72,
+          "endLine": 103,
+          "evidence": "nearestLibrarySimilarity=0.3571",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou100693xi5sfk6052y",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 32,
+          "endLine": 84,
+          "evidence": "nearestLibrarySimilarity=0.3007",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gost00423xi5j69qey60",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 56,
+          "endLine": 92,
+          "evidence": "nearestLibrarySimilarity=0.3232",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gos6002t3xi5ruhh44uf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 32,
+          "endLine": 61,
+          "evidence": "nearestLibrarySimilarity=0.3414",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gouh00703xi5haiug0c0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 26,
+          "endLine": 61,
+          "evidence": "nearestLibrarySimilarity=0.2533",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou7006i3xi55ovnfyfs",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 77,
+          "endLine": 90,
+          "evidence": "nearestLibrarySimilarity=0.36",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxn00c53xi5jkxnigp6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 15,
+          "endLine": 119,
+          "evidence": "nearestLibrarySimilarity=0.1658",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govl008u3xi5gfhizxaw",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-12",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 12,
+          "endLine": 115,
+          "evidence": "nearestLibrarySimilarity=0.2411",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3got3004n3xi5wh0fi0lc",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 35,
+          "evidence": "nearestLibrarySimilarity=0.3852",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goz700ec3xi5zp07dfrj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gp0100fm3xi56qihg2go",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goxj00bz3xi564ond8a8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 33,
+          "evidence": "nearestLibrarySimilarity=0.321",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goub006s3xi50uwynnq0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosn003s3xi5iodhltsq",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox800bk3xi5rb7lb7x6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "PYTHON3",
+      "accepted": true,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "",
+          "note": "解析发现语法/结构错误",
+          "rule": "parse-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gov500863xi5nrw1dcky",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 38,
+          "evidence": "nearestLibrarySimilarity=0.3385",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowl00ah3xi5vwdm0nec",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotw00613xi53t86f8zv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goum00793xi53lfprj9f",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 30,
+          "evidence": "nearestLibrarySimilarity=0.3593",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozx00fe3xi55pq39wim",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 2,
+          "endLine": 37,
+          "evidence": "nearestLibrarySimilarity=0.3706",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gore00143xi5qhvbddzh",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gouw007p3xi5in8tlnkv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 34,
+          "evidence": "nearestLibrarySimilarity=0.3504",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gorv00273xi51etzt451",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos1002i3xi5w2ygi7lf",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 25,
+          "evidence": "nearestLibrarySimilarity=0.383",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gota004x3xi54ornpok3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 274,
+          "endLine": 283,
+          "evidence": "nearestLibrarySimilarity=0.4063",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gork001h3xi5dg11fz0u",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 28,
+          "endLine": 50,
+          "evidence": "nearestLibrarySimilarity=0.4018",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govf008m3xi56nnobixi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy500d13xi58tw779xi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 12,
+          "endLine": 12,
+          "evidence": "invalid types 'int[int]' for array subscript",
+          "note": "编译失败：invalid types 'int[int]' for array subscript",
+          "rule": "compile-error"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 6,
+          "endLine": 41,
+          "evidence": "nearestLibrarySimilarity=0.3961",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0700fs3xi5wu1kqbsl",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 28,
+          "endLine": 28,
+          "evidence": "'qsort' was not declared in this scope",
+          "note": "编译失败：'qsort' was not declared in this scope",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosy004d3xi55e5po4y3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gosi003h3xi53vjx3olm",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gour007h3xi5hjcz3d9m",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 7,
+          "endLine": 30,
+          "evidence": "nearestLibrarySimilarity=0.3642",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotq005r3xi5ccs521mu",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 40,
+          "evidence": "nearestLibrarySimilarity=0.3646",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govu009d3xi56jvabnjr",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 77,
+          "evidence": "nearestLibrarySimilarity=0.3795",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowa00a13xi538nlvdsy",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 17,
+          "endLine": 17,
+          "evidence": "int yes[1000]={0};",
+          "note": "变量 yes 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxe00br3xi5ynb1ud97",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 28,
+          "evidence": "nearestLibrarySimilarity=0.3417",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gotl005h3xi5a7jcdgl0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gov1007y3xi5gzdmj9g7",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 43,
+          "evidence": "nearestLibrarySimilarity=0.3631",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gosc00363xi58ir5dsmi",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gorp001u3xi5upn4ug4y",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "structural_redundancy",
+          "startLine": 12,
+          "endLine": 12,
+          "evidence": "int k;",
+          "note": "变量 k 声明后未使用",
+          "rule": "unused-variable"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowu00ay3xi59be6y4ep",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "MODERN_GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyx00e03xi50raz3cen",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goy100cu3xi5hkkaafxk",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 12,
+          "endLine": 40,
+          "evidence": "nearestLibrarySimilarity=0.3323",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozc00ek3xi5uovwvokm",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gotg00573xi5g40r9883",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 31,
+          "evidence": "nearestLibrarySimilarity=0.3718",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gp0f00g53xi5qi55ava0",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyb00d73xi5hicxaatk",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "JAVAC",
+      "accepted": false,
+      "parseError": true,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 1,
+          "endLine": 1,
+          "evidence": "",
+          "note": "解析发现语法/结构错误",
+          "rule": "parse-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gowq00ar3xi5tqlpy91c",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gowf00aa3xi5notfc1r8",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3govp00943xi5f90rjors",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gou1006a3xi5olbt4k0w",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 23,
+          "evidence": "nearestLibrarySimilarity=0.37",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gozs00f33xi5alby4h28",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 4,
+          "endLine": 4,
+          "evidence": "storage size of 'x1' isn't known",
+          "note": "编译失败：storage size of 'x1' isn't known",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govb008d3xi56yxe5h7d",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gox500be3xi55fymdx0k",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 54,
+          "evidence": "nearestLibrarySimilarity=0.2973",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxr00cd3xi5y193nai1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 22,
+          "endLine": 40,
+          "evidence": "nearestLibrarySimilarity=0.3781",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gost00433xi5bh6fpcoj",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gos6002u3xi5ka8r17tz",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3goyn00dn3xi5wfvcbuba",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 12,
+          "endLine": 12,
+          "evidence": "'si' was not declared in this scope; did you mean 'i'?",
+          "note": "编译失败：'si' was not declared in this scope; did you mean 'i'?",
+          "rule": "compile-error"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gouh00713xi5ljes1qf1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    },
+    {
+      "submissionId": "cmxt3gow5009s3xi52sm66qx6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 3,
+          "endLine": 30,
+          "evidence": "nearestLibrarySimilarity=0.3379",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govz009l3xi57pmyshl1",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 8,
+          "endLine": 33,
+          "evidence": "nearestLibrarySimilarity=0.3537",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gou7006j3xi51hnzlv1p",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 5,
+          "endLine": 36,
+          "evidence": "nearestLibrarySimilarity=0.3857",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3gox000b73xi5v35m96bv",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GCC",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "variable_use",
+          "startLine": 33,
+          "endLine": 33,
+          "evidence": "scanf(\"%s%d\",a[i].s,&a[i].k)",
+          "note": "scanf 格式与变量类型不匹配：%d 读入 long long",
+          "rule": "scanf-format-mismatch"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 28,
+          "endLine": 48,
+          "evidence": "nearestLibrarySimilarity=0.4082",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxn00c63xi5hf5rwc3b",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": false,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "syntax",
+          "startLine": 62,
+          "endLine": 62,
+          "evidence": "reference to 'hash' is ambiguous",
+          "note": "编译失败：reference to 'hash' is ambiguous",
+          "rule": "compile-error"
+        },
+        {
+          "type": "approach_deviation",
+          "startLine": 51,
+          "endLine": 128,
+          "evidence": "nearestLibrarySimilarity=0.3323",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3govl008v3xi5hhvc0wa3",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "test",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": [
+        {
+          "type": "approach_deviation",
+          "startLine": 4,
+          "endLine": 32,
+          "evidence": "nearestLibrarySimilarity=0.4087",
+          "note": "与等价写法库最近邻相似度低于校准阈值",
+          "rule": "library-similarity"
+        }
+      ]
+    },
+    {
+      "submissionId": "cmxt3goxw00cm3xi5u1r6l8t6",
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-13",
+      "split": "calibration",
+      "compiler": "GXX",
+      "accepted": true,
+      "parseError": false,
+      "defects": []
+    }
+  ]
+}

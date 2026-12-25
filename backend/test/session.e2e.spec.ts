@@ -27,6 +27,7 @@ describe("Session state machine (e2e)", () => {
   let tokenA: string;
   let tokenB: string;
   let teacherToken: string;
+  let evaluateMock: jest.Mock;
 
   // ------------------------------------------------------------------
   // setup
@@ -44,25 +45,19 @@ describe("Session state machine (e2e)", () => {
     );
 
     // 2. 构建测试模块，mock LLMClient
+    evaluateMock = jest.fn(async () => ({
+      verdict: "correct",
+      feedback: "回答正确，逻辑清晰。",
+      followUpQuestion: "",
+      score: 10,
+      isComplete: true,
+    }));
     const moduleRef: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     })
       .overrideProvider(LLMClient)
       .useValue({
-        evaluate: jest.fn(async () => ({
-          verdict: "correct",
-          feedback: "回答正确，逻辑清晰。",
-          followUpQuestion: "",
-        })),
-        scoreBatch: jest.fn(async (params) => ({
-          scores: params.questions.map((q: any) => ({
-            questionId: q.questionId,
-            score: q.maxScore,
-            comment: "回答完整准确。",
-          })),
-          totalScore: params.questions.reduce((s: number, q: any) => s + q.maxScore, 0),
-          overallComment: "整体表现优秀。",
-        })),
+        evaluate: evaluateMock,
       })
       .compile();
 
@@ -91,17 +86,17 @@ describe("Session state machine (e2e)", () => {
       data: { role: "teacher", name: "测试教师", username: "teacher_test", passwordHash: hashPassword("Test@123") },
     });
     const studentA = await prisma.user.create({
-      data: { role: "student", name: "学生A", username: "studentA_test", passwordHash: hashPassword("Test@123") },
+      data: { role: "student", name: "学生A", username: "studentA_test", passwordHash: hashPassword("Test@123"), createdById: teacher.id },
     });
     const studentB = await prisma.user.create({
-      data: { role: "student", name: "学生B", username: "studentB_test", passwordHash: hashPassword("Test@123") },
+      data: { role: "student", name: "学生B", username: "studentB_test", passwordHash: hashPassword("Test@123"), createdById: teacher.id },
     });
     teacherId = teacher.id;
     studentAId = studentA.id;
     studentBId = studentB.id;
 
     const qs = await prisma.questionSet.create({
-      data: { title: "测试题集" },
+      data: { title: "测试题集", status: "published" },
     });
     questionSetId = qs.id;
 
@@ -144,6 +139,23 @@ describe("Session state machine (e2e)", () => {
 
   const auth = (token: string) => ({ Authorization: `Bearer ${token}` });
 
+  const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  /** 评价是异步后台任务，轮询会话直到该题最新回答完成。 */
+  async function waitForLatestAnswer(sessionId: string, questionId: string, token: string) {
+    for (let i = 0; i < 100; i += 1) {
+      const res = await request(httpServer)
+        .get(`/api/student/sessions/${sessionId}`)
+        .set(auth(token));
+      const question = res.body?.questions?.find((item: { id: string }) => item.id === questionId);
+      const answers = question?.answers ?? [];
+      const latest = answers[answers.length - 1];
+      if (latest && latest.evaluationStatus !== "processing") return latest;
+      await sleep(50);
+    }
+    throw new Error("等待评价超时");
+  }
+
   // ------------------------------------------------------------------
   // tests
   // ------------------------------------------------------------------
@@ -177,7 +189,7 @@ describe("Session state machine (e2e)", () => {
     expect(second.body.sessions[0].id).toBe(firstId);
   });
 
-  it("S-F-01: 学生A获取会话，未 finalized 时不含分数字段", async () => {
+  it("学生A获取会话，未答题时没有伪造的实时得分", async () => {
     const sessions = await prisma.session.findMany({ where: { studentId: studentAId } });
     const sessionId = sessions[0].id;
 
@@ -193,7 +205,7 @@ describe("Session state machine (e2e)", () => {
     for (const q of res.body.questions) {
       expect(q.referenceAnswer).toBeUndefined();
       expect(q.scoringPoints).toBeUndefined();
-      expect(q.maxScore).toBeUndefined();
+      expect(q.maxScore).toBe(10);
     }
   });
 
@@ -218,19 +230,43 @@ describe("Session state machine (e2e)", () => {
     expect(res.body.message).toMatch(/先提交当前题目/);
   });
 
-  it("学生A提交第1题回答（含定性反馈，无分数）", async () => {
+  it("学生A提交回答获得实时分数，追问未完成时后端禁止推进", async () => {
     const sessions = await prisma.session.findMany({ where: { studentId: studentAId } });
     const sessionId = sessions[0].id;
 
+    evaluateMock.mockResolvedValueOnce({
+      verdict: "partial",
+      feedback: "已说明部分过程，还需要补充关键目的。",
+      followUpQuestion: "这一步如何确认双方的通信能力？",
+      score: 4,
+      isComplete: false,
+    });
     const res = await request(httpServer)
       .post(`/api/student/sessions/${sessionId}/answers`)
       .set(auth(tokenA))
       .send({ content: "我的回答1" });
     expect(res.status).toBe(201);
-    expect(res.body.verdict).toBeDefined();
-    expect(res.body.feedback).toBeDefined();
-    // feedback 中不应含分数
-    expect(res.body.feedback).not.toMatch(/\d+\s*分/);
+    expect(res.body.evaluationStatus).toBe("processing");
+    const evaluated = await waitForLatestAnswer(sessionId, questionIds[0], tokenA);
+    expect(evaluated.score).toBe(4);
+    expect(evaluated.maxScore).toBe(10);
+    expect(evaluated.isComplete).toBe(false);
+    expect(evaluated.followUpQuestion).toContain("通信能力");
+
+    const advance = await request(httpServer)
+      .post(`/api/student/sessions/${sessionId}/advance`)
+      .set(auth(tokenA));
+    expect(advance.status).toBe(400);
+    expect(advance.body.message).toMatch(/AI 的追问/);
+
+    const followUp = await request(httpServer)
+      .post(`/api/student/sessions/${sessionId}/answers`)
+      .set(auth(tokenA))
+      .send({ content: "通过双方确认收发能力和初始序列号。" });
+    expect(followUp.status).toBe(201);
+    const evaluatedFollowUp = await waitForLatestAnswer(sessionId, questionIds[0], tokenA);
+    expect(evaluatedFollowUp.isComplete).toBe(true);
+    expect(evaluatedFollowUp.followUpQuestion).toBe("");
   });
 
   it("学生A推进到第2题 → 提交第2题 → 推进到第3题 → 提交第3题", async () => {
@@ -244,6 +280,7 @@ describe("Session state machine (e2e)", () => {
 
     r = await request(httpServer).post(`/api/student/sessions/${sessionId}/answers`).set(auth(tokenA)).send({ content: "回答2" });
     expect(r.status).toBe(201);
+    await waitForLatestAnswer(sessionId, questionIds[1], tokenA);
 
     // advance → q3
     r = await request(httpServer).post(`/api/student/sessions/${sessionId}/advance`).set(auth(tokenA));
@@ -251,6 +288,7 @@ describe("Session state machine (e2e)", () => {
 
     r = await request(httpServer).post(`/api/student/sessions/${sessionId}/answers`).set(auth(tokenA)).send({ content: "回答3" });
     expect(r.status).toBe(201);
+    await waitForLatestAnswer(sessionId, questionIds[2], tokenA);
   });
 
   it("S-T-01: 新会话未答完时 finalize → 400", async () => {

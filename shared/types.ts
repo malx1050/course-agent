@@ -7,7 +7,33 @@
 export type UserRole = "teacher" | "student";
 export type SessionStatus = "in_progress" | "finalized";
 export type Verdict = "correct" | "partial" | "needs_improvement";
-export type QuestionType = "short_answer" | "command_analysis" | "multiple_choice";
+export type QuestionType =
+  | "short_answer"
+  | "command_analysis"
+  | "single_choice"
+  | "multiple_choice"
+  | "true_false"
+  | "fill_blank"
+  | "code_analysis";
+
+export interface RubricCriterion {
+  id: string;
+  title: string;
+  maxScore: number;
+}
+
+export interface CriterionScore extends RubricCriterion {
+  score: number;
+  covered: boolean;
+  rationale: string;
+  evidence: string;
+}
+
+export interface ChoiceOption {
+  id: string;
+  text: string;
+  isCorrect?: boolean;
+}
 
 // ---- 领域实体 ----
 
@@ -21,6 +47,10 @@ export interface User {
 export interface QuestionSet {
   id: string;
   title: string;
+  description: string;
+  status: "draft" | "published" | "archived";
+  openAt: string | null;
+  closeAt: string | null;
   createdAt: string;
 }
 
@@ -31,6 +61,7 @@ export interface Question {
   body: string;
   referenceAnswer: string;
   scoringPoints: string; // Markdown / JSON 字符串
+  options: ChoiceOption[];
   type: QuestionType;
   maxScore: number;
 }
@@ -56,7 +87,12 @@ export interface Answer {
   verdict: Verdict;
   feedback: string;
   followUpQuestion: string;
-  isBest: boolean;
+  score: number;
+  maxScore: number;
+  isComplete: boolean;
+  evaluationStatus: "processing" | "completed" | "failed";
+  reasoning: string;
+  scoreBreakdown: CriterionScore[];
   createdAt: string;
 }
 
@@ -67,17 +103,20 @@ export interface EvaluateResult {
   verdict: Verdict;
   feedback: string;
   followUpQuestion: string;
+  score: number;
+  isComplete: boolean;
+  reasoning: string;
+  scoreBreakdown: CriterionScore[];
 }
 
-/** 最终评分（单题） */
+/** 最终得分使用已完成的实时评价记录，不触发第二次模型调用。 */
 export interface ScoreItem {
   questionId: string;
   score: number;
   comment: string;
 }
 
-/** 最终评分（批量 —— 单次 LLM 调用覆盖所有题目） */
-export interface ScoreBatchResult {
+export interface FinalizedScoreResult {
   scores: ScoreItem[];
   totalScore: number;
   overallComment: string;
@@ -131,7 +170,7 @@ export interface StudentSessionResponse {
   currentIndex: number;
   questionSetId: string;
   questionSetTitle: string;
-  questions: StudentQuestionView[]; // 仅题目骨架 + 历史回答 + 最佳回答标记
+  questions: StudentQuestionView[]; // 题目骨架与逐轮实时评价
 }
 
 /** 学生端题目视图（不含参考答案与评分要点） */
@@ -140,6 +179,8 @@ export interface StudentQuestionView {
   order: number;
   body: string;
   type: QuestionType;
+  maxScore: number;
+  options: Array<{ id: string; text: string }>;
   answers: StudentAnswerView[]; // 该题所有历史回答（含评价）
 }
 
@@ -150,7 +191,12 @@ export interface StudentAnswerView {
   verdict: Verdict;
   feedback: string;
   followUpQuestion: string;
-  isBest: boolean;
+  score: number;
+  maxScore: number;
+  isComplete: boolean;
+  evaluationStatus: "processing" | "completed" | "failed";
+  reasoning: string;
+  scoreBreakdown: CriterionScore[];
   createdAt: string;
 }
 

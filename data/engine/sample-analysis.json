@@ -1,0 +1,1337 @@
+{
+  "submissionId": "cmxt3gnw1000kzso6x4cyc116",
+  "contest": "2026集训队选拔赛",
+  "problemLabel": "7-1",
+  "compiler": "GXX",
+  "accepted": true,
+  "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n ios::sync_with_stdio(false);cin.tie(nullptr);\n int R,C;if(!(cin>>R>>C)) return 0;\n vector<string>b(R,string(C,'.'));\n int dr[8]={-1,1,0,0,-1,-1,1,1},dc[8]={0,0,-1,1,-1,1,-1,1};\n for(int k=0;k<R*C;k++){\n  int x,y;cin>>x>>y;--x;--y; char me=(k%2?'W':'B'),op=(me=='B'?'W':'B');\n  b[x][y]=me;\n  for(int d=0;d<8;d++){\n   int i=x+dr[d],j=y+dc[d]; vector<pair<int,int>> v;\n   while(i>=0&&i<R&&j>=0&&j<C&&b[i][j]==op){v.push_back({i,j});i+=dr[d];j+=dc[d];}\n   if(!v.empty()&&i>=0&&i<R&&j>=0&&j<C&&b[i][j]==me)\n    for(auto [p,q]:v)b[p][q]=me;\n  }\n }\n int B=0,W=0;for(auto&s:b){cout<<s<<\"\\n\";for(char c:s)B+=c=='B',W+=c=='W';}\n cout<<(B>W?\"AvA\":B<W?\"B^B\":\"T-T\")<<\"\\n\";\n}",
+  "analysis": {
+    "hasParseError": false,
+    "functions": [
+      {
+        "name": "main",
+        "span": {
+          "startLine": 3,
+          "startColumn": 0,
+          "endLine": 20,
+          "endColumn": 1
+        },
+        "cfg": {
+          "functionName": "main",
+          "nodes": [
+            {
+              "id": "f0_n0",
+              "kind": "entry",
+              "label": "<entry main>",
+              "startLine": 3,
+              "endLine": 3,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n1",
+              "kind": "exit",
+              "label": "<exit>",
+              "startLine": 20,
+              "endLine": 20,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n2",
+              "kind": "statement",
+              "label": "ios::sync_with_stdio(false);",
+              "startLine": 4,
+              "endLine": 4,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n3",
+              "kind": "statement",
+              "label": "cin.tie(nullptr);",
+              "startLine": 4,
+              "endLine": 4,
+              "defs": [],
+              "uses": [
+                "cin"
+              ]
+            },
+            {
+              "id": "f0_n4",
+              "kind": "statement",
+              "label": "int R,C;",
+              "startLine": 5,
+              "endLine": 5,
+              "defs": [
+                "C",
+                "R"
+              ],
+              "uses": []
+            },
+            {
+              "id": "f0_n5",
+              "kind": "condition",
+              "label": "if ((!(cin>>R>>C)))",
+              "startLine": 5,
+              "endLine": 5,
+              "defs": [],
+              "uses": [
+                "C",
+                "R",
+                "cin"
+              ]
+            },
+            {
+              "id": "f0_n6",
+              "kind": "return",
+              "label": "return 0;",
+              "startLine": 5,
+              "endLine": 5,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n7",
+              "kind": "statement",
+              "label": "vector<string>b(R,string(C,'.'));",
+              "startLine": 6,
+              "endLine": 6,
+              "defs": [
+                "b"
+              ],
+              "uses": [
+                "C",
+                "R"
+              ]
+            },
+            {
+              "id": "f0_n8",
+              "kind": "statement",
+              "label": "int dr[8]={-1,1,0,0,-1,-1,1,1},dc[8]={0,0,-1,1,-1,1,-1,1};",
+              "startLine": 7,
+              "endLine": 7,
+              "defs": [
+                "dc",
+                "dr"
+              ],
+              "uses": [
+                "dc",
+                "dr"
+              ]
+            },
+            {
+              "id": "f0_n9",
+              "kind": "loop",
+              "label": "for (int k=0;; k<R*C; k++)",
+              "startLine": 8,
+              "endLine": 8,
+              "defs": [
+                "k"
+              ],
+              "uses": [
+                "C",
+                "R",
+                "k"
+              ]
+            },
+            {
+              "id": "f0_n10",
+              "kind": "merge",
+              "label": "<loop-exit>",
+              "startLine": 8,
+              "endLine": 8,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n11",
+              "kind": "statement",
+              "label": "int x,y;",
+              "startLine": 9,
+              "endLine": 9,
+              "defs": [
+                "x",
+                "y"
+              ],
+              "uses": []
+            },
+            {
+              "id": "f0_n12",
+              "kind": "statement",
+              "label": "cin>>x>>y;",
+              "startLine": 9,
+              "endLine": 9,
+              "defs": [],
+              "uses": [
+                "cin",
+                "x",
+                "y"
+              ]
+            },
+            {
+              "id": "f0_n13",
+              "kind": "statement",
+              "label": "--x;",
+              "startLine": 9,
+              "endLine": 9,
+              "defs": [
+                "x"
+              ],
+              "uses": [
+                "x"
+              ]
+            },
+            {
+              "id": "f0_n14",
+              "kind": "statement",
+              "label": "--y;",
+              "startLine": 9,
+              "endLine": 9,
+              "defs": [
+                "y"
+              ],
+              "uses": [
+                "y"
+              ]
+            },
+            {
+              "id": "f0_n15",
+              "kind": "statement",
+              "label": "char me=(k%2?'W':'B'),op=(me=='B'?'W':'B');",
+              "startLine": 9,
+              "endLine": 9,
+              "defs": [
+                "me",
+                "op"
+              ],
+              "uses": [
+                "k",
+                "me"
+              ]
+            },
+            {
+              "id": "f0_n16",
+              "kind": "statement",
+              "label": "b[x][y]=me;",
+              "startLine": 10,
+              "endLine": 10,
+              "defs": [
+                "b"
+              ],
+              "uses": [
+                "me",
+                "x",
+                "y"
+              ]
+            },
+            {
+              "id": "f0_n17",
+              "kind": "loop",
+              "label": "for (int d=0;; d<8; d++)",
+              "startLine": 11,
+              "endLine": 11,
+              "defs": [
+                "d"
+              ],
+              "uses": [
+                "d"
+              ]
+            },
+            {
+              "id": "f0_n18",
+              "kind": "merge",
+              "label": "<loop-exit>",
+              "startLine": 11,
+              "endLine": 11,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n19",
+              "kind": "statement",
+              "label": "int i=x+dr[d],j=y+dc[d];",
+              "startLine": 12,
+              "endLine": 12,
+              "defs": [
+                "i",
+                "j"
+              ],
+              "uses": [
+                "d",
+                "dc",
+                "dr",
+                "x",
+                "y"
+              ]
+            },
+            {
+              "id": "f0_n20",
+              "kind": "statement",
+              "label": "vector<pair<int,int>> v;",
+              "startLine": 12,
+              "endLine": 12,
+              "defs": [
+                "v"
+              ],
+              "uses": []
+            },
+            {
+              "id": "f0_n21",
+              "kind": "condition",
+              "label": "while ((i>=0&&i<R&&j>=0&&j<C&&b[i][j]==op))",
+              "startLine": 13,
+              "endLine": 13,
+              "defs": [],
+              "uses": [
+                "C",
+                "R",
+                "b",
+                "i",
+                "j",
+                "op"
+              ]
+            },
+            {
+              "id": "f0_n22",
+              "kind": "merge",
+              "label": "<loop-exit>",
+              "startLine": 13,
+              "endLine": 13,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n23",
+              "kind": "statement",
+              "label": "v.push_back({i,j});",
+              "startLine": 13,
+              "endLine": 13,
+              "defs": [],
+              "uses": [
+                "i",
+                "j",
+                "v"
+              ]
+            },
+            {
+              "id": "f0_n24",
+              "kind": "statement",
+              "label": "i+=dr[d];",
+              "startLine": 13,
+              "endLine": 13,
+              "defs": [
+                "i"
+              ],
+              "uses": [
+                "d",
+                "dr",
+                "i"
+              ]
+            },
+            {
+              "id": "f0_n25",
+              "kind": "statement",
+              "label": "j+=dc[d];",
+              "startLine": 13,
+              "endLine": 13,
+              "defs": [
+                "j"
+              ],
+              "uses": [
+                "d",
+                "dc",
+                "j"
+              ]
+            },
+            {
+              "id": "f0_n26",
+              "kind": "condition",
+              "label": "if ((!v.empty()&&i>=0&&i<R&&j>=0&&j<C&&b[i][j]==me))",
+              "startLine": 14,
+              "endLine": 14,
+              "defs": [],
+              "uses": [
+                "C",
+                "R",
+                "b",
+                "i",
+                "j",
+                "me",
+                "v"
+              ]
+            },
+            {
+              "id": "f0_n27",
+              "kind": "loop",
+              "label": "for ([p,q] : v)",
+              "startLine": 15,
+              "endLine": 15,
+              "defs": [
+                "p",
+                "q"
+              ],
+              "uses": [
+                "v"
+              ]
+            },
+            {
+              "id": "f0_n28",
+              "kind": "merge",
+              "label": "<loop-exit>",
+              "startLine": 15,
+              "endLine": 15,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n29",
+              "kind": "statement",
+              "label": "b[p][q]=me;",
+              "startLine": 15,
+              "endLine": 15,
+              "defs": [
+                "b"
+              ],
+              "uses": [
+                "me",
+                "p",
+                "q"
+              ]
+            },
+            {
+              "id": "f0_n30",
+              "kind": "statement",
+              "label": "int B=0,W=0;",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [
+                "B",
+                "W"
+              ],
+              "uses": []
+            },
+            {
+              "id": "f0_n31",
+              "kind": "loop",
+              "label": "for (&s : b)",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [
+                "s"
+              ],
+              "uses": [
+                "b"
+              ]
+            },
+            {
+              "id": "f0_n32",
+              "kind": "merge",
+              "label": "<loop-exit>",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n33",
+              "kind": "statement",
+              "label": "cout<<s<<\"\\n\";",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [],
+              "uses": [
+                "cout",
+                "s"
+              ]
+            },
+            {
+              "id": "f0_n34",
+              "kind": "loop",
+              "label": "for (c : s)",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [
+                "c"
+              ],
+              "uses": [
+                "s"
+              ]
+            },
+            {
+              "id": "f0_n35",
+              "kind": "merge",
+              "label": "<loop-exit>",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [],
+              "uses": []
+            },
+            {
+              "id": "f0_n36",
+              "kind": "statement",
+              "label": "B+=c=='B',W+=c=='W';",
+              "startLine": 18,
+              "endLine": 18,
+              "defs": [
+                "B",
+                "W"
+              ],
+              "uses": [
+                "B",
+                "W",
+                "c"
+              ]
+            },
+            {
+              "id": "f0_n37",
+              "kind": "statement",
+              "label": "cout<<(B>W?\"AvA\":B<W?\"B^B\":\"T-T\")<<\"\\n\";",
+              "startLine": 19,
+              "endLine": 19,
+              "defs": [],
+              "uses": [
+                "B",
+                "W",
+                "cout"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "f0_n0",
+              "to": "f0_n2",
+              "kind": "entry"
+            },
+            {
+              "from": "f0_n2",
+              "to": "f0_n3",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n3",
+              "to": "f0_n4",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n5",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n6",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n6",
+              "to": "f0_n1",
+              "kind": "return"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n7",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n7",
+              "to": "f0_n8",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n8",
+              "to": "f0_n9",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n10",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n11",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n11",
+              "to": "f0_n12",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n12",
+              "to": "f0_n13",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n13",
+              "to": "f0_n14",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n14",
+              "to": "f0_n15",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n15",
+              "to": "f0_n16",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n16",
+              "to": "f0_n17",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n18",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n19",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n20",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n20",
+              "to": "f0_n21",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n21",
+              "to": "f0_n22",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n21",
+              "to": "f0_n23",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n23",
+              "to": "f0_n24",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n24",
+              "to": "f0_n25",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n25",
+              "to": "f0_n21",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n22",
+              "to": "f0_n26",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n26",
+              "to": "f0_n27",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n27",
+              "to": "f0_n28",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n27",
+              "to": "f0_n29",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n29",
+              "to": "f0_n27",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n28",
+              "to": "f0_n17",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n26",
+              "to": "f0_n17",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n18",
+              "to": "f0_n9",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n10",
+              "to": "f0_n30",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n30",
+              "to": "f0_n31",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n32",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n33",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n33",
+              "to": "f0_n34",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n34",
+              "to": "f0_n35",
+              "kind": "false"
+            },
+            {
+              "from": "f0_n34",
+              "to": "f0_n36",
+              "kind": "true"
+            },
+            {
+              "from": "f0_n36",
+              "to": "f0_n34",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n35",
+              "to": "f0_n31",
+              "kind": "loop"
+            },
+            {
+              "from": "f0_n32",
+              "to": "f0_n37",
+              "kind": "seq"
+            },
+            {
+              "from": "f0_n37",
+              "to": "f0_n1",
+              "kind": "exit"
+            }
+          ],
+          "entry": "f0_n0",
+          "exit": "f0_n1"
+        },
+        "pdg": {
+          "nodes": [
+            "f0_n0",
+            "f0_n1",
+            "f0_n2",
+            "f0_n3",
+            "f0_n4",
+            "f0_n5",
+            "f0_n6",
+            "f0_n7",
+            "f0_n8",
+            "f0_n9",
+            "f0_n10",
+            "f0_n11",
+            "f0_n12",
+            "f0_n13",
+            "f0_n14",
+            "f0_n15",
+            "f0_n16",
+            "f0_n17",
+            "f0_n18",
+            "f0_n19",
+            "f0_n20",
+            "f0_n21",
+            "f0_n22",
+            "f0_n23",
+            "f0_n24",
+            "f0_n25",
+            "f0_n26",
+            "f0_n27",
+            "f0_n28",
+            "f0_n29",
+            "f0_n30",
+            "f0_n31",
+            "f0_n32",
+            "f0_n33",
+            "f0_n34",
+            "f0_n35",
+            "f0_n36",
+            "f0_n37"
+          ],
+          "edges": [
+            {
+              "from": "f0_n5",
+              "to": "f0_n6",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n37",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n32",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n31",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n30",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n10",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n9",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n8",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n5",
+              "to": "f0_n7",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n18",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n17",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n16",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n15",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n14",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n13",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n12",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n11",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n26",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n22",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n21",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n20",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n19",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n21",
+              "to": "f0_n25",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n21",
+              "to": "f0_n24",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n21",
+              "to": "f0_n23",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n26",
+              "to": "f0_n28",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n26",
+              "to": "f0_n27",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n27",
+              "to": "f0_n29",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n35",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n34",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n33",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n34",
+              "to": "f0_n36",
+              "kind": "control"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n5",
+              "kind": "data",
+              "variable": "C"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n5",
+              "kind": "data",
+              "variable": "R"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n7",
+              "kind": "data",
+              "variable": "C"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n7",
+              "kind": "data",
+              "variable": "R"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n9",
+              "kind": "data",
+              "variable": "C"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n9",
+              "kind": "data",
+              "variable": "R"
+            },
+            {
+              "from": "f0_n11",
+              "to": "f0_n12",
+              "kind": "data",
+              "variable": "x"
+            },
+            {
+              "from": "f0_n11",
+              "to": "f0_n12",
+              "kind": "data",
+              "variable": "y"
+            },
+            {
+              "from": "f0_n11",
+              "to": "f0_n13",
+              "kind": "data",
+              "variable": "x"
+            },
+            {
+              "from": "f0_n11",
+              "to": "f0_n14",
+              "kind": "data",
+              "variable": "y"
+            },
+            {
+              "from": "f0_n9",
+              "to": "f0_n15",
+              "kind": "data",
+              "variable": "k"
+            },
+            {
+              "from": "f0_n15",
+              "to": "f0_n16",
+              "kind": "data",
+              "variable": "me"
+            },
+            {
+              "from": "f0_n13",
+              "to": "f0_n16",
+              "kind": "data",
+              "variable": "x"
+            },
+            {
+              "from": "f0_n14",
+              "to": "f0_n16",
+              "kind": "data",
+              "variable": "y"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n19",
+              "kind": "data",
+              "variable": "d"
+            },
+            {
+              "from": "f0_n8",
+              "to": "f0_n19",
+              "kind": "data",
+              "variable": "dc"
+            },
+            {
+              "from": "f0_n8",
+              "to": "f0_n19",
+              "kind": "data",
+              "variable": "dr"
+            },
+            {
+              "from": "f0_n13",
+              "to": "f0_n19",
+              "kind": "data",
+              "variable": "x"
+            },
+            {
+              "from": "f0_n14",
+              "to": "f0_n19",
+              "kind": "data",
+              "variable": "y"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "C"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "R"
+            },
+            {
+              "from": "f0_n16",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n29",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n24",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n25",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n15",
+              "to": "f0_n21",
+              "kind": "data",
+              "variable": "op"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n23",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n24",
+              "to": "f0_n23",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n23",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n25",
+              "to": "f0_n23",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n20",
+              "to": "f0_n23",
+              "kind": "data",
+              "variable": "v"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n24",
+              "kind": "data",
+              "variable": "d"
+            },
+            {
+              "from": "f0_n8",
+              "to": "f0_n24",
+              "kind": "data",
+              "variable": "dr"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n24",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n17",
+              "to": "f0_n25",
+              "kind": "data",
+              "variable": "d"
+            },
+            {
+              "from": "f0_n8",
+              "to": "f0_n25",
+              "kind": "data",
+              "variable": "dc"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n25",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "C"
+            },
+            {
+              "from": "f0_n4",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "R"
+            },
+            {
+              "from": "f0_n16",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n29",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n24",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "i"
+            },
+            {
+              "from": "f0_n19",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n25",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "j"
+            },
+            {
+              "from": "f0_n15",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "me"
+            },
+            {
+              "from": "f0_n20",
+              "to": "f0_n26",
+              "kind": "data",
+              "variable": "v"
+            },
+            {
+              "from": "f0_n20",
+              "to": "f0_n27",
+              "kind": "data",
+              "variable": "v"
+            },
+            {
+              "from": "f0_n15",
+              "to": "f0_n29",
+              "kind": "data",
+              "variable": "me"
+            },
+            {
+              "from": "f0_n27",
+              "to": "f0_n29",
+              "kind": "data",
+              "variable": "p"
+            },
+            {
+              "from": "f0_n27",
+              "to": "f0_n29",
+              "kind": "data",
+              "variable": "q"
+            },
+            {
+              "from": "f0_n7",
+              "to": "f0_n31",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n16",
+              "to": "f0_n31",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n29",
+              "to": "f0_n31",
+              "kind": "data",
+              "variable": "b"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n33",
+              "kind": "data",
+              "variable": "s"
+            },
+            {
+              "from": "f0_n31",
+              "to": "f0_n34",
+              "kind": "data",
+              "variable": "s"
+            },
+            {
+              "from": "f0_n30",
+              "to": "f0_n36",
+              "kind": "data",
+              "variable": "B"
+            },
+            {
+              "from": "f0_n30",
+              "to": "f0_n36",
+              "kind": "data",
+              "variable": "W"
+            },
+            {
+              "from": "f0_n34",
+              "to": "f0_n36",
+              "kind": "data",
+              "variable": "c"
+            },
+            {
+              "from": "f0_n30",
+              "to": "f0_n37",
+              "kind": "data",
+              "variable": "B"
+            },
+            {
+              "from": "f0_n36",
+              "to": "f0_n37",
+              "kind": "data",
+              "variable": "B"
+            },
+            {
+              "from": "f0_n30",
+              "to": "f0_n37",
+              "kind": "data",
+              "variable": "W"
+            },
+            {
+              "from": "f0_n36",
+              "to": "f0_n37",
+              "kind": "data",
+              "variable": "W"
+            }
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "functionCount": 1,
+      "cfgNodeCount": 38,
+      "cfgEdgeCount": 45,
+      "dataEdges": 65,
+      "controlEdges": 32,
+      "errorNodeCount": 0,
+      "macroCount": 0,
+      "expandedCount": 0
+    }
+  }
+}

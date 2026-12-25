@@ -19,18 +19,31 @@ model User {
   name      String
   username  String   @unique
   passwordHash String @default("")
+  isActive  Boolean  @default(true)
+  createdById String?
   createdAt DateTime @default(now())
+
+  createdBy   User?   @relation("UserCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdUsers User[] @relation("UserCreator")
 
   sessions  Session[]
   answers   Answer[]
+  codeSubmissions CodeSubmission[]
+
+  @@index([createdById])
 }
 
 // ---- 题集 ----
 
 model QuestionSet {
-  id        String     @id @default(cuid())
-  title     String
-  createdAt DateTime   @default(now())
+  id          String     @id @default(cuid())
+  title       String
+  description String     @default("")
+  status      String     @default("draft") // draft | published | archived
+  openAt      DateTime?
+  closeAt     DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @default(now()) @updatedAt
 
   questions Question[]
   sessions  Session[]
@@ -46,7 +59,8 @@ model Question {
   body            String
   referenceAnswer String
   scoringPoints   String
-  type            String      // "short_answer" | "command_analysis" | "multiple_choice"
+  options         String      @default("[]")
+  type            String      // short_answer | command_analysis | single_choice | multiple_choice | true_false | fill_blank | code_analysis
   maxScore        Float       @default(10)
 
   answers         Answer[]
@@ -64,6 +78,7 @@ model Session {
   questionSet   QuestionSet @relation(fields: [questionSetId], references: [id])
   status        String      @default("in_progress") // "in_progress" | "finalized"
   currentIndex  Int         @default(0)
+  startedAt     DateTime?
   answers       Answer[]
   finalScore    Float?
   // JSON encoded ScoreItem[]; kept on the session so the student result can
@@ -89,11 +104,130 @@ model Answer {
   student     User     @relation(fields: [studentId], references: [id])
   content     String
   verdict     String   // "correct" | "partial" | "needs_improvement"
+  evaluationStatus String @default("completed") // processing | completed | failed
   feedback    String
+  score       Float    @default(0)
+  maxScore    Float    @default(10)
+  isComplete  Boolean  @default(false)
   followUpQuestion String @default("")
-  isBest      Boolean  @default(false)
+  reasoning   String   @default("")
+  scoreBreakdown String @default("[]")
   createdAt   DateTime @default(now())
 
   @@index([sessionId, questionId])
-  @@index([isBest])
+}
+
+// =====================================================================
+// 竞赛答卷数据集 —— 论文（C++ 静态语义评阅）用
+// =====================================================================
+
+model Contest {
+  id         String           @id @default(cuid())
+  title      String           @unique
+  source     String           @default("")
+  startsAt   DateTime?
+  endsAt     DateTime?
+  importedAt DateTime         @default(now())
+
+  problems   ContestProblem[]
+  contestants Contestant[]
+  stats      ContestStat[]
+}
+
+model ContestProblem {
+  id            String       @id @default(cuid())
+  contestId     String
+  contest       Contest      @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  label         String       // 7-1 … 7-8
+  title         String       @default("")
+  statement     String
+  referenceCode String       @default("")
+  order         Int          @default(0)
+
+  submissions   Submission[]
+  codeSubmissions CodeSubmission[]
+
+  @@unique([contestId, label])
+}
+
+model Contestant {
+  id              String       @id @default(cuid())
+  contestId       String
+  contest         Contest      @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  number          String       // 考生号
+  name            String
+  group           String       @default("")   // 选手 / watcher
+  sourceFile      String       @default("")
+  passedCount     Int          @default(0)
+  totalCount      Int          @default(0)
+  durationMinutes Int?
+
+  submissions     Submission[]
+
+  @@unique([contestId, number])
+}
+
+model Submission {
+  id             String         @id @default(cuid())
+  contestantId   String
+  contestant     Contestant     @relation(fields: [contestantId], references: [id], onDelete: Cascade)
+  problemId      String
+  problem        ContestProblem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  code           String
+  compiler       String         @default("")
+  compilerOutput String         @default("")
+  accepted       Boolean?       // 由页面状态色推断，已与考生头部通过数校验
+  statusStyle    String         @default("")
+  testCasesJson  String         @default("[]")
+  testCount      Int            @default(0)
+  createdAt      DateTime       @default(now())
+
+  annotation     Annotation?
+
+  @@unique([contestantId, problemId])
+  @@index([problemId])
+}
+
+model Annotation {
+  id           String     @id @default(cuid())
+  submissionId String     @unique
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  defectsJson  String     @default("[]")
+  confidence   String     @default("high")
+  annotator    String     @default("lead-adjudicated")
+  note         String     @default("")
+  createdAt    DateTime   @default(now())
+}
+
+model ContestStat {
+  id        String  @id @default(cuid())
+  contestId String
+  contest   Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  file      String
+  sheet     String
+  rowsJson  String
+}
+
+// ---- Web 端学生 C++ 代码提交与评阅结果 ----
+
+model CodeSubmission {
+  id               String         @id @default(cuid())
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemId        String
+  problem          ContestProblem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  code             String
+  compiler         String         @default("GXX")
+  status           String         @default("completed") // completed | failed
+  parseError       Boolean        @default(false)
+  compileOk        Boolean?
+  defectsJson      String         @default("[]")
+  feedbackJson     String         @default("{}")
+  evidenceJson     String         @default("{}")
+  recommendedLevel Int            @default(1)
+  attemptCount     Int            @default(1)
+  createdAt        DateTime       @default(now())
+
+  @@index([userId, problemId])
+  @@index([problemId])
 }

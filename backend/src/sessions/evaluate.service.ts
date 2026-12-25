@@ -1,80 +1,214 @@
-import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { ConflictException, Injectable, Logger, NotFoundException, OnModuleInit } from "@nestjs/common";
+import type { Question } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { LLMClient, type EvaluateResult } from "../llm/llm.client";
+import { parseRubric, type RubricCriterion } from "../llm/rubric";
 import { SessionService } from "./session.service";
-import type { Verdict } from "@shared/types";
 
 @Injectable()
-export class EvaluateService {
+export class EvaluateService implements OnModuleInit {
+  private readonly logger = new Logger(EvaluateService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly llm: LLMClient,
     private readonly sessionService: SessionService,
   ) {}
 
+  async onModuleInit() {
+    const pending = await this.prisma.answer.findMany({
+      where: { evaluationStatus: "processing" },
+      include: { question: true },
+    });
+    for (const answer of pending) {
+      const answerHistory = await this.prisma.answer.findMany({
+        where: { sessionId: answer.sessionId, questionId: answer.questionId },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+        select: { id: true, content: true, followUpQuestion: true },
+      });
+      const historyIndex = answerHistory.findIndex((item) => item.id === answer.id);
+      const historyAnswers = (historyIndex >= 0 ? answerHistory.slice(0, historyIndex) : [])
+        .map(({ content, followUpQuestion }) => ({ content, followUpQuestion }));
+      void this.evaluatePendingAnswer({
+        answerId: answer.id,
+        sessionId: answer.sessionId,
+        questionId: answer.questionId,
+        content: answer.content,
+        question: answer.question,
+        historyAnswers,
+        rubric: parseRubric(answer.question.scoringPoints, answer.question.maxScore),
+      });
+    }
+  }
+
   /**
-   * 提交学生回答 → 调用 LLM 评价 → 存储回答 → 更新最佳回答标记
+   * 每轮提交都调用模型评分、反馈并追问；模型失败时不写入回答。
    */
   async submitAndEvaluate(sessionId: string, questionId: string, studentId: string, content: string) {
-    // 1. 调用 LLM 逐题评价
     const question = await this.prisma.question.findUnique({ where: { id: questionId } });
     if (!question) throw new NotFoundException("题目不存在");
-    const initialSession = await this.sessionService.assertNotFinalized(sessionId);
+    const initialSession = await this.sessionService.assertCanAnswer(sessionId);
+    const questions = await this.prisma.question.findMany({
+      where: { questionSetId: initialSession.questionSetId },
+      orderBy: { order: "asc" },
+      select: { id: true },
+    });
+    if (questions[initialSession.currentIndex]?.id !== questionId) {
+      throw new ConflictException("当前题目已变化，请刷新页面后重试");
+    }
     const historyAnswers = await this.prisma.answer.findMany({
       where: { sessionId, questionId },
       orderBy: { createdAt: "asc" },
-      select: { content: true, feedback: true, followUpQuestion: true },
+      select: { content: true, followUpQuestion: true },
     });
-
-    let result: EvaluateResult;
-    try {
-      result = await this.llm.evaluate({
-        question: question.body,
-        scoringPoints: question.scoringPoints,
-        referenceAnswer: question.referenceAnswer,
-        history: historyAnswers.flatMap((item) => [
-          { role: "student" as const, content: item.content },
-          { role: "tutor" as const, content: `${item.feedback}${item.followUpQuestion ? `\n追问：${item.followUpQuestion}` : ""}` },
-        ]),
-        studentAnswer: content,
-      });
-    } catch (err) {
-      // LLM 不可用时降级：仍存下回答，但 verdict 为 needs_improvement，feedback 提示稍后重试
-      result = {
-        verdict: "needs_improvement" as Verdict,
-        feedback: "系统暂时无法完成评价，请稍后重试或修改回答后再提交。",
-        followUpQuestion: "",
-      };
-    }
-
-    // 2. 持久化回答 + 评价
+    const rubric = parseRubric(question.scoringPoints, question.maxScore);
     const answer = await this.prisma.$transaction(async (tx) => {
       const session = await tx.session.findUnique({ where: { id: sessionId } });
-      if (!session || session.status !== "in_progress" || session.currentIndex !== initialSession.currentIndex) {
+      const currentAnswerCount = await tx.answer.count({ where: { sessionId, questionId } });
+      if (!session || session.status !== "in_progress"
+        || session.currentIndex !== initialSession.currentIndex
+        || currentAnswerCount !== historyAnswers.length) {
         throw new ConflictException("会话状态已变化，请刷新页面后重试");
       }
+      const qset = await tx.questionSet.findUnique({ where: { id: session.questionSetId } });
+      const now = new Date();
+      if (!qset || qset.status !== "published" || (qset.openAt && now < qset.openAt)
+        || (qset.closeAt && now >= qset.closeAt
+          && (!session.startedAt || session.startedAt > qset.closeAt))) {
+        throw new ConflictException("答题开放时间已结束或尚未开始");
+      }
+      const pending = await tx.answer.findFirst({ where: { sessionId, questionId, evaluationStatus: "processing" } });
+      if (pending) throw new ConflictException("本题上一条回答仍在评价，请稍候");
       const saved = await tx.answer.create({
         data: {
           sessionId,
           questionId,
           studentId,
           content: content.trim(),
-          verdict: result.verdict,
-          feedback: result.feedback,
-          followUpQuestion: result.followUpQuestion ?? "",
+          verdict: "needs_improvement",
+          evaluationStatus: "processing",
+          feedback: "回答已提交，正在评价。",
+          score: 0,
+          maxScore: question.maxScore,
+          isComplete: false,
+          followUpQuestion: "",
+          reasoning: "",
+          scoreBreakdown: "[]",
         },
       });
-      await this.sessionService.refreshBestAnswer(sessionId, questionId, tx);
+      if (!session.startedAt) {
+        await tx.session.update({ where: { id: sessionId }, data: { startedAt: now } });
+      }
       return saved;
+    });
+
+    void this.evaluatePendingAnswer({
+      answerId: answer.id,
+      sessionId,
+      questionId,
+      content: content.trim(),
+      question,
+      historyAnswers,
+      rubric,
     });
 
     return {
       answerId: answer.id,
-      verdict: result.verdict,
-      feedback: result.feedback,
-      followUpQuestion: result.followUpQuestion ?? "",
+      verdict: "needs_improvement" as const,
+      evaluationStatus: "processing" as const,
+      feedback: "回答已提交，正在评价。",
+      followUpQuestion: "",
+      score: 0,
+      maxScore: question.maxScore,
+      isComplete: false,
+      reasoning: "",
+      scoreBreakdown: [],
       round: historyAnswers.length + 1,
-      readyToAdvance: !(result.followUpQuestion ?? "").trim(),
+      readyToAdvance: false,
+    };
+  }
+
+  private async evaluatePendingAnswer(params: {
+    answerId: string;
+    sessionId: string;
+    questionId: string;
+    content: string;
+    question: Question;
+    historyAnswers: Array<{ content: string; followUpQuestion: string }>;
+    rubric: RubricCriterion[];
+  }) {
+    try {
+      let result: EvaluateResult;
+      if (["single_choice", "multiple_choice", "true_false"].includes(params.question.type)) {
+        result = this.gradeChoice(params.question.type, params.question.options, params.content, params.rubric, params.question.maxScore);
+      } else {
+        result = await this.llm.evaluate({
+          question: params.question.body,
+          scoringPoints: params.question.scoringPoints,
+          rubric: params.rubric,
+          referenceAnswer: params.question.referenceAnswer,
+          history: params.historyAnswers,
+          studentAnswer: params.content,
+          maxScore: params.question.maxScore,
+        });
+      }
+      await this.prisma.answer.update({
+        where: { id: params.answerId },
+        data: {
+          evaluationStatus: "completed",
+          verdict: result.verdict,
+          feedback: result.feedback,
+          followUpQuestion: result.followUpQuestion,
+          score: result.score,
+          isComplete: result.isComplete,
+          reasoning: result.reasoning,
+          scoreBreakdown: JSON.stringify(result.scoreBreakdown),
+        },
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "评价服务暂时不可用";
+      this.logger.error(`后台评价失败，answerId=${params.answerId}: ${message}`);
+      await this.prisma.answer.update({
+        where: { id: params.answerId },
+        data: {
+          evaluationStatus: "failed",
+          feedback: "AI 评价暂时失败，请检查模型服务后重试。",
+          followUpQuestion: "请补充或重新提交回答。",
+        },
+      }).catch(() => undefined);
+    }
+  }
+
+  private gradeChoice(type: string, rawOptions: string, content: string, rubric: RubricCriterion[], maxScore: number): EvaluateResult {
+    const options = JSON.parse(rawOptions) as Array<{ id: string; text: string; isCorrect: boolean }>;
+    let selected: string[];
+    try {
+      const parsed: unknown = JSON.parse(content);
+      selected = Array.isArray(parsed) ? parsed.map(String) : [String(parsed)];
+    } catch {
+      selected = [content.trim()];
+    }
+    const expected = options.filter((option) => option.isCorrect).map((option) => option.id).sort();
+    const actual = [...new Set(selected)].sort();
+    const correct = expected.length > 0 && expected.length === actual.length && expected.every((id, index) => id === actual[index]);
+    const scoreBreakdown = rubric.map((criterion) => ({
+      ...criterion,
+      score: correct ? criterion.maxScore : 0,
+      covered: correct,
+      rationale: correct ? "所选答案与标准答案一致。" : "所选答案与标准答案不完全匹配。",
+      evidence: selected.map((id) => options.find((option) => option.id === id)?.text).filter(Boolean).join("、"),
+    }));
+    const followUpQuestion = correct ? "" : type === "multiple_choice"
+      ? "请重新检查题目中的条件，选择所有符合要求的选项。"
+      : "请重新检查题目条件后再选择。";
+    return {
+      verdict: correct ? "correct" : "needs_improvement",
+      feedback: correct ? "选择与题目要求一致。" : "当前选择与题目要求不一致，请重新判断。",
+      followUpQuestion,
+      score: correct ? maxScore : 0,
+      isComplete: correct,
+      reasoning: correct ? "逐项比对后，所选选项与标准答案完全一致。" : "逐项比对后，所选选项未与标准答案完全匹配。",
+      scoreBreakdown,
     };
   }
 }

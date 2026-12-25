@@ -1,0 +1,80 @@
+{
+  "calibration": {
+    "n": 290,
+    "types": {
+      "syntax": {
+        "pred": 10,
+        "gold": 13,
+        "tp": 8,
+        "fp": 2,
+        "fn": 5,
+        "p": 0.8,
+        "r": 0.6153846153846154,
+        "f1": 0.6956521739130435
+      },
+      "boundary": {
+        "pred": 2,
+        "gold": 31,
+        "tp": 0,
+        "fp": 2,
+        "fn": 31,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "loop_control": {
+        "pred": 8,
+        "gold": 10,
+        "tp": 1,
+        "fp": 7,
+        "fn": 9,
+        "p": 0.125,
+        "r": 0.1,
+        "f1": 0.11111111111111112
+      },
+      "variable_use": {
+        "pred": 23,
+        "gold": 57,
+        "tp": 5,
+        "fp": 18,
+        "fn": 52,
+        "p": 0.21739130434782608,
+        "r": 0.08771929824561403,
+        "f1": 0.12499999999999997
+      },
+      "approach_deviation": {
+        "pred": 113,
+        "gold": 64,
+        "tp": 32,
+        "fp": 81,
+        "fn": 32,
+        "p": 0.2831858407079646,
+        "r": 0.5,
+        "f1": 0.3615819209039548
+      },
+      "structural_redundancy": {
+        "pred": 47,
+        "gold": 65,
+        "tp": 4,
+        "fp": 43,
+        "fn": 61,
+        "p": 0.0851063829787234,
+        "r": 0.06153846153846154,
+        "f1": 0.07142857142857142
+      }
+    },
+    "rules": {
+      "library-similarity": 113,
+      "assignment-in-condition": 4,
+      "unused-variable": 46,
+      "scanf-format-mismatch": 4,
+      "compile-error": 10,
+      "uninitialized-use": 15,
+      "loop-direction": 1,
+      "loop-var-not-updated": 6,
+      "loop-bound-array-size": 2,
+      "infinite-loop": 1,
+      "unreachable-code": 1
+    }
+  }
+}

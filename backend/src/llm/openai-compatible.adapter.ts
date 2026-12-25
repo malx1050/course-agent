@@ -1,23 +1,32 @@
 import { ModelAdapter } from "./model-adapter.interface";
 
-/** OpenAI 兼容 API 适配器 —— DeepSeek / Qwen / 本地 vLLM 等均可复用 */
+/** OpenAI 兼容 API 适配器，可连接 Ollama Qwen 与其他兼容服务。 */
 export class OpenAICompatibleAdapter implements ModelAdapter {
   readonly name: string;
   private readonly baseUrl: string;
   private readonly model: string;
   private readonly apiKey: string;
+  private readonly timeoutMs: number;
 
-  constructor(params: { baseUrl: string; model: string; apiKey?: string }) {
+  constructor(params: { baseUrl: string; model: string; apiKey?: string; timeoutMs?: number }) {
     this.baseUrl = params.baseUrl.replace(/\/$/, "");
     this.model = params.model;
     this.apiKey = params.apiKey ?? "";
+    this.timeoutMs = params.timeoutMs ?? 180_000;
     this.name = params.model;
   }
 
   async chatCompletion(params: {
     systemPrompt: string;
     userPrompt: string;
-    responseFormat?: "json_object";
+    responseFormat?: "json_object" | {
+      type: "json_schema";
+      json_schema: {
+        name: string;
+        strict: boolean;
+        schema: Record<string, unknown>;
+      };
+    };
   }): Promise<string> {
     const body: any = {
       model: this.model,
@@ -25,10 +34,13 @@ export class OpenAICompatibleAdapter implements ModelAdapter {
         { role: "system", content: params.systemPrompt },
         { role: "user", content: params.userPrompt },
       ],
-      temperature: 0.3,
+      temperature: 0.2,
+      max_tokens: 256,
     };
-    if (params.responseFormat === "json_object") {
-      body.response_format = { type: "json_object" };
+    if (params.responseFormat) {
+      body.response_format = typeof params.responseFormat === "string"
+        ? { type: params.responseFormat }
+        : params.responseFormat;
     }
 
     const url = `${this.baseUrl}/chat/completions`;
@@ -41,7 +53,7 @@ export class OpenAICompatibleAdapter implements ModelAdapter {
       method: "POST",
       headers,
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(10_000), // 10 秒超时
+      signal: AbortSignal.timeout(this.timeoutMs),
     });
 
     if (!res.ok) {

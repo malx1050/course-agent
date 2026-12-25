@@ -7,7 +7,7 @@ import * as path from "path";
  * Prisma CLI loads .env by itself, but the Nest process does not. Keeping the
  * loader here means JWT and LLM configuration are identical in `npm run dev`
  * and in the Prisma commands used during setup. Existing environment values
- * (for example values injected by Docker or Jest) always win.
+ * (for example values injected by Jest) always win.
  */
 function loadEnvFile(filePath: string) {
   if (!fs.existsSync(filePath)) return;

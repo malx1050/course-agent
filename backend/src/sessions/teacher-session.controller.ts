@@ -3,8 +3,9 @@ import { Response } from "express";
 import { IsString, IsNotEmpty, IsArray, ArrayMinSize, ArrayMaxSize } from "class-validator";
 import { JwtAuthGuard, RolesGuard } from "../auth/guards/roles.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
+import { CurrentUser, type CurrentUser as CU } from "../auth/decorators/current-user.decorator";
 import { PrismaService } from "../prisma/prisma.service";
-import { parseFinalScores, SessionService } from "./session.service";
+import { parseFinalScores, parseScoreBreakdown, SessionService } from "./session.service";
 
 class CreateSessionBody {
   @IsArray()
@@ -29,9 +30,9 @@ export class TeacherSessionController {
   ) {}
 
   @Get("question-sets/:id/sessions")
-  async listSessions(@Param("id") questionSetId: string) {
+  async listSessions(@CurrentUser() actor: CU, @Param("id") questionSetId: string) {
     const sessions = await this.prisma.session.findMany({
-      where: { questionSetId },
+      where: { questionSetId, student: { createdById: actor.userId } },
       include: {
         student: { select: { id: true, name: true, username: true } },
         questionSet: { select: { title: true, _count: { select: { questions: true } } } },
@@ -52,7 +53,7 @@ export class TeacherSessionController {
 
   /** 为一组学生创建会话（幂等：已有 in_progress 则复用） */
   @Post("sessions")
-  async createSessions(@Body() body: CreateSessionBody) {
+  async createSessions(@CurrentUser() actor: CU, @Body() body: CreateSessionBody) {
     const results: Awaited<ReturnType<SessionService["createSession"]>>[] = [];
     const identifiers = [...new Set(body.studentIds.map((id) => id.trim()).filter(Boolean))];
     const studentIds = new Set<string>();
@@ -62,6 +63,8 @@ export class TeacherSessionController {
       const student = await this.prisma.user.findFirst({
         where: {
           role: "student",
+          isActive: true,
+          createdById: actor.userId,
           OR: [{ id: identifier }, { username: identifier }],
         },
         select: { id: true },
@@ -80,17 +83,21 @@ export class TeacherSessionController {
 
   /** 查看某会话成绩 */
   @Get("sessions/:id/results")
-  async getSessionResult(@Param("id") id: string) {
+  async getSessionResult(@CurrentUser() actor: CU, @Param("id") id: string) {
     const session = await this.prisma.session.findUnique({
       where: { id },
       include: {
         student: true,
         questionSet: { include: { questions: { orderBy: { order: "asc" } } } },
-        answers: { where: { isBest: true } },
+        answers: { orderBy: [{ createdAt: "desc" }, { id: "desc" }] },
       },
     });
-    if (!session) throw new NotFoundException("会话不存在");
+    if (!session || session.student.createdById !== actor.userId) throw new NotFoundException("会话不存在");
     const finalScores = parseFinalScores(session.finalScores);
+    const latestByQuestion = new Map<string, (typeof session.answers)[number]>();
+    for (const answer of session.answers) {
+      if (!latestByQuestion.has(answer.questionId)) latestByQuestion.set(answer.questionId, answer);
+    }
     return {
       sessionId: session.id,
       student: { id: session.student.id, name: session.student.name },
@@ -99,17 +106,21 @@ export class TeacherSessionController {
       finalComment: session.finalComment,
       finalizedAt: session.finalizedAt,
       scores: session.questionSet.questions.map((q) => {
-        const best = session.answers.find((a) => a.questionId === q.id);
+        const latest = latestByQuestion.get(q.id);
         const result = finalScores.find((item) => item.questionId === q.id);
         return {
           questionId: q.id,
           order: q.order,
           body: q.body,
-          verdict: best?.verdict ?? null,
-          feedback: best?.feedback ?? null,
+          verdict: latest?.verdict ?? null,
+          feedback: latest?.feedback ?? null,
           maxScore: q.maxScore,
-          score: result?.score ?? null,
-          comment: result?.comment ?? null,
+          score: result?.score ?? latest?.score ?? null,
+          comment: result?.comment ?? latest?.feedback ?? null,
+          reasoning: latest?.reasoning ?? null,
+          scoreBreakdown: latest ? parseScoreBreakdown(latest.scoreBreakdown) : [],
+          isComplete: latest?.isComplete ?? false,
+          followUpQuestion: latest?.followUpQuestion ?? "",
         };
       }),
     };
@@ -117,12 +128,12 @@ export class TeacherSessionController {
 
   /** 导出 CSV（所有学生的 finalized 会话） */
   @Get("question-sets/:id/export")
-  async exportCsv(@Param("id") qsId: string, @Res() res: Response) {
+  async exportCsv(@CurrentUser() actor: CU, @Param("id") qsId: string, @Res() res: Response) {
     const questionSet = await this.prisma.questionSet.findUnique({ where: { id: qsId } });
     if (!questionSet) throw new NotFoundException("题集不存在");
 
     const sessions = await this.prisma.session.findMany({
-      where: { questionSetId: qsId, status: "finalized" },
+      where: { questionSetId: qsId, status: "finalized", student: { createdById: actor.userId } },
       include: { student: true },
       orderBy: { finalizedAt: "asc" },
     });

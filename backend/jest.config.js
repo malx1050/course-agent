@@ -28,4 +28,6 @@ module.exports = {
   },
   collectCoverageFrom: ["src/**/*.ts", "!src/main.ts", "!src/**/*.module.ts"],
   testTimeout: 30000,
+  // 两个 e2e 测试共用 prisma/test-e2e.db，串行执行避免互相清库
+  maxWorkers: 1,
 };

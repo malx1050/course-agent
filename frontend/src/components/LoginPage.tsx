@@ -99,19 +99,6 @@ export default function LoginPage() {
             {loading ? "登录中..." : "登录"}
           </button>
         </form>
-        <div style={{
-          marginTop: "24px",
-          padding: "16px",
-          background: "#f8f9fa",
-          borderRadius: "8px",
-          fontSize: "12px",
-          color: "#666",
-        }}>
-          <div style={{ fontWeight: "bold", marginBottom: "8px" }}>开发环境测试账号：</div>
-          <div>教师：teacher01 / Teacher@123</div>
-          <div>学生：studentA / Student@123</div>
-          <div>学生：studentB / Student@123</div>
-        </div>
       </div>
     </div>
   );

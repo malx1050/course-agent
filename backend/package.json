@@ -11,7 +11,13 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "prisma:seed": "ts-node prisma/seed.ts"
+    "prisma:seed": "ts-node prisma/seed.ts",
+    "engine:m1": "ts-node -T src/engine/cli.ts",
+    "engine:m3": "ts-node -T src/engine/m3-cli.ts",
+    "engine:m4": "ts-node -T src/engine/m4-cli.ts",
+    "engine:compile": "ts-node -T src/engine/compile-check-cli.ts",
+    "engine:evidence": "ts-node -T src/engine/evidence-cli.ts",
+    "engine:m5": "ts-node -T src/engine/m5-cli.ts"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
@@ -31,6 +37,8 @@
     "prisma": "^5.22.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "tree-sitter-cpp": "^0.23.4",
+    "web-tree-sitter": "^0.27.3",
     "zod": "^3.23.8"
   },
   "devDependencies": {

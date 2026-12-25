@@ -1,208 +1,152 @@
-# 计算机网络实验课程教学互动智能体
+# 课程 AI 答题系统
 
-> 基于 NestJS + React + Prisma + 本地大模型的课程问答教学与评分系统（v2.0，去 Dify 全 TypeScript 方案）。
-
-教师管理题集与题目，学生逐题作答并获得**定性反馈**（不含分数），全部完成后提交触发最终评分。数据全部留存校园本地。
-
----
+本地运行的 AI 辅助答题应用。学生可多轮回答并获得实时评分、评分依据和针对遗漏点的追问；回答记录和当前题号保存在本地数据库，刷新后可以继续。教师可维护题目集、设置限时开放、查看成绩，并批量管理学生和教师账号。
 
 ## 技术栈
 
-| 层 | 选型 |
-|----|------|
-| 后端 | NestJS 10 + TypeScript |
-| 数据库 | SQLite + Prisma 5.22 |
-| 鉴权 | 用户名 + 密码（scrypt 哈希）+ JWT + 角色守卫 |
-| LLM | Ollama 部署的 DeepSeek（OpenAI 兼容接口） |
-| 前端 | React 19 + Vite 6 + TypeScript + react-router-dom + axios |
-| 模型服务 | uv 管理 Python 环境，vLLM / Ollama 部署 |
-| 容器化 | Docker 多阶段构建 + nginx SPA 回退 |
+- 后端：NestJS、TypeScript、Prisma、SQLite
+- 前端：React、Vite、TypeScript
+- 模型：Ollama `qwen2.5:3b`，使用 OpenAI 兼容接口
+- 登录：用户名和密码，密码使用 scrypt 哈希
 
----
+## 本地运行（不使用 Docker）
 
-## 目录结构
+要求 Node.js 20 或更新版本、npm 和 Ollama。
 
-```
-course-agent/
-├── backend/            # NestJS 后端
-│   ├── prisma/         # schema + 迁移 + seed
-│   ├── src/
-│   │   ├── auth/       # JWT 策略、角色守卫、装饰器
-│   │   ├── questions/  # 教师端题集/题目 CRUD
-│   │   ├── sessions/   # 学生端会话状态机 + 评价 + 评分
-│   │   ├── llm/        # LLM 客户端（Zod 校验 + 降级）
-│   │   ├── prompts/    # 系统提示词（.md，Git 管理）
-│   │   └── common/     # 全局异常过滤器
-│   └── test/           # Jest 单元 + 集成测试
-├── frontend/           # React 前端（Vite）
-├── model-serving/      # Python 侧：prompt 测试脚本 + 模型启动说明
-├── shared/             # 前后端共享类型（types.ts）
-├── docker-compose.yml
-└── .env.example
-```
+### 1. 启动模型
 
----
-
-## 快速开始（本地开发）
-
-### 1. 准备环境
-
-- Node.js ≥ 18
-- Python ≥ 3.10 + [uv](https://docs.astral.sh/uv/)
-- 本地大模型服务（Ollama 或 vLLM，见下文「模型服务」）
-
-### 2. 后端
-
-```bash
-cd backend
-npm install
-cp ../.env.example .env        # 修改 JWT_SECRET 等
-npx prisma generate
-npx prisma db push             # 初始化 SQLite
-npx prisma db seed             # 写入演示数据（教师/学生/题集）
-npm run dev                    # 默认 http://localhost:3000/api
-```
-
-seed 数据：
-- 教师：`teacher01` / `Teacher@123`（李老师）
-- 学生：`studentA` / `Student@123`（张三）
-- 学生：`studentB` / `Student@123`（李四）
-- 题集 `seed-set-network-intro`，含 3 道计算机网络题目
-
-### 3. 前端
-
-```bash
-cd frontend
-npm install
-npm run dev                    # http://localhost:5173
-```
-
-Vite 已配置 `/api` 代理到 `http://localhost:3000`。
-
-### 4. 模型服务
-
-**Ollama + DeepSeek（本地运行，不使用 Docker）**
-
-```bash
-ollama pull deepseek-r1:7b
+```powershell
+ollama pull qwen2.5:3b
 ollama serve
 ```
 
-Ollama 默认监听 `http://localhost:11434`。后端 `.env` 已配置为：
+模型已安装且 Ollama 已在后台运行时，可跳过此步。CPU 或内存有限时，可使用 `qwen2.5:1.5b`，并同步修改 `backend/.env` 中的 `LLM_MODEL`。
 
-```
-LLM_BASE_URL=http://localhost:11434/v1
-LLM_MODEL=deepseek-r1:7b
-LLM_API_KEY=ollama
-```
+### 2. 初始化并启动后端
 
-**方式 B — vLLM（GPU，高吞吐）**
-
-```bash
-cd model-serving
-uv add vllm
-uv run python -m vllm serve <MODEL_PATH> --port 8000
-```
-
-如使用其他 OpenAI 兼容服务，再修改后端 `.env`：
-
-```
-LLM_BASE_URL=http://localhost:8000/v1
-LLM_MODEL=deepseek-coder:6.7b
-```
-
-### 5. 验证 Prompt 稳定性
-
-```bash
-cd model-serving
-uv run python test_prompts.py
-```
-
-通过标准：连续 20 次调用 JSON 合法、逐题 feedback 无分数泄露、最终评分 score ∈ [0, maxScore]。
-
----
-
-## 环境变量
-
-见 [`.env.example`](.env.example)，复制为 `backend/.env` 后修改：
-
-| 变量 | 说明 |
-|------|------|
-| `DATABASE_URL` | SQLite 文件路径，默认 `file:./dev.db` |
-| `JWT_SECRET` | JWT 签名密钥，生产环境务必修改 |
-| `JWT_EXPIRES_IN` | Token 有效期，默认 `24h` |
-| `LLM_BASE_URL` | OpenAI 兼容 API 地址 |
-| `LLM_MODEL` | 模型名称 |
-| `LLM_API_KEY` | API Key（本地模型可留空） |
-
----
-
-## Docker 部署
-
-```bash
-docker compose up -d --build
-```
-
-- 前端：`http://localhost:5173`（nginx 托管静态文件，`/api` 反代到后端）
-- 后端：`http://localhost:3000/api`
-- SQLite 数据持久化在 `backend-data` volume
-- 模型服务需单独启动（Ollama / vLLM），容器内通过 `host.docker.internal:8000` 访问宿主机模型
-
----
-
-## 测试
-
-```bash
+```powershell
 cd backend
-
-# 全部测试（单元 + 集成）
-npm test
-
-# 带覆盖率
-npm run test:cov
+npm install
+npx prisma generate
+npx prisma db push
+npm run prisma:seed
+npm run dev
 ```
 
-测试覆盖（对应 `plan.md` §3 安全/一致性用例）：
+首次运行会在 `backend/prisma/dev.db` 创建本地开发数据库，并填充演示账号和一套覆盖全部题型的示例题集。后端地址为 <http://localhost:3000/api>，健康检查为 <http://localhost:3000/api/health>。
 
-- **单元测试** `test/session.service.spec.ts`：最佳回答选取算法 S-B-01 ~ S-B-04
-- **集成测试** `test/session.e2e.spec.ts`：
-  - S-F-01 未 finalized 时响应不含分数
-  - S-A-01 跨用户访问 → 403
-  - S-A-04 无 JWT → 401
-  - S-FN-01 finalized 后写操作 → 409
-  - S-T-01 未答完 finalize → 400
-  - S-T-03 重复创建会话幂等复用
-  - 未提交当前题目时禁止推进状态机
+### 3. 启动前端
 
-集成测试使用独立 `test-e2e.db`，mock LLMClient，不依赖本地模型。
+另开终端：
 
----
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-## 核心 API
+打开 <http://localhost:5173>。
 
-| 方法 | 路径 | 角色 | 说明 |
-|------|------|------|------|
-| POST | `/api/auth/login` | 公开 | 用户名登录，返回 JWT |
-| GET | `/api/student/sessions` | 学生 | 查看自己的答题会话列表 |
-| GET | `/api/student/sessions/:id` | 学生 | 获取会话（未完成时不含分数/参考答案） |
-| POST | `/api/student/sessions/:id/answers` | 学生 | 提交回答，返回定性 `{verdict, feedback}` |
-| POST | `/api/student/sessions/:id/advance` | 学生 | 推进到下一题（后端状态机确认） |
-| POST | `/api/student/sessions/:id/finalize` | 学生 | 提交全部，触发批量最终评分 |
-| POST | `/api/teacher/sessions` | 教师 | 为学生创建会话（幂等） |
-| GET | `/api/teacher/question-sets/:id/sessions` | 教师 | 查看题集下的会话进度 |
-| GET | `/api/teacher/sessions/:id/results` | 教师 | 查看会话成绩 |
-| GET | `/api/teacher/question-sets/:id/export` | 教师 | 导出 CSV |
-| POST/PUT/DELETE | `/api/teacher/question-sets`、`/questions` | 教师 | 题集与题目 CRUD |
+### 4. 环境配置
 
----
+将根目录 `.env.example` 复制为 `backend/.env`，并设置仅你自己知道的 `JWT_SECRET`。默认模型配置：
 
-## 关键设计
+```dotenv
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="change-me-in-production-please"
+JWT_EXPIRES_IN="24h"
+LLM_BASE_URL="http://localhost:11434/v1"
+LLM_MODEL="qwen2.5:3b"
+LLM_API_KEY="ollama"
+LLM_TIMEOUT_MS="240000"
+```
 
-- **逐题定性评价**：学生作答后只收到 `verdict`（correct / partial / needs_improvement）和文字反馈，**不含任何数字分数**，避免应试倾向。
-- **最佳回答选取**：同一题可多次作答，取 verdict 等级最高者；等级相同取最后一次。
-- **批量最终评分**：finalize 时把所有题目打包成**单次** LLM 调用，避免 N 次串行导致 HTTP 超时。
-- **后端二次校验**：LLM 返回的分数被截断到 `[0, maxScore]`，未知题目、重复题目和漏题会被拒绝，总分超出设定值时按比例缩放。
-- **LLM 降级**：逐题评价不可用时仍保存回答；最终评分不可用时返回可重试错误，不会把会话错误标记为已完成。
-- **finalized 防写**：会话完成后所有写接口返回 409，确保成绩不可篡改。
-- **成绩可恢复**：分项成绩以 JSON 随会话持久化，刷新页面或服务重启后仍能看到各题得分。
-- **完整答题入口**：教师创建会话后可直接复制学生链接，学生登录首页可看到自己的会话列表。
+## 演示账号
+
+仅用于本地开发；登录页面不会显示这些账号。运行 `npm run prisma:seed` 会重置以下演示账号密码并重新启用它们。
+
+| 角色 | 用户名 | 密码 |
+|---|---|---|
+| 教师 | `teacher01` | `Teacher@123` |
+| 学生 | `studentA` | `Student@123` |
+| 学生 | `studentB` | `Student@123` |
+
+## 功能
+
+- 每轮提交后实时评分、提供可核验的简短评分说明和作答原文证据，并围绕未满足的评分点继续追问。
+- 每道题的评分小点和分值可由 Qwen 拆分后再由教师编辑。评分依据保存在数据库，学生刷新页面仍可查看。界面展示的是简短评分说明，不展示模型的隐式思维链。
+- 单选、多选和判断题由后端按选项答案确定性评分；其余题型通过 Ollama Qwen 评价。
+- 题型包含简答、命令分析、单选、多选、判断、填空和代码分析。演示题集共 8 题，覆盖全部 7 类题型。
+- 答题页常驻上一题、下一题和题号导航，允许先浏览或跳到其他题；每题的回答和评分分别保存，只有全部题目完成后才能交卷。
+- 教师可管理题集和题目、拆分评分要点、复制或删除题集、删除题目、设置开放和截止时间、发布或归档题集，并查看逐题得分依据和导出成绩 CSV。
+- 教师可批量创建学生或其他教师账号，也可批量删除账号。有答题历史或创建过下级账号的用户会停用以保留关联数据；其他账号会删除。不能删除当前登录账号。
+- 教师账号目录仅显示该教师创建的账号；教师安排的会话、结果与导出也只包含自己创建的学生。批量导入支持 Tab、逗号、分号或空格分隔，密码最少 6 位。学生可全选、批量勾选并以逗号分隔复制用户名。
+- 问答提交后评价会在后台继续执行，学生可自动切换到下一道待答题；处理中状态和回答内容保存在数据库，刷新页面后会继续显示并自动更新结果。
+- 学生只能看到题目和选项，不会收到参考答案、评分要点或选择题正确标记。所有账号需用密码登录；账号停用后，登录和现有令牌都会失效。
+- 题目集截止后不能创建新会话；截止前已开始答题的学生可以继续完成。开放时间由服务端判定。
+
+## 答题和评分规则
+
+问答题每轮会把本题历史回答作为上下文，模型逐项核对评分点并给出反馈、得分和追问。服务端验证评分引用原文是否确实出现在累计作答中；没有可核验证据的评分点记零分。所有评分点达到满分后，本题才视为完成。客观选择题不请求模型，也不把正确选项发送给学生。
+
+最终成绩由每题已保存的实时评分汇总，不会在交卷时再次请求模型评分。
+
+## API 概览
+
+所有接口均以 `/api` 为前缀；教师和学生接口需携带登录后获得的 Bearer token。
+
+每个由教师批量创建的账号会记录创建者；账号目录、学生会话分配、成绩查询和成绩导出均按登录教师过滤。`createdById` 为空的旧账号不会归属到任一教师。
+
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| POST | `/api/auth/login` | 用户名密码登录 |
+| GET | `/api/student/question-sets/open` | 获取当前开放题集 |
+| POST | `/api/student/question-sets/:id/sessions` | 开始答题 |
+| GET | `/api/student/sessions/:id` | 获取答题进度、历史评分和追问 |
+| POST | `/api/student/sessions/:id/answers` | 提交回答并获得实时评价 |
+| POST | `/api/student/sessions/:id/navigate` | 切换当前题目 |
+| POST | `/api/student/sessions/:id/advance` | 完成本题后进入下一题 |
+| POST | `/api/student/sessions/:id/finalize` | 汇总成绩并交卷 |
+| GET/POST/PUT/DELETE | `/api/teacher/question-sets` | 查看、创建、修改或删除题集 |
+| POST | `/api/teacher/question-sets/:id/publish` | 发布题集 |
+| POST | `/api/teacher/question-sets/:id/duplicate` | 复制题集为草稿 |
+| POST/PUT/DELETE | `/api/teacher/questions` | 创建、修改或删除题目；题目列表随题集详情返回 |
+| POST | `/api/teacher/questions/decompose-rubric` | 使用 Qwen 生成评分小点 |
+| GET | `/api/teacher/accounts` | 查看账号目录 |
+| POST | `/api/teacher/accounts/bulk` | 批量创建学生或教师账号 |
+| POST | `/api/teacher/accounts/bulk-delete` | 批量删除或停用账号 |
+| POST | `/api/teacher/sessions` | 为一组学生预建答题会话 |
+| GET | `/api/teacher/sessions/:id/results` | 查看学生逐题成绩和评分依据 |
+
+## C++ 代码评阅（Web）
+
+前端首页（学生）与教师后台侧栏均提供「C++ 代码评阅」入口：
+
+- 题目列表与详情、题面浏览；教师可见参考解与历史答卷（含人工标注缺陷）；学生看不到参考解。
+- 学生提交 C++ 代码后，后端运行静态评阅引擎：AST/CFG/PDG 表示、规则检测、`g++/gcc -fsyntax-only` 编译检查、等价写法库（同题已通过提交 + 参考解）相似度匹配，生成结构化证据与「现象 → 方向 → 思路线索」三级提示。
+- 提示按尝试次数与重复错误分级：首次只给“现象”，重复/多次尝试才升级；服务端对学生只返回推荐层级以内的提示（教师可见全部三级）。提交与评阅结果持久化在 `CodeSubmission` 表。
+- 教师看板：历史答卷/课堂提交统计、缺陷类型分布、最近提交，可按题目进入历史答卷浏览。
+
+相关接口（均需登录）：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/contest/problems` | 题目列表（含历史提交/通过数、课堂提交数） |
+| GET | `/api/contest/problems/:id` | 题目详情（题面；教师额外返回参考解） |
+| POST | `/api/contest/problems/:id/review` | 提交 C++ 代码并评阅（返回证据与三级提示） |
+| GET | `/api/contest/my-submissions` | 我的课堂提交 |
+| GET | `/api/contest/submissions/:id` | 查看某次提交结果（本人或教师） |
+| GET | `/api/contest/problems/:id/imported-submissions` | 历史答卷（教师） |
+| GET | `/api/contest/teacher/overview` | 教师看板（教师） |
+
+运行依赖：本机 `g++`/`gcc`（编译检查）；数据库需已导入竞赛数据与引擎依赖（见 `data/README.md`）。
+
+## 项目目录
+
+- `backend/`：NestJS API、Prisma schema、迁移、seed 和提示词
+- `backend/src/engine/`：C++ 静态评阅引擎（tree-sitter、CFG/PDG、归一化、WL 匹配、规则检测、编译检查、三级提示）
+- `backend/src/contest/`：竞赛数据与 C++ 评阅 API（题目、提交、评阅、教师看板）
+- `frontend/`：React 前端（含 C++ 评阅页面）
+- `shared/`：前后端共享类型
+- `data/`：竞赛数据、标注数据、引擎产物与脚本（见 `data/README.md`）
+- `AGENT.md`：项目约定和开发运行说明

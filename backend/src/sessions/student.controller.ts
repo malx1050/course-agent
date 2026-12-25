@@ -7,7 +7,7 @@ import {
   Post,
   UseGuards,
 } from "@nestjs/common";
-import { IsString, IsNotEmpty, MaxLength, Matches } from "class-validator";
+import { IsInt, IsString, IsNotEmpty, MaxLength, Matches } from "class-validator";
 import { JwtAuthGuard, RolesGuard } from "../auth/guards/roles.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
 import { CurrentUser, type CurrentUser as CU } from "../auth/decorators/current-user.decorator";
@@ -22,6 +22,11 @@ class SubmitAnswerBody {
   @MaxLength(10000)
   @Matches(/\S/, { message: "回答不能只包含空白字符" })
   content!: string;
+}
+
+class NavigateBody {
+  @IsInt()
+  index!: number;
 }
 
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -53,10 +58,35 @@ export class StudentController {
     }));
   }
 
+  @Get("question-sets/open")
+  async listOpenQuestionSets() {
+    const now = new Date();
+    return this.prisma.questionSet.findMany({
+      where: {
+        status: "published",
+        AND: [
+            { OR: [{ openAt: null }, { openAt: { lte: now } }] },
+            { OR: [{ closeAt: null }, { closeAt: { gt: now } }] },
+        ],
+      },
+      include: { _count: { select: { questions: true } } },
+      orderBy: [{ closeAt: "asc" }, { createdAt: "desc" }],
+    });
+  }
+
+  @Post("question-sets/:id/sessions")
+  async joinQuestionSet(@CurrentUser() user: CU, @Param("id") questionSetId: string) {
+    return this.sessionService.createStudentSession(user.userId, questionSetId);
+  }
+
   /** 获取会话状态（未 finalized 时不含任何分数字段） */
   @Get("sessions/:id")
   async getSession(@CurrentUser() user: CU, @Param("id") id: string) {
-    await this.sessionService.assertOwnership(id, user.userId);
+    const ownedSession = await this.sessionService.assertOwnership(id, user.userId);
+    if (ownedSession.status !== "finalized") {
+      const session = await this.sessionService.assertCanAnswer(id);
+      if (!session.startedAt) await this.sessionService.markStarted(id);
+    }
     // 学生端视图：不含参考答案/评分要点
     const view = await this.sessionService.buildStudentSessionView(id);
     return view;
@@ -71,7 +101,7 @@ export class StudentController {
   ) {
     // 1. 确认归属 + 未 finalized
     const session = await this.sessionService.assertOwnership(id, user.userId);
-    await this.sessionService.assertNotFinalized(id);
+    await this.sessionService.assertCanAnswer(id);
 
     // 2. 获取当前题目
     const questions = await this.getQuestionsForSession(session.questionSetId);
@@ -99,7 +129,14 @@ export class StudentController {
     return { currentIndex: updated.currentIndex };
   }
 
-  /** 提交全部 → 触发最终评分 */
+  @Post("sessions/:id/navigate")
+  async navigate(@CurrentUser() user: CU, @Param("id") id: string, @Body() body: NavigateBody) {
+    await this.sessionService.assertOwnership(id, user.userId);
+    const updated = await this.sessionService.navigate(id, body.index);
+    return { currentIndex: updated.currentIndex };
+  }
+
+  /** 汇总已完成题目的实时评分。 */
   @Post("sessions/:id/finalize")
   async finalize(@CurrentUser() user: CU, @Param("id") id: string) {
     await this.sessionService.assertOwnership(id, user.userId);

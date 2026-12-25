@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "description": "原始导出的部分参考解不是 C++（兰大 7-1 为 Python）。这里用同题已通过的 C++ 提交替换 C++ 参考解，供引擎匹配与教师查看使用。",
+  "overrides": [
+    {
+      "contest": "兰州大学第9届程序设计竞赛",
+      "problemLabel": "7-1",
+      "sourceSubmissionId": "cmxt3goum00753xi595f4pv3k",
+      "reason": "已通过的 GXX C++ 提交：读入整数并输出指定欢迎语"
+    }
+  ]
+}

@@ -1,55 +1,10 @@
 import { Injectable, BadRequestException, ConflictException, ForbiddenException, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
-import type { Verdict } from "@shared/types";
-
-/** verdict 等级：用于最佳回答选取 */
-const VERDICT_RANK: Record<Verdict, number> = {
-  correct: 3,
-  partial: 2,
-  needs_improvement: 1,
-};
+import type { CriterionScore, Verdict } from "@shared/types";
 
 @Injectable()
 export class SessionService {
   constructor(private readonly prisma: PrismaService) {}
-
-  // =====================================================================
-  // 最佳回答选取
-  // =====================================================================
-
-  /** 从某题所有回答中选取最佳回答（判定等级最高，等级相同取最后一次） */
-  computeBestAnswer(answers: Array<{ id: string; verdict: string; createdAt: Date }>) {
-    if (answers.length === 0) return null;
-    let best = answers[0];
-    for (const cur of answers.slice(1)) {
-      const curRank = VERDICT_RANK[cur.verdict as Verdict];
-      const bestRank = VERDICT_RANK[best.verdict as Verdict];
-      if (curRank > bestRank) best = cur;
-      else if (curRank === bestRank && cur.createdAt >= best.createdAt) best = cur;
-    }
-    return best;
-  }
-
-  /** 重新计算某题所有回答的 isBest 标记并持久化 */
-  async refreshBestAnswer(sessionId: string, questionId: string, client: Pick<PrismaService, "answer"> = this.prisma) {
-    const answers = await client.answer.findMany({
-      where: { sessionId, questionId },
-      orderBy: { createdAt: "asc" },
-    });
-    // 全部置为 false
-    await client.answer.updateMany({
-      where: { sessionId, questionId },
-      data: { isBest: false },
-    });
-    const best = this.computeBestAnswer(answers);
-    if (best) {
-      await client.answer.update({
-        where: { id: best.id },
-        data: { isBest: true },
-      });
-    }
-    return best;
-  }
 
   // =====================================================================
   // 会话创建（含幂等校验）
@@ -76,6 +31,9 @@ export class SessionService {
       include: { questions: { orderBy: { order: "asc" } } },
     });
     if (!qs) throw new BadRequestException("题集不存在");
+    if (qs.status === "published" && qs.closeAt && new Date() >= qs.closeAt) {
+      throw new ConflictException("题目集已截止，不能创建新会话");
+    }
     if (qs.questions.length === 0) throw new BadRequestException("题集没有题目");
 
     return this.prisma.session.create({
@@ -85,6 +43,17 @@ export class SessionService {
         currentIndex: 0,
       },
     });
+  }
+
+  async createStudentSession(studentId: string, questionSetId: string) {
+    const questionSet = await this.prisma.questionSet.findUnique({ where: { id: questionSetId } });
+    if (!questionSet || questionSet.status !== "published") {
+      throw new BadRequestException("题目集尚未发布");
+    }
+    const now = new Date();
+    if (questionSet.openAt && now < questionSet.openAt) throw new BadRequestException("题目集尚未开放");
+    if (questionSet.closeAt && now >= questionSet.closeAt) throw new ConflictException("题目集已截止");
+    return this.createSession(studentId, questionSetId);
   }
 
   // =====================================================================
@@ -105,9 +74,36 @@ export class SessionService {
     return session;
   }
 
+  /** 截止后仅允许在截止前已开始的答题会话继续。 */
+  async assertCanAnswer(sessionId: string) {
+    const session = await this.assertNotFinalized(sessionId);
+    const questionSet = await this.prisma.questionSet.findUnique({ where: { id: session.questionSetId } });
+    if (!questionSet || questionSet.status !== "published") {
+      throw new BadRequestException("题目集尚未发布");
+    }
+    const now = new Date();
+    if (questionSet.openAt && now < questionSet.openAt) {
+      throw new BadRequestException("题目集尚未开放");
+    }
+    if (questionSet.closeAt && now > questionSet.closeAt
+      && (!session.startedAt || session.startedAt > questionSet.closeAt)) {
+      throw new ConflictException("题目集已截止，不能开始答题");
+    }
+    return session;
+  }
+
+  async markStarted(sessionId: string) {
+    const session = await this.assertCanAnswer(sessionId);
+    if (session.startedAt) return session;
+    return this.prisma.session.update({
+      where: { id: sessionId },
+      data: { startedAt: new Date() },
+    });
+  }
+
   /** 推进 currentIndex（必须在 Evaluate 之后调用） */
   async advance(sessionId: string) {
-    const session = await this.assertNotFinalized(sessionId);
+    const session = await this.assertCanAnswer(sessionId);
     const questions = await this.prisma.question.findMany({
       where: { questionSetId: session.questionSetId },
       orderBy: { order: "asc" },
@@ -118,11 +114,16 @@ export class SessionService {
       throw new BadRequestException("当前题目不存在，请刷新页面后重试");
     }
 
-    const answerCount = await this.prisma.answer.count({
+    const latestAnswer = await this.prisma.answer.findFirst({
       where: { sessionId, questionId: currentQuestion.id },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      select: { isComplete: true },
     });
-    if (answerCount === 0) {
+    if (!latestAnswer) {
       throw new BadRequestException("请先提交当前题目的回答");
+    }
+    if (!latestAnswer.isComplete) {
+      throw new BadRequestException("请先回答 AI 的追问，完成本题后再继续");
     }
 
     if (session.currentIndex >= questions.length - 1) {
@@ -134,24 +135,41 @@ export class SessionService {
     });
   }
 
+  async navigate(sessionId: string, targetIndex: number) {
+    const session = await this.assertCanAnswer(sessionId);
+    const count = await this.prisma.question.count({ where: { questionSetId: session.questionSetId } });
+    if (!Number.isInteger(targetIndex) || targetIndex < 0 || targetIndex >= count) {
+      throw new BadRequestException("题目页码无效");
+    }
+    return this.prisma.session.update({ where: { id: sessionId }, data: { currentIndex: targetIndex } });
+  }
+
   /** finalize 前置检查：所有题目至少有一轮回答 */
   async assertAllAnswered(sessionId: string) {
     const session = await this.prisma.session.findUnique({
       where: { id: sessionId },
-      include: { questionSet: { include: { questions: true } } },
+      include: { questionSet: { include: { questions: { orderBy: { order: "asc" } } } } },
     });
     if (!session) throw new BadRequestException("会话不存在");
     if (session.status === "finalized") throw new ConflictException("会话已完成");
 
-    const answered = await this.prisma.answer.findMany({
+    await this.assertCanAnswer(sessionId);
+    const answers = await this.prisma.answer.findMany({
       where: { sessionId },
-      distinct: ["questionId"],
-      select: { questionId: true },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      select: { questionId: true, isComplete: true },
     });
-    const answeredIds = new Set(answered.map((answer) => answer.questionId));
-    const unanswered = session.questionSet.questions.find((q) => !answeredIds.has(q.id));
+    const latestByQuestion = new Map<string, boolean>();
+    for (const answer of answers) {
+      if (!latestByQuestion.has(answer.questionId)) latestByQuestion.set(answer.questionId, answer.isComplete);
+    }
+    const unanswered = session.questionSet.questions.find((q) => !latestByQuestion.has(q.id));
     if (unanswered) {
       throw new BadRequestException(`还有未作答的题目：第 ${unanswered.order} 题`);
+    }
+    const incomplete = session.questionSet.questions.find((q) => !latestByQuestion.get(q.id));
+    if (incomplete) {
+      throw new BadRequestException(`第 ${incomplete.order} 题仍需回答 AI 追问`);
     }
     return session;
   }
@@ -160,7 +178,7 @@ export class SessionService {
   // 视图组装
   // =====================================================================
 
-  /** 组装学生视图（含题目骨架 + 历史回答，不含参考答案/评分要点/分数） */
+  /** 学生视图只返回本轮实时评分，不返回参考答案和评分要点。 */
   async buildStudentSessionView(sessionId: string) {
     const session = await this.prisma.session.findUnique({
       where: { id: sessionId },
@@ -169,7 +187,7 @@ export class SessionService {
           include: { questions: { orderBy: { order: "asc" } } },
         },
         answers: {
-          orderBy: { createdAt: "asc" },
+          orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         },
       },
     });
@@ -188,13 +206,20 @@ export class SessionService {
         order: q.order,
         body: q.body,
         type: q.type,
+        maxScore: q.maxScore,
+        options: parsePublicOptions(q.options),
         answers: answers.map((a) => ({
           id: a.id,
           content: a.content,
           verdict: a.verdict as Verdict,
           feedback: a.feedback,
           followUpQuestion: a.followUpQuestion,
-          isBest: a.isBest,
+          score: a.score,
+          maxScore: a.maxScore,
+          isComplete: a.isComplete,
+          evaluationStatus: a.evaluationStatus as "processing" | "completed" | "failed",
+          reasoning: a.reasoning,
+          scoreBreakdown: parseScoreBreakdown(a.scoreBreakdown),
           createdAt: a.createdAt.toISOString(),
         })),
       };
@@ -219,6 +244,35 @@ export class SessionService {
       };
     }
     return baseView;
+  }
+}
+
+function parsePublicOptions(value: string): Array<{ id: string; text: string }> {
+  try {
+    const options: unknown = JSON.parse(value);
+    if (!Array.isArray(options)) return [];
+    return options.flatMap((option) => option && typeof option.id === "string" && typeof option.text === "string"
+      ? [{ id: option.id, text: option.text }]
+      : []);
+  } catch {
+    return [];
+  }
+}
+
+export function parseScoreBreakdown(value: string): CriterionScore[] {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is CriterionScore => {
+      if (!item || typeof item !== "object") return false;
+      const candidate = item as Record<string, unknown>;
+      return typeof candidate.id === "string" && typeof candidate.title === "string"
+        && typeof candidate.maxScore === "number" && typeof candidate.score === "number"
+        && typeof candidate.covered === "boolean" && typeof candidate.rationale === "string"
+        && typeof candidate.evidence === "string";
+    });
+  } catch {
+    return [];
   }
 }
 
